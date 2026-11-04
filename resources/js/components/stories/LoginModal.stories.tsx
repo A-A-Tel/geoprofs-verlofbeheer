@@ -9,9 +9,7 @@ export default {
 export const LoginFormulier = {
     render: () => (
         <div className={`grid h-screen w-full items-center`}>
-            <Form
-                className={'bg-primary-light text-text-primary border-text-secondary m-auto grid gap-12 rounded-3xl border-3 p-8 md:w-1/3'}
-            >
+            <Form className={'bg-primary-light text-text-primary border-text-secondary m-auto grid gap-12 rounded-3xl border-3 p-8 md:w-1/3'}>
                 <div className={'grid flex-col gap-2'}>
                     <div className={'text-3xl font-bold'}>Welkom</div>
                     <div>Log in met naam en wachtwoord</div>

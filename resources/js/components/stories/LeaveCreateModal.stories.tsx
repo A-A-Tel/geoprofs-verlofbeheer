@@ -8,9 +8,7 @@ type LeaveCreateModalViewProps = {
 function LeaveCreateModalView({ types, availableDays }: LeaveCreateModalViewProps) {
     return (
         <div className="my-auto">
-            <form
-                className="bg-primary-light text-text-primary border-text-secondary m-auto w-full rounded-3xl border-3 p-8"
-            >
+            <form className="bg-primary-light text-text-primary border-text-secondary m-auto w-full rounded-3xl border-3 p-8">
                 <h1 className="text-3xl font-bold md:text-4xl">Stuur een verlofaanvraag</h1>
 
                 <p className="mt-3 text-lg md:text-xl">

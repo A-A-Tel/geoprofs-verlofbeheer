@@ -2,7 +2,7 @@ import type { Leave } from '@/types';
 import { LeaveList } from '../leave/leave-list/LeaveList';
 import { LeaveListEntry } from '../leave/leave-list/LeaveListEntry';
 
-(globalThis as any).route = () => '#';
+Object.assign(globalThis, { route: () => '#' });
 
 const leaves: Leave[] = [
     {
