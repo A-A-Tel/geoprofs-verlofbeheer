@@ -2,7 +2,6 @@ import type { Leave } from '@/types';
 import { LeaveList } from '../leave/leave-list/LeaveList';
 import { LeaveListEntry } from '../leave/leave-list/LeaveListEntry';
 
-// Ziggy's route() bestaat niet in Storybook, dus een simpele vervanger
 (globalThis as any).route = () => '#';
 
 const leaves: Leave[] = [
