@@ -64,7 +64,7 @@ class UserController extends Controller
         $userData->user()->associate($user);
         $userData->save();
 
-        return redirect()->route('user.index', ['success' => true]);
+        return redirect()->route('user.index', ['status' => 'success']);
     }
 
     public function edit(int $id)
@@ -103,7 +103,7 @@ class UserController extends Controller
         $userData->user()->associate($user);
         $userData->save();
 
-        return redirect()->route('user.index', ['success' => true]);
+        return redirect()->route('user.index', ['status' => 'success']);
     }
 
     public function destroy(User $user) {}
