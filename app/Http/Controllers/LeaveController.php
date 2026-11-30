@@ -68,12 +68,69 @@ class LeaveController extends Controller
 
     public function destroy(string $id) {}
 
+    public function forward(Leave $leave) {
+        $user = auth()->user();
+
+        if (
+            $user->role_id !== RoleLevel::Manager ||
+            $leave->supervisor_id !== $user->id ||
+            $leave->status !== LeaveStatus::Created
+        ) {
+            return redirect()->back();
+        }
+
+        $leave->status = LeaveStatus::Forwarded;
+        $leave->save();
+
+        return redirect()->route('leave.index', ['status' => 'success']);
+    }
+
+    public function approve(Leave $leave)
+    {
+        $user = auth()->user();
+
+        if (
+            $user->role_id !== RoleLevel::DepartmentManager ||
+            $leave->department_id !== $user->department_id ||
+            $leave->status !== LeaveStatus::Forwarded
+        ) {
+            return redirect()->back();
+        }
+
+        $leave->status = LeaveStatus::Approved;
+        $leave->save();
+
+        return redirect()->route('leave.index', ['status' => 'success']);
+    }
+
+    public function deny(Leave $leave)
+    {
+        $user = auth()->user();
+
+        $isManager = $user->role_id === RoleLevel::Manager
+            && $leave->supervisor_id === $user->id
+            && $leave->status === LeaveStatus::Created;
+
+        $isDepartmentManager = $user->role_id === RoleLevel::DepartmentManager
+            && $leave->department_id === $user->department_id
+            && $leave->status === LeaveStatus::Forwarded;
+
+        if (!$isManager && !$isDepartmentManager) {
+            return redirect()->back();
+        }
+
+        $leave->status = LeaveStatus::Denied;
+        $leave->save();
+
+        return redirect()->route('leave.index', ['status' => 'success']);
+    }
+
     private function getManagerLeaves(int $manager_id)
     {
         return Leave::where(
             [
                 'supervisor_id' => $manager_id,
-                'status' => LeaveStatus::created
+                'status' => LeaveStatus::Created
             ]
         )
             ->with(['requester.data', 'type'])
@@ -84,7 +141,7 @@ class LeaveController extends Controller
     {
         return Leave::where([
             'department_id' => $department_id,
-            'status' => LeaveStatus::forwarded
+            'status' => LeaveStatus::Forwarded
         ])
             ->with(['requester.data', 'type'])
             ->get();
