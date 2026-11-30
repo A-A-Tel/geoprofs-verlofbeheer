@@ -85,7 +85,7 @@ class UserController extends Controller
         if ($data instanceof RedirectResponse) {
             return $data;
         }
-        if (!$this->checkArrKeyIfSet($data, 'citizen_service_number')) {
+        if (! $this->checkArrKeyIfSet($data, 'citizen_service_number')) {
             $data['citizen_service_number'] = $userData->citizen_service_number;
         }
 
@@ -112,8 +112,10 @@ class UserController extends Controller
         return redirect()->route('user.index', ['status' => 'success', 'action' => 'update']);
     }
 
-    public function destroy(User $user) {
+    public function destroy(User $user)
+    {
         $user->delete();
+
         return redirect()->route('user.index', ['status' => 'success', 'action' => 'destroy']);
     }
 

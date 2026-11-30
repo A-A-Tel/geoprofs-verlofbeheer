@@ -42,10 +42,12 @@ class UserUpdatingTest extends TestCase
         $manager = User::factory()->manager()->create();
         $employee = $this->createEmployee();
 
+        $email = 'updated.employee@bedrijf.nl';
+
         auth()->login($officeManager);
 
         $request = $this->put(route('user.update', $employee), $this->validUpdateData([
-            'email' => 'updated.employee@bedrijf.nl',
+            'email' => $email,
             'supervisor_id' => $manager->id,
             'department_id' => $manager->department_id,
         ]));
@@ -55,7 +57,7 @@ class UserUpdatingTest extends TestCase
 
         $this->assertDatabaseHas('users', [
             'id' => $employee->id,
-            'email' => $employee->email,
+            'email' => $email,
             'role_id' => RoleLevel::Employee->value,
             'department_id' => $manager->department_id,
             'supervisor_id' => $manager->id,
@@ -68,8 +70,10 @@ class UserUpdatingTest extends TestCase
         $departmentManager = User::factory()->departmentManager()->create();
         $manager = User::factory()->manager()->create();
 
+        $email = 'updated.manager@bedrijf.nl';
+
         $request = $this->validUpdateData([
-            'email' => 'updated.manager@bedrijf.nl',
+            'email' => $email,
             'role_id' => RoleLevel::Manager->value,
             'department_id' => $departmentManager->department_id,
         ]);
@@ -83,7 +87,7 @@ class UserUpdatingTest extends TestCase
 
         $this->assertDatabaseHas('users', [
             'id' => $manager->id,
-            'email' => $manager->email,
+            'email' => $email,
             'role_id' => RoleLevel::Manager->value,
             'department_id' => $departmentManager->department_id,
             'supervisor_id' => $departmentManager->id,
