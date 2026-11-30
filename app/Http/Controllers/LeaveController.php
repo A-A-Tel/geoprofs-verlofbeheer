@@ -16,11 +16,9 @@ class LeaveController extends Controller
 
         if ($user->role->id === RoleLevel::Manager) {
             $leaves = $this->getManagerLeaves($user->id);
-        }
-        else if ($user->role->id === RoleLevel::DepartmentManager) {
+        } elseif ($user->role->id === RoleLevel::DepartmentManager) {
             $leaves = $this->getDepartmentManagerLeaves($user->id);
-        }
-        else {
+        } else {
             return redirect()->route('dashboard');
         }
 
@@ -68,7 +66,8 @@ class LeaveController extends Controller
 
     public function destroy(string $id) {}
 
-    public function forward(Leave $leave) {
+    public function forward(Leave $leave)
+    {
         $user = auth()->user();
 
         if (
@@ -115,7 +114,7 @@ class LeaveController extends Controller
             && $leave->department_id === $user->department_id
             && $leave->status === LeaveStatus::Forwarded;
 
-        if (!$isManager && !$isDepartmentManager) {
+        if (! $isManager && ! $isDepartmentManager) {
             return redirect()->back();
         }
 
@@ -130,7 +129,7 @@ class LeaveController extends Controller
         return Leave::where(
             [
                 'supervisor_id' => $manager_id,
-                'status' => LeaveStatus::Created
+                'status' => LeaveStatus::Created,
             ]
         )
             ->with(['requester.data', 'type'])
@@ -141,7 +140,7 @@ class LeaveController extends Controller
     {
         return Leave::where([
             'department_id' => $department_id,
-            'status' => LeaveStatus::Forwarded
+            'status' => LeaveStatus::Forwarded,
         ])
             ->with(['requester.data', 'type'])
             ->get();
