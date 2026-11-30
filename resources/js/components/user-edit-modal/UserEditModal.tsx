@@ -45,7 +45,7 @@ type UserEditModelProps = {
 export function UserEditModal({ departments, users, user }: UserEditModelProps) {
     const [role, setRole] = useState(0);
     const [department, setDepartment] = useState(0);
-    const [supervisor, setSupervisor] = useState(0);
+    const [, setSupervisor] = useState(0);
     const [password] = useState(generatePassword());
 
     let IsDepartment = true;
@@ -69,7 +69,7 @@ export function UserEditModal({ departments, users, user }: UserEditModelProps) 
             <Form
                 className={'bg-primary-light text-text-primary border-text-secondary m-auto w-full rounded-3xl border-3 p-8'}
                 method="put"
-                action={route('user.update', { id: user.id})}
+                action={route('user.update', { id: user.id })}
                 onSuccess={async () => {
                     await navigator.clipboard.writeText(password);
                 }}
@@ -237,7 +237,7 @@ export function UserEditModal({ departments, users, user }: UserEditModelProps) 
                         Bewerken
                     </button>
                     <Link
-                        method='delete'
+                        method="delete"
                         href={route('user.destroy', { id: user.id })}
                         className={
                             'border-text-secondary bg-accent-bad mt-9 flex w-2/5 cursor-pointer items-center justify-center rounded-md border-2 p-2 text-xl font-bold md:text-2xl'

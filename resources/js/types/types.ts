@@ -52,4 +52,4 @@ export type Leave = {
     reason: string;
 };
 export type Status = 'success' | 'failed';
-export type Action = 'store' | 'update' | 'destroy'
+export type Action = 'store' | 'update' | 'destroy';

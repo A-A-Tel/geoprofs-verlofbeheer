@@ -11,9 +11,12 @@ type UserOverviewProps = {
 
 function getActionMessage(action: Action): string {
     switch (action) {
-        case 'store': return "aangemaakt";
-        case 'update': return "bewerkt";
-        case 'destroy': return "verwijderd";
+        case 'store':
+            return 'aangemaakt';
+        case 'update':
+            return 'bewerkt';
+        case 'destroy':
+            return 'verwijderd';
     }
 }
 
@@ -27,8 +30,7 @@ export default function Index({ users }: UserOverviewProps) {
 
     useEffect(() => {
         if (status === 'success') {
-
-            const message = action !== null ? getActionMessage(action) : "behandeld";
+            const message = action !== null ? getActionMessage(action) : 'behandeld';
 
             setPopup({
                 title: 'Gelukt!',
