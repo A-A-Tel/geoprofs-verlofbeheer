@@ -8,6 +8,11 @@ services:
       MARIADB_ROOT_PASSWORD: ${DB_ROOT}
     ports:
       - "3306:3306"
+    healthcheck:
+      test: [ "CMD", "mariadb", "-u", "${DB_USERNAME}", "-p${DB_PASSWORD}", "-e", "SELECT 1" ]
+      interval: 1s
+      timeout: 5s
+      retries: 15
     volumes:
       - mariadb_data:/var/lib/mysql
 

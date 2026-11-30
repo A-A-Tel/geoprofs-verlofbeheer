@@ -4,14 +4,22 @@
 
 Installeer de deps met:
 ```shell
-cp .env.example .env
 composer install --dev
 npm install --include=dev
-php artisan key:generate
 ```
 
-Voor het opzetten van de database voer je deze commando's uit:
+Voor het opzetten van de ontwikkelingsomgeving voer je deze commando's uit:
 ```shell
+cp .env.example .env
+php artisan key:generate
+php artisan migrate:fresh --seed
+```
+Voor productieomgeving:
+```shell
+cp .env.production.example .env
+docker compose down -v
+docker compose up -d
+php artisan key:generate
 php artisan migrate:fresh --seed
 ```
 
