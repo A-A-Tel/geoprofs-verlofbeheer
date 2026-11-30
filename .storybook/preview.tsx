@@ -1,5 +1,7 @@
 import type { Preview } from '@storybook/react-vite';
 import '../resources/css/app.css'
+// Ziggy's route() bestaat niet in Storybook, dus links worden '#'
+Object.assign(window, { route: () => '#' });
 
 const preview: Preview = {
     tags: ['autodocs'],
