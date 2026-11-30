@@ -6,15 +6,32 @@ export enum RoleLevel {
     Administrator = 5,
 }
 
+export type Department = {
+    id: number;
+    name: string;
+};
+
+export type User = {
+    id: number;
+    email: string;
+    data: UserData;
+    setting: UserSetting;
+    role_id: RoleLevel;
+    department_id: number;
+    supervisor_id: number;
+};
+
 export type UserData = {
-    userId: number;
+    user_id: number;
     first_name: string;
     last_name: string;
     phone_number: string;
+    started_service_on: string;
+    annual_leave_days: number;
 };
 
-export type UserSettings = {
-    notificationSound: boolean;
+export type UserSetting = {
+    notification_sound: boolean;
 };
 
 export type Role = {
@@ -35,3 +52,4 @@ export type Leave = {
     reason: string;
 };
 export type Status = 'success' | 'failed';
+export type Action = 'store' | 'update' | 'destroy';
