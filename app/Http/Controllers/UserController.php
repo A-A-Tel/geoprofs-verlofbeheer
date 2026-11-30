@@ -64,7 +64,7 @@ class UserController extends Controller
         $userData->user()->associate($user);
         $userData->save();
 
-        return redirect()->route('user.index', ['status' => 'success']);
+        return redirect()->route('user.index', ['status' => 'success', 'action' => 'store']);
     }
 
     public function edit(int $id)
@@ -78,12 +78,18 @@ class UserController extends Controller
 
     public function update(UserUpdateRequest $request, User $user)
     {
+        $userData = $user->data;
 
         $data = $this->validateUserRequest($request);
 
         if ($data instanceof RedirectResponse) {
             return $data;
         }
+        if (!$this->checkArrKeyIfSet($data, 'citizen_service_number')) {
+            $data['citizen_service_number'] = $userData->citizen_service_number;
+        }
+
+        $user->update($data);
 
         if (array_key_exists('role_id', $data)) {
             $user->role()->associate($data['role_id']);
@@ -99,14 +105,17 @@ class UserController extends Controller
 
         $user->save();
 
-        $userData = UserData::where('user_id', $user->id)->firstOrFail();
+        $userData->update($data);
         $userData->user()->associate($user);
         $userData->save();
 
-        return redirect()->route('user.index', ['status' => 'success']);
+        return redirect()->route('user.index', ['status' => 'success', 'action' => 'update']);
     }
 
-    public function destroy(User $user) {}
+    public function destroy(User $user) {
+        $user->delete();
+        return redirect()->route('user.index', ['status' => 'success', 'action' => 'destroy']);
+    }
 
     private function validateUserRequest(FormRequest $request): RedirectResponse|array
     {
