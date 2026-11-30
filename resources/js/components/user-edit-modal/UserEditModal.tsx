@@ -1,5 +1,5 @@
 import { Department, RoleLevel, User } from '@/types/types';
-import { Form } from '@inertiajs/react';
+import { Form, Link } from '@inertiajs/react';
 import { useState } from 'react';
 
 function getRoleName(role: RoleLevel) {
@@ -236,14 +236,15 @@ export function UserEditModal({ departments, users, user }: UserEditModelProps) 
                     >
                         Bewerken
                     </button>
-                    <button
-                        type="submit"
+                    <Link
+                        method='delete'
+                        href={route('user.destroy', { id: user.id })}
                         className={
                             'border-text-secondary bg-accent-bad mt-9 flex w-2/5 cursor-pointer items-center justify-center rounded-md border-2 p-2 text-xl font-bold md:text-2xl'
                         }
                     >
                         Verwijderen
-                    </button>
+                    </Link>
                 </div>
             </Form>
         </div>
