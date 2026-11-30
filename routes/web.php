@@ -22,6 +22,12 @@ Route::middleware('auth')->group(function () {
         return Inertia::render('dashboard', []);
     })->name('dashboard');
 
-    Route::resource('leave', LeaveController::class);
-    Route::resource('user', UserController::class);
+    Route::resource('leaves', LeaveController::class)->parameters(['leaves' => 'leave']);
+    Route::prefix('leaves')->group(function () {
+        Route::patch('/{leave}/forward', [LeaveController::class, 'forward'])->name('leaves.forward');
+        Route::patch('/{leave}/approve', [LeaveController::class, 'approve'])->name('leaves.approve');
+        Route::patch('/{leave}/deny', [LeaveController::class, 'deny'])->name('leaves.deny');
+    });
+
+    Route::resource('users', UserController::class);
 });
