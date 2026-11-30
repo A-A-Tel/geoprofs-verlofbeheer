@@ -28,6 +28,11 @@ class UserController extends Controller
         return inertia('user/index', ['users' => $users]);
     }
 
+    public function show(User $user)
+    {
+        return response(status: 405);
+    }
+
     public function create()
     {
         $users = User::with(['department', 'role', 'data'])->get()->toArray();

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\LeaveCreateRequest;
+use App\LeaveStatus;
 use App\Models\Leave;
 use App\Models\LeaveType;
 use App\RoleLevel;
@@ -13,26 +14,15 @@ class LeaveController extends Controller
     {
         $user = auth()->user();
 
-        if (! $user->hasRoleLevel(RoleLevel::Manager)) {
+        if ($user->role->id === RoleLevel::Manager) {
+            $leaves = $this->getManagerLeaves($user->id);
+        }
+        else if ($user->role->id === RoleLevel::DepartmentManager) {
+            $leaves = $this->getDepartmentManagerLeaves($user->id);
+        }
+        else {
             return redirect()->route('dashboard');
         }
-
-        $leaves = Leave::where([
-            'department_id' => $user->department_id,
-            'supervisor_id' => $user->id,
-        ])
-            ->with([
-                'type', 'requester.data',
-            ])
-            ->get()
-            ->map(
-                function ($leave) {
-                    $array = $leave->toArray();
-                    $array['requester'] = $leave->requester->data->toArray();
-
-                    return $array;
-                }
-            );
 
         return inertia('leave/index', ['leaves' => $leaves]);
     }
@@ -77,4 +67,26 @@ class LeaveController extends Controller
     public function update(string $id) {}
 
     public function destroy(string $id) {}
+
+    private function getManagerLeaves(int $manager_id)
+    {
+        return Leave::where(
+            [
+                'supervisor_id' => $manager_id,
+                'status' => LeaveStatus::created
+            ]
+        )
+            ->with(['requester.data', 'type'])
+            ->get();
+    }
+
+    private function getDepartmentManagerLeaves(int $department_id)
+    {
+        return Leave::where([
+            'department_id' => $department_id,
+            'status' => LeaveStatus::forwarded
+        ])
+            ->with(['requester.data', 'type'])
+            ->get();
+    }
 }
