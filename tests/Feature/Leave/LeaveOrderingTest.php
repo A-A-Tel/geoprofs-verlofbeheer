@@ -20,7 +20,7 @@ class LeaveOrderingTest extends TestCase
         $user->save();
         auth()->login($user);
 
-        $request = $this->post(route('leave.store'), [
+        $request = $this->post(route('leaves.store'), [
             'type' => $leaveType->id,
             'reason' => 'Vacation',
             'start_on' => now(),
@@ -43,7 +43,7 @@ class LeaveOrderingTest extends TestCase
         $user = User::factory()->employee()->create();
         $this->actingAs($user);
 
-        $response = $this->post(route('leave.store'), [
+        $response = $this->post(route('leaves.store'), [
             'type' => $leaveType->id,
             'reason' => 'Past Vacation',
             'start_on' => now()->subDays(5),
@@ -58,7 +58,7 @@ class LeaveOrderingTest extends TestCase
         $user = User::factory()->employee()->create();
         $this->actingAs($user);
 
-        $response = $this->post(route('leave.store'), [
+        $response = $this->post(route('leaves.store'), [
             'type' => $leaveType->id,
             'reason' => 'Time travel',
             'start_on' => now()->addDays(5),
@@ -74,7 +74,7 @@ class LeaveOrderingTest extends TestCase
         $user = User::factory()->employee()->create();
         $this->actingAs($user);
 
-        $response = $this->post(route('leave.store'), [
+        $response = $this->post(route('leaves.store'), [
             'type' => $leaveType->id,
             'reason' => 'Exceeding limit vacation',
             'start_on' => now(),

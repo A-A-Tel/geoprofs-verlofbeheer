@@ -7,7 +7,7 @@ export type LeaveRequestOverviewProps = {
 
 export function LeaveList({ leaves }: LeaveRequestOverviewProps) {
     const entries = leaves.map((leave) => {
-        return <LeaveListEntry key={leave.id} leave={leave} action={route('leave.show', { id: leave.id })} />;
+        return <LeaveListEntry key={leave.id} leave={leave} action={route('leaves.show', { id: leave.id })} />;
     });
 
     return <div className={`flex flex-wrap items-center gap-3`}>{entries}</div>;

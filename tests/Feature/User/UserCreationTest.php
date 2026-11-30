@@ -23,7 +23,7 @@ class UserCreationTest extends TestCase
 
         $email = 'regu.larjoe@bedrijf.nl';
 
-        $request = $this->post(route('user.store'), [
+        $request = $this->post(route('users.store'), [
             'first_name' => 'Regu',
             'last_name' => 'Larjoe',
             'email' => $email,
@@ -53,7 +53,7 @@ class UserCreationTest extends TestCase
         auth()->login($user);
 
         $email = 'test.user@bedrijf.nl';
-        $request = $this->post(route('user.store'), [
+        $request = $this->post(route('users.store'), [
             'first_name' => 'Test',
             'last_name' => 'User',
             'email' => $email,
@@ -82,7 +82,7 @@ class UserCreationTest extends TestCase
 
         $email = 'bart.peters@bedrijf.nl';
 
-        $request = $this->post(route('user.store'), [
+        $request = $this->post(route('users.store'), [
             'first_name' => 'Bart',
             'last_name' => 'Peters',
             'email' => $email,
@@ -108,7 +108,7 @@ class UserCreationTest extends TestCase
         $user = User::factory()->officeManager()->create();
         auth()->login($user);
 
-        $request = $this->post(route('user.store'), []);
+        $request = $this->post(route('users.store'), []);
 
         $request->assertInvalid([
             'first_name',
@@ -128,7 +128,7 @@ class UserCreationTest extends TestCase
         $user = User::factory()->officeManager()->create();
         auth()->login($user);
 
-        $request = $this->post(route('user.store'), [
+        $request = $this->post(route('users.store'), [
             'email' => 'not-an-email',
         ]);
 
@@ -142,7 +142,7 @@ class UserCreationTest extends TestCase
         $user = User::factory()->officeManager()->create();
         auth()->login($user);
 
-        $request = $this->post(route('user.store'), [
+        $request = $this->post(route('users.store'), [
             'email' => $existingUser->email,
         ]);
 
@@ -154,7 +154,7 @@ class UserCreationTest extends TestCase
         $user = User::factory()->officeManager()->create();
         auth()->login($user);
 
-        $request = $this->post(route('user.store'), [
+        $request = $this->post(route('users.store'), [
             'role_id' => 999,
         ]);
 
@@ -166,7 +166,7 @@ class UserCreationTest extends TestCase
         $user = User::factory()->officeManager()->create();
         auth()->login($user);
 
-        $request = $this->post(route('user.store'), [
+        $request = $this->post(route('users.store'), [
             'supervisor_id' => 999999,
         ]);
 
@@ -178,7 +178,7 @@ class UserCreationTest extends TestCase
         $user = User::factory()->officeManager()->create();
         auth()->login($user);
 
-        $request = $this->post(route('user.store'), [
+        $request = $this->post(route('users.store'), [
             'department_id' => 999999,
         ]);
 
@@ -190,7 +190,7 @@ class UserCreationTest extends TestCase
         $user = User::factory()->officeManager()->create();
         auth()->login($user);
 
-        $request = $this->post(route('user.store'), [
+        $request = $this->post(route('users.store'), [
             'annual_leave_days' => -1,
         ]);
 
@@ -202,7 +202,7 @@ class UserCreationTest extends TestCase
         $user = User::factory()->officeManager()->create();
         auth()->login($user);
 
-        $request = $this->post(route('user.store'), [
+        $request = $this->post(route('users.store'), [
             'annual_leave_days' => 256,
         ]);
 
@@ -216,7 +216,7 @@ class UserCreationTest extends TestCase
 
         auth()->login($user);
 
-        $request = $this->post(route('user.store'), [
+        $request = $this->post(route('users.store'), [
             'first_name' => 'Test',
             'last_name' => 'User',
             'email' => 'test.user@bedrijf.nl',
@@ -241,7 +241,7 @@ class UserCreationTest extends TestCase
 
         auth()->login($user);
 
-        $request = $this->post(route('user.store'), [
+        $request = $this->post(route('users.store'), [
             'first_name' => 'Test',
             'last_name' => 'User',
             'email' => 'test.user@bedrijf.nl',
@@ -266,7 +266,7 @@ class UserCreationTest extends TestCase
 
         auth()->login($user);
 
-        $request = $this->post(route('user.store'), [
+        $request = $this->post(route('users.store'), [
             'first_name' => 'Test',
             'last_name' => 'User',
             'email' => 'test.user@bedrijf.nl',

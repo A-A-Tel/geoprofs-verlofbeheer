@@ -54,12 +54,12 @@ class LeaveController extends Controller
         $leave->type()->associate($data['type']);
 
         if ($leave->type->name === 'Verlof' && $leave->getAmountOfDays() > $user->getRemainingLeaveDays()) {
-            return redirect()->route('leave.create', ['status' => 'failed']);
+            return redirect()->route('leaves.create', ['status' => 'failed']);
         }
 
         $leave->save();
 
-        return redirect()->route('leave.create', ['status' => 'success']);
+        return redirect()->route('leaves.create', ['status' => 'success']);
     }
 
     public function edit(string $id) {}
@@ -82,7 +82,7 @@ class LeaveController extends Controller
         $leave->status = LeaveStatus::Forwarded;
         $leave->save();
 
-        return redirect()->route('leave.index', ['status' => 'success']);
+        return redirect()->route('leaves.index', ['status' => 'success']);
     }
 
     public function approve(Leave $leave)
@@ -100,7 +100,7 @@ class LeaveController extends Controller
         $leave->status = LeaveStatus::Approved;
         $leave->save();
 
-        return redirect()->route('leave.index', ['status' => 'success']);
+        return redirect()->route('leaves.index', ['status' => 'success']);
     }
 
     public function deny(Leave $leave)
@@ -122,7 +122,7 @@ class LeaveController extends Controller
         $leave->status = LeaveStatus::Denied;
         $leave->save();
 
-        return redirect()->route('leave.index', ['status' => 'success']);
+        return redirect()->route('leaves.index', ['status' => 'success']);
     }
 
     private function getManagerLeaves(int $manager_id)
