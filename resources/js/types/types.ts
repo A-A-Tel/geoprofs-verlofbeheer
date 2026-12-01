@@ -1,9 +1,9 @@
 export enum RoleLevel {
-    Employee = 1,
-    Manager = 2,
-    DepartmentManager = 3,
-    OfficeManager = 4,
-    Administrator = 5,
+    Employee = 0,
+    Manager = 1,
+    DepartmentManager = 2,
+    OfficeManager = 3,
+    Administrator = 4,
 }
 
 export type Department = {
