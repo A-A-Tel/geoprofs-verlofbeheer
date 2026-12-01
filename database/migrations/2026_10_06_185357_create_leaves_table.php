@@ -22,7 +22,7 @@ return new class extends Migration
             $table->date('start_on');
             $table->date('end_on')->nullable();
             $table->string('reason', 1024);
-            $table->tinyInteger('status')->default(LeaveStatus::created);
+            $table->tinyInteger('status')->default(LeaveStatus::Created);
             $table->timestamps();
             $table->softDeletes();
         });

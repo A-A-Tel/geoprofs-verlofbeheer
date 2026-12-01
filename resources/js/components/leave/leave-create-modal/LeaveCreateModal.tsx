@@ -77,7 +77,7 @@ export function LeaveCreateModal({ types, availableDays }: LeaveModalProps) {
             <Form
                 className={'bg-primary-light text-text-primary border-text-secondary m-auto w-full rounded-3xl border-3 p-8'}
                 method="post"
-                action={route('leave.store')}
+                action={route('leaves.store')}
                 onBefore={(event) => {
                     const data = event.data as LeaveFormProps;
 

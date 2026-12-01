@@ -14,7 +14,7 @@ export function LeaveListEntry({ action, leave }: LeaveOverviewEntryProps) {
                 <div className={'bg-primary-light border-text-secondary grid gap-3 rounded-xl border-3 p-5'}>
                     <span>Type: {leave.type.name}</span>
                     <span>
-                        Aanvrager: {leave.requester.first_name} {leave.requester.last_name}
+                        Aanvrager: {leave.requester.data.first_name} {leave.requester.data.last_name}
                     </span>
                     <ChatIcon fontSize="large" />
                 </div>

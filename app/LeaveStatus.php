@@ -4,8 +4,8 @@ namespace App;
 
 enum LeaveStatus: int
 {
-    case created = 0;
-    case forwarded = 1;
-    case accepted = 2;
-    case declined = 3;
+    case Created = 0;
+    case Forwarded = 1;
+    case Approved = 2;
+    case Denied = 3;
 }

@@ -35,6 +35,7 @@ class User extends Authenticatable
     {
         return [
             'password' => 'hashed',
+            'role_id' => RoleLevel::class,
         ];
     }
 
@@ -108,7 +109,7 @@ class User extends Authenticatable
         $leaves = $this->leaves()
             ->where('start_on', '>=', $currentServicePeriod)
             ->where('start_on', '<', $servicePeriodEnds)
-            ->where('status', '!=', LeaveStatus::declined)
+            ->where('status', '!=', LeaveStatus::Denied)
             ->get();
 
         foreach ($leaves as $leave) {
