@@ -1,40 +1,8 @@
 import { Department, RoleLevel, User } from '@/types/types';
 import { Form, Link } from '@inertiajs/react';
 import { useState } from 'react';
-
-function getRoleName(role: RoleLevel) {
-    switch (role) {
-        case RoleLevel.Employee:
-            return 'Medewerker';
-        case RoleLevel.OfficeManager:
-            return 'Kantoormanager';
-        case RoleLevel.Administrator:
-            return 'Administrator';
-        case RoleLevel.DepartmentManager:
-            return 'Afdelingsleider';
-        case RoleLevel.Manager:
-            return 'Manager';
-    }
-}
-
-function generatePassword() {
-    const length = 12;
-    const numbers = '1234567890';
-    const symbols = '!@#$%^&*()_+{}[]|:;<>,.?/~';
-    let chars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
-
-    chars += numbers;
-    chars += symbols;
-
-    let password = '';
-
-    for (let i = 0; i < length; i++) {
-        const randomIndex = Math.floor(Math.random() * chars.length);
-        password += chars[randomIndex];
-    }
-
-    return password;
-}
+import { getRoleName } from '@/helpers/roleHelpers';
+import { generatePassword } from '@/helpers/generationHelpers';
 
 type UserEditModelProps = {
     departments: Department[];

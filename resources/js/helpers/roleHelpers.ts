@@ -29,7 +29,7 @@ const entries: RoleSidebarEntries[] = [
     },
 ];
 
-export default function getFilteredEntries(role: Role | null): SidebarEntryProps[] {
+export function getFilteredEntries(role: Role | null): SidebarEntryProps[] {
     const roleLevels: RoleLevel[] = [];
 
     while (role != null) {
@@ -38,4 +38,19 @@ export default function getFilteredEntries(role: Role | null): SidebarEntryProps
     }
 
     return entries.filter((entry) => roleLevels.includes(entry.level));
+}
+
+export function getRoleName(role: RoleLevel) {
+    switch (role) {
+        case RoleLevel.Employee:
+            return 'Medewerker';
+        case RoleLevel.OfficeManager:
+            return 'Kantoormanager';
+        case RoleLevel.Administrator:
+            return 'Administrator';
+        case RoleLevel.DepartmentManager:
+            return 'Afdelingsleider';
+        case RoleLevel.Manager:
+            return 'Manager';
+    }
 }
