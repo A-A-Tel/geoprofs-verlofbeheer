@@ -7,6 +7,7 @@ use App\LeaveStatus;
 use App\Models\Leave;
 use App\Models\LeaveType;
 use App\RoleLevel;
+use Illuminate\Support\Facades\Log;
 
 class LeaveController extends Controller
 {
@@ -79,6 +80,7 @@ class LeaveController extends Controller
             $leave->supervisor_id !== $user->id ||
             $leave->status !== LeaveStatus::Created
         ) {
+            Log::warning(RoleLevel::Manager->value);
             return redirect()->back();
         }
 
@@ -93,7 +95,7 @@ class LeaveController extends Controller
         $user = auth()->user();
 
         if (
-            $user->role_id !== RoleLevel::DepartmentManager ||
+            $user->role_id !== RoleLevel::DepartmentManager->value ||
             $leave->department_id !== $user->department_id ||
             $leave->status !== LeaveStatus::Forwarded
         ) {
@@ -110,11 +112,11 @@ class LeaveController extends Controller
     {
         $user = auth()->user();
 
-        $isManager = $user->role_id === RoleLevel::Manager
+        $isManager = $user->role_id === RoleLevel::Manager->value
             && $leave->supervisor_id === $user->id
             && $leave->status === LeaveStatus::Created;
 
-        $isDepartmentManager = $user->role_id === RoleLevel::DepartmentManager
+        $isDepartmentManager = $user->role_id === RoleLevel::DepartmentManager->value
             && $leave->department_id === $user->department_id
             && $leave->status === LeaveStatus::Forwarded;
 

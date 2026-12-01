@@ -50,6 +50,8 @@ export type Leave = {
     type: LeaveType;
     requester: User;
     reason: string;
+    start_on: string;
+    end_on: string|null;
 };
 export type Status = 'success' | 'failed';
 export type Action = 'store' | 'update' | 'destroy';
