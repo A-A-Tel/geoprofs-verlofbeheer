@@ -18,7 +18,7 @@ Voor productieomgeving:
 ```shell
 cp .env.production.example .env
 docker compose down -v
-docker compose up -d
+docker compose up -d --wait
 php artisan key:generate
 php artisan migrate:fresh --seed
 ```
