@@ -1,0 +1,263 @@
+<?php
+
+namespace Feature\Leave;
+
+use App\LeaveStatus;
+use App\Models\Department;
+use App\Models\Leave;
+use App\Models\LeaveType;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class LeaveHandlingTest extends TestCase
+{
+    use RefreshDatabase;
+
+    private function createLeave(LeaveStatus $status = LeaveStatus::Created): Leave
+    {
+        $department = Department::factory()->create();
+
+        $supervisor = User::factory()->manager()->create([
+            'department_id' => $department->id,
+        ]);
+
+        $departmentManager = User::factory()->departmentManager()->create([
+            'department_id' => $department->id,
+        ]);
+
+        $requester = User::factory()->employee()->create([
+            'department_id' => $department->id,
+        ]);
+
+        return Leave::forceCreate([
+            'department_id' => $department->id,
+            'requester_id' => $requester->id,
+            'supervisor_id' => $supervisor->id,
+            'manager_id' => $departmentManager->id,
+            'type_id' => LeaveType::firstOrFail()->id,
+            'reason' => 'Test vacation',
+            'start_on' => now()->addDays(5),
+            'end_on' => now()->addDays(10),
+            'status' => $status,
+        ]);
+    }
+
+    // FORWARD
+
+    public function test_manager_can_forward_leave()
+    {
+        $leave = $this->createLeave();
+
+        $this->actingAs($leave->supervisor);
+
+        $response = $this->patch(route('leaves.forward', $leave));
+
+        $response->assertRedirect(route('leaves.index', ['status' => 'success']));
+
+        $this->assertEquals(LeaveStatus::Forwarded, $leave->fresh()->status);
+    }
+
+    public function test_manager_cannot_forward_another_managers_leave()
+    {
+        $leave = $this->createLeave();
+
+        $otherManager = User::factory()->manager()->create([
+            'department_id' => $leave->department_id,
+        ]);
+
+        $this->actingAs($otherManager);
+
+        $response = $this->patch(route('leaves.forward', $leave));
+
+        $response->assertRedirect();
+        $this->assertEquals(LeaveStatus::Created, $leave->fresh()->status);
+    }
+
+    public function test_non_manager_cannot_forward_leave()
+    {
+        $leave = $this->createLeave();
+
+        $employee = User::factory()->employee()->create([
+            'department_id' => $leave->department_id,
+        ]);
+
+        $this->actingAs($employee);
+
+        $response = $this->patch(route('leaves.forward', $leave));
+
+        $response->assertRedirect();
+        $this->assertEquals(LeaveStatus::Created, $leave->fresh()->status);
+    }
+
+    public function test_manager_cannot_forward_leave_that_is_not_created()
+    {
+        $leave = $this->createLeave(LeaveStatus::Forwarded);
+
+        $this->actingAs($leave->supervisor);
+
+        $response = $this->patch(route('leaves.forward', $leave));
+
+        $response->assertRedirect();
+        $this->assertEquals(LeaveStatus::Forwarded, $leave->fresh()->status);
+    }
+
+    // APPROVE
+
+    public function test_department_manager_can_approve_forwarded_leave()
+    {
+        $leave = $this->createLeave(LeaveStatus::Forwarded);
+
+        $this->actingAs($leave->manager);
+
+        $response = $this->patch(route('leaves.approve', $leave));
+
+        $response->assertRedirect(route('leaves.index', ['status' => 'success']));
+
+        $this->assertEquals(LeaveStatus::Approved, $leave->fresh()->status);
+    }
+
+    public function test_department_manager_cannot_approve_leave_from_another_department()
+    {
+        $leave = $this->createLeave(LeaveStatus::Forwarded);
+
+        $otherDepartment = Department::factory()->create();
+
+        $otherDepartmentManager = User::factory()->departmentManager()->create([
+            'department_id' => $otherDepartment->id,
+        ]);
+
+        $this->actingAs($otherDepartmentManager);
+
+        $response = $this->patch(route('leaves.approve', $leave));
+
+        $response->assertRedirect();
+        $this->assertEquals(LeaveStatus::Forwarded, $leave->fresh()->status);
+    }
+
+    public function test_non_department_manager_cannot_approve_leave()
+    {
+        $leave = $this->createLeave(LeaveStatus::Forwarded);
+
+        $this->actingAs($leave->supervisor);
+
+        $response = $this->patch(route('leaves.approve', $leave));
+
+        $response->assertRedirect();
+        $this->assertEquals(LeaveStatus::Forwarded, $leave->fresh()->status);
+    }
+
+    public function test_department_manager_cannot_approve_leave_that_has_not_been_forwarded()
+    {
+        $leave = $this->createLeave(LeaveStatus::Created);
+
+        $this->actingAs($leave->manager);
+
+        $response = $this->patch(route('leaves.approve', $leave));
+
+        $response->assertRedirect();
+        $this->assertEquals(LeaveStatus::Created, $leave->fresh()->status);
+    }
+
+    // DENY
+
+    public function test_manager_can_deny_created_leave()
+    {
+        $leave = $this->createLeave();
+
+        $this->actingAs($leave->supervisor);
+
+        $response = $this->patch(route('leaves.deny', $leave));
+
+        $response->assertRedirect(route('leaves.index', ['status' => 'success']));
+
+        $this->assertEquals(LeaveStatus::Denied, $leave->fresh()->status);
+    }
+
+    public function test_department_manager_can_deny_forwarded_leave()
+    {
+        $leave = $this->createLeave(LeaveStatus::Forwarded);
+
+        $this->actingAs($leave->manager);
+
+        $response = $this->patch(route('leaves.deny', $leave));
+
+        $response->assertRedirect(route('leaves.index', ['status' => 'success']));
+
+        $this->assertEquals(LeaveStatus::Denied, $leave->fresh()->status);
+    }
+
+    public function test_manager_cannot_deny_another_managers_leave()
+    {
+        $leave = $this->createLeave();
+
+        $otherManager = User::factory()->manager()->create([
+            'department_id' => $leave->department_id,
+        ]);
+
+        $this->actingAs($otherManager);
+
+        $response = $this->patch(route('leaves.deny', $leave));
+
+        $response->assertRedirect();
+        $this->assertEquals(LeaveStatus::Created, $leave->fresh()->status);
+    }
+
+    public function test_department_manager_cannot_deny_leave_from_another_department()
+    {
+        $leave = $this->createLeave(LeaveStatus::Forwarded);
+
+        $otherDepartment = Department::factory()->create();
+
+        $otherDepartmentManager = User::factory()->departmentManager()->create([
+            'department_id' => $otherDepartment->id,
+        ]);
+
+        $this->actingAs($otherDepartmentManager);
+
+        $response = $this->patch(route('leaves.deny', $leave));
+
+        $response->assertRedirect();
+        $this->assertEquals(LeaveStatus::Forwarded, $leave->fresh()->status);
+    }
+
+    public function test_manager_cannot_deny_leave_that_has_already_been_forwarded()
+    {
+        $leave = $this->createLeave(LeaveStatus::Forwarded);
+
+        $this->actingAs($leave->supervisor);
+
+        $response = $this->patch(route('leaves.deny', $leave));
+
+        $response->assertRedirect();
+        $this->assertEquals(LeaveStatus::Forwarded, $leave->fresh()->status);
+    }
+
+    public function test_department_manager_cannot_deny_leave_that_has_not_been_forwarded()
+    {
+        $leave = $this->createLeave();
+
+        $this->actingAs($leave->manager);
+
+        $response = $this->patch(route('leaves.deny', $leave));
+
+        $response->assertRedirect();
+        $this->assertEquals(LeaveStatus::Created, $leave->fresh()->status);
+    }
+
+    public function test_employee_cannot_deny_leave()
+    {
+        $leave = $this->createLeave();
+
+        $employee = User::factory()->employee()->create([
+            'department_id' => $leave->department_id,
+        ]);
+
+        $this->actingAs($employee);
+
+        $response = $this->patch(route('leaves.deny', $leave));
+
+        $response->assertRedirect();
+        $this->assertEquals(LeaveStatus::Created, $leave->fresh()->status);
+    }
+}

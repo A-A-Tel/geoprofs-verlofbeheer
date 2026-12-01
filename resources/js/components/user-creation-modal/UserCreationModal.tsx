@@ -68,7 +68,7 @@ export function UserCreationModal({ departments, users }: Props) {
             <Form
                 className={'bg-primary-light text-text-primary border-text-secondary m-auto w-full rounded-3xl border-3 p-8'}
                 method="post"
-                action={route('user.store')}
+                action={route('users.store')}
                 onSuccess={async () => {
                     await navigator.clipboard.writeText(password);
                 }}

@@ -46,7 +46,7 @@ class UserUpdatingTest extends TestCase
 
         auth()->login($officeManager);
 
-        $request = $this->put(route('user.update', $employee), $this->validUpdateData([
+        $request = $this->put(route('users.update', $employee), $this->validUpdateData([
             'email' => $email,
             'supervisor_id' => $manager->id,
             'department_id' => $manager->department_id,
@@ -80,7 +80,7 @@ class UserUpdatingTest extends TestCase
 
         auth()->login($officeManager);
 
-        $response = $this->put(route('user.update', $manager), $request);
+        $response = $this->put(route('users.update', $manager), $request);
 
         $response->assertValid();
         $response->assertRedirect();
@@ -102,7 +102,7 @@ class UserUpdatingTest extends TestCase
 
         auth()->login($officeManager);
 
-        $response = $this->put(route('user.update', $departmentManager), $this->validUpdateData([
+        $response = $this->put(route('users.update', $departmentManager), $this->validUpdateData([
             'email' => 'updated.department.manager@bedrijf.nl',
             'role_id' => RoleLevel::DepartmentManager->value,
             'department_id' => $department->id,
@@ -125,7 +125,7 @@ class UserUpdatingTest extends TestCase
 
         auth()->login($officeManager);
 
-        $response = $this->put(route('user.update', $employee), $this->validUpdateData([
+        $response = $this->put(route('users.update', $employee), $this->validUpdateData([
             'role_id' => RoleLevel::OfficeManager->value,
             'department_id' => StaticDepartments::Office->value,
         ]));
@@ -148,7 +148,7 @@ class UserUpdatingTest extends TestCase
 
         auth()->login($officeManager);
 
-        $response = $this->put(route('user.update', $employee), $this->validUpdateData([
+        $response = $this->put(route('users.update', $employee), $this->validUpdateData([
             'email' => 'not-an-email',
         ]));
 
@@ -163,7 +163,7 @@ class UserUpdatingTest extends TestCase
 
         auth()->login($officeManager);
 
-        $response = $this->put(route('user.update', $employee), $this->validUpdateData([
+        $response = $this->put(route('users.update', $employee), $this->validUpdateData([
             'email' => $otherEmployee->email,
         ]));
 
@@ -177,7 +177,7 @@ class UserUpdatingTest extends TestCase
 
         auth()->login($officeManager);
 
-        $response = $this->put(route('user.update', $employee), $this->validUpdateData([
+        $response = $this->put(route('users.update', $employee), $this->validUpdateData([
             'role_id' => 999,
         ]));
 
@@ -191,7 +191,7 @@ class UserUpdatingTest extends TestCase
 
         auth()->login($officeManager);
 
-        $response = $this->put(route('user.update', $employee), $this->validUpdateData([
+        $response = $this->put(route('users.update', $employee), $this->validUpdateData([
             'supervisor_id' => 999999,
         ]));
 
@@ -205,7 +205,7 @@ class UserUpdatingTest extends TestCase
 
         auth()->login($officeManager);
 
-        $response = $this->put(route('user.update', $employee), $this->validUpdateData([
+        $response = $this->put(route('users.update', $employee), $this->validUpdateData([
             'department_id' => 999999,
         ]));
 
@@ -219,7 +219,7 @@ class UserUpdatingTest extends TestCase
 
         auth()->login($officeManager);
 
-        $response = $this->put(route('user.update', $employee), $this->validUpdateData([
+        $response = $this->put(route('users.update', $employee), $this->validUpdateData([
             'annual_leave_days' => -1,
         ]));
 
@@ -233,7 +233,7 @@ class UserUpdatingTest extends TestCase
 
         auth()->login($officeManager);
 
-        $response = $this->put(route('user.update', $employee), $this->validUpdateData([
+        $response = $this->put(route('users.update', $employee), $this->validUpdateData([
             'annual_leave_days' => 256,
         ]));
 
@@ -248,7 +248,7 @@ class UserUpdatingTest extends TestCase
 
         auth()->login($officeManager);
 
-        $response = $this->put(route('user.update', $employee), $this->validUpdateData([
+        $response = $this->put(route('users.update', $employee), $this->validUpdateData([
             'role_id' => RoleLevel::Manager->value,
             'department_id' => StaticDepartments::Office->value,
         ]));
@@ -265,7 +265,7 @@ class UserUpdatingTest extends TestCase
 
         auth()->login($officeManager);
 
-        $response = $this->put(route('user.update', $employee), [
+        $response = $this->put(route('users.update', $employee), [
             'email' => $employee->email,
         ]);
 
@@ -282,7 +282,7 @@ class UserUpdatingTest extends TestCase
 
         auth()->login($officeManager);
 
-        $response = $this->put(route('user.update', $employee), $this->validUpdateData([
+        $response = $this->put(route('users.update', $employee), $this->validUpdateData([
             'role_id' => RoleLevel::Employee->value,
             'supervisor_id' => null,
         ]));
@@ -300,7 +300,7 @@ class UserUpdatingTest extends TestCase
 
         auth()->login($officeManager);
 
-        $response = $this->put(route('user.update', $employee), $this->validUpdateData([
+        $response = $this->put(route('users.update', $employee), $this->validUpdateData([
             'role_id' => RoleLevel::Manager->value,
             'department_id' => $department->id,
         ]));

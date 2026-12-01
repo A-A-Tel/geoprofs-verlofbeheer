@@ -28,6 +28,11 @@ class UserController extends Controller
         return inertia('user/index', ['users' => $users]);
     }
 
+    public function show(User $user)
+    {
+        return response(status: 405);
+    }
+
     public function create()
     {
         $users = User::with(['department', 'role', 'data'])->get()->toArray();
@@ -64,7 +69,7 @@ class UserController extends Controller
         $userData->user()->associate($user);
         $userData->save();
 
-        return redirect()->route('user.index', ['status' => 'success', 'action' => 'store']);
+        return redirect()->route('users.index', ['status' => 'success', 'action' => 'store']);
     }
 
     public function edit(int $id)
@@ -109,14 +114,14 @@ class UserController extends Controller
         $userData->user()->associate($user);
         $userData->save();
 
-        return redirect()->route('user.index', ['status' => 'success', 'action' => 'update']);
+        return redirect()->route('users.index', ['status' => 'success', 'action' => 'update']);
     }
 
     public function destroy(User $user)
     {
         $user->delete();
 
-        return redirect()->route('user.index', ['status' => 'success', 'action' => 'destroy']);
+        return redirect()->route('users.index', ['status' => 'success', 'action' => 'destroy']);
     }
 
     private function validateUserRequest(FormRequest $request): RedirectResponse|array

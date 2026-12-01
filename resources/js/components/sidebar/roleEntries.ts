@@ -10,19 +10,19 @@ type RoleSidebarEntries = SidebarEntryProps & {
 
 const entries: RoleSidebarEntries[] = [
     {
-        href: route('leave.create'),
+        href: route('leaves.create'),
         label: 'Verlofaanvraag aanmaken',
         icon: EditIcon,
         level: RoleLevel.Employee,
     },
     {
-        href: route('user.index'),
+        href: route('users.index'),
         label: 'Gebruikers inzien',
         icon: GroupIcon,
         level: RoleLevel.OfficeManager,
     },
     {
-        href: route('leave.index'),
+        href: route('leaves.index'),
         label: 'Verlofoverzicht',
         icon: ReceiptIcon,
         level: RoleLevel.Manager,
