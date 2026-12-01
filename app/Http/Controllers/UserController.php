@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Action;
 use App\Http\Requests\UserCreateRequest;
 use App\Http\Requests\UserUpdateRequest;
 use App\Models\Department;
@@ -10,6 +11,7 @@ use App\Models\UserData;
 use App\Models\UserSetting;
 use App\RoleLevel;
 use App\StaticDepartments;
+use App\Status;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -69,7 +71,11 @@ class UserController extends Controller
         $userData->user()->associate($user);
         $userData->save();
 
-        return redirect()->route('users.index', ['status' => 'success', 'action' => 'store']);
+        return operation_redirect(
+            'users.index',
+            Status::Success,
+            Action::Store
+        );
     }
 
     public function edit(int $id)
@@ -114,14 +120,22 @@ class UserController extends Controller
         $userData->user()->associate($user);
         $userData->save();
 
-        return redirect()->route('users.index', ['status' => 'success', 'action' => 'update']);
+        return operation_redirect(
+            'users.index',
+            Status::Success,
+            Action::Update
+        );
     }
 
     public function destroy(User $user)
     {
         $user->delete();
 
-        return redirect()->route('users.index', ['status' => 'success', 'action' => 'destroy']);
+        return operation_redirect(
+            'users.index',
+            Status::Success,
+            Action::Destroy
+        );
     }
 
     private function validateUserRequest(FormRequest $request): RedirectResponse|array

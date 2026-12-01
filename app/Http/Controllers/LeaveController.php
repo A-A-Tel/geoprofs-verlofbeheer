@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Action;
 use App\Http\Requests\LeaveCreateRequest;
 use App\LeaveStatus;
 use App\Models\Leave;
 use App\Models\LeaveType;
 use App\RoleLevel;
+use App\Status;
 use Illuminate\Support\Facades\Log;
 
 class LeaveController extends Controller
@@ -27,9 +29,6 @@ class LeaveController extends Controller
     }
 
     public function show(Leave $leave) {
-
-        Log::debug($leave->id);
-
         return inertia('leave/show', ['leave' => $leave->load(['type', 'requester.data'])]);
     }
 
@@ -58,12 +57,20 @@ class LeaveController extends Controller
         $leave->type()->associate($data['type']);
 
         if ($leave->type->name === 'Verlof' && $leave->getAmountOfDays() > $user->getRemainingLeaveDays()) {
-            return redirect()->route('leaves.create', ['status' => 'failed']);
+            return operation_redirect(
+                'leaves.create',
+                Status::Failed,
+                Action::Store
+            );
         }
 
         $leave->save();
 
-        return redirect()->route('leaves.create', ['status' => 'success']);
+        return operation_redirect(
+            'leaves.index',
+            Status::Success,
+            Action::Store
+        );
     }
 
     public function edit(string $id) {}
@@ -77,7 +84,7 @@ class LeaveController extends Controller
         $user = auth()->user();
 
         if (
-            $user->role_id !== RoleLevel::Manager->value ||
+            $user->role_id !== RoleLevel::Manager ||
             $leave->supervisor_id !== $user->id ||
             $leave->status !== LeaveStatus::Created
         ) {
@@ -87,7 +94,11 @@ class LeaveController extends Controller
         $leave->status = LeaveStatus::Forwarded;
         $leave->save();
 
-        return redirect()->route('leaves.index', ['status' => 'success']);
+        return operation_redirect(
+            'leaves.index',
+            Status::Success,
+            Action::Update
+        );
     }
 
     public function approve(Leave $leave)
@@ -95,7 +106,7 @@ class LeaveController extends Controller
         $user = auth()->user();
 
         if (
-            $user->role_id !== RoleLevel::DepartmentManager->value ||
+            $user->role_id !== RoleLevel::DepartmentManager ||
             $leave->department_id !== $user->department_id ||
             $leave->status !== LeaveStatus::Forwarded
         ) {
@@ -105,18 +116,22 @@ class LeaveController extends Controller
         $leave->status = LeaveStatus::Approved;
         $leave->save();
 
-        return redirect()->route('leaves.index', ['status' => 'success']);
+        return operation_redirect(
+            'leaves.index',
+            Status::Success,
+            Action::Update
+        );
     }
 
     public function deny(Leave $leave)
     {
         $user = auth()->user();
 
-        $isManager = $user->role_id === RoleLevel::Manager->value
+        $isManager = $user->role_id === RoleLevel::Manager
             && $leave->supervisor_id === $user->id
             && $leave->status === LeaveStatus::Created;
 
-        $isDepartmentManager = $user->role_id === RoleLevel::DepartmentManager->value
+        $isDepartmentManager = $user->role_id === RoleLevel::DepartmentManager
             && $leave->department_id === $user->department_id
             && $leave->status === LeaveStatus::Forwarded;
 
@@ -127,7 +142,11 @@ class LeaveController extends Controller
         $leave->status = LeaveStatus::Denied;
         $leave->save();
 
-        return redirect()->route('leaves.index', ['status' => 'success']);
+        return operation_redirect(
+            'leaves.index',
+            Status::Success,
+            Action::Destroy
+        );
     }
 
     private function getManagerLeaves(int $manager_id)
