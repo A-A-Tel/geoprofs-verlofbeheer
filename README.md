@@ -14,7 +14,7 @@ cp .env.example .env
 php artisan key:generate
 php artisan migrate:fresh --seed
 ```
-Voor productieomgeving:
+Voor de productieomgeving:
 ```shell
 cp .env.production.example .env
 docker compose down -v
@@ -22,6 +22,7 @@ docker compose up -d --wait
 php artisan key:generate
 php artisan migrate:fresh --seed
 ```
+Let wel op dat het uitvoeren van deze commando's alle data reset!
 
 Je kan het project dan uitvoeren met:
 ```shell
