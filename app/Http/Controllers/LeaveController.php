@@ -25,7 +25,11 @@ class LeaveController extends Controller
         return inertia('leave/index', ['leaves' => $leaves]);
     }
 
-    public function show(string $id) {}
+    public function show(Leave $leave) {
+
+
+        return inertia('leave/show', ['leave' => $leave->with(['type', 'requester.data'])->firstOrFail()]);
+    }
 
     public function create()
     {
