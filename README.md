@@ -4,41 +4,41 @@
 
 Installeer de deps met:
 ```shell
-cp .env.example .env
 composer install --dev
 npm install --include=dev
-php artisan key:generate
 ```
 
-Voor het opzetten van de database voer je deze commando's uit:
+Voor het opzetten van de ontwikkelingsomgeving voer je deze commando's uit:
 ```shell
+cp .env.example .env
+php artisan key:generate
+php artisan migrate:fresh --seed
+```
+Voor productieomgeving:
+```shell
+cp .env.production.example .env
+docker compose down -v
+docker compose up -d --wait
+php artisan key:generate
 php artisan migrate:fresh --seed
 ```
 
-Je kan het project uitvoeren met:
+Je kan het project dan uitvoeren met:
 ```shell
 composer run dev
 ```
 
 ## Format
 
-Met deze commando's kun je de code standaardiseren.
-
-PHP:
+Met deze commando's kun je de code standaardiseren:
 ```shell
 php ./vendor/bin/pint
-```
-React:
-```shell
 npm run format
 npm run lint
 ```
 
 ## Testen
 
-Met deze commando kun je testen uitvoeren
-
-### Laravel
 Laravel gebruikt PHPUnit voor testen, deze zijn gemakkelijk uit de voeren met:
 ```shell
 php artisan test

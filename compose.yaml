@@ -1,0 +1,20 @@
+services:
+  database:
+    image: mariadb:latest
+    environment:
+      MARIADB_DATABASE: ${DB_DATABASE}
+      MARIADB_USER: ${DB_USERNAME}
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT}
+    ports:
+      - "3306:3306"
+    healthcheck:
+      test: [ "CMD", "mariadb", "-u", "${DB_USERNAME}", "-p${DB_PASSWORD}", "-e", "SELECT 1" ]
+      interval: 1s
+      timeout: 5s
+      retries: 15
+    volumes:
+      - mariadb_data:/var/lib/mysql
+
+volumes:
+  mariadb_data:

@@ -24,6 +24,10 @@ class Role extends Model
         'updated_at',
     ];
 
+    public $incrementing = false;
+
+    protected $keyType = 'int';
+
     protected function casts(): array
     {
         return [
