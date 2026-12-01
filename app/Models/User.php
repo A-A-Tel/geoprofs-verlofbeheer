@@ -35,7 +35,6 @@ class User extends Authenticatable
     {
         return [
             'password' => 'hashed',
-            'role_id' => RoleLevel::class,
         ];
     }
 

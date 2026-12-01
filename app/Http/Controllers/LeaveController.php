@@ -28,8 +28,9 @@ class LeaveController extends Controller
 
     public function show(Leave $leave) {
 
+        Log::debug($leave->id);
 
-        return inertia('leave/show', ['leave' => $leave->with(['type', 'requester.data'])->firstOrFail()]);
+        return inertia('leave/show', ['leave' => $leave->load(['type', 'requester.data'])]);
     }
 
     public function create()
@@ -76,12 +77,11 @@ class LeaveController extends Controller
         $user = auth()->user();
 
         if (
-            $user->role_id !== RoleLevel::Manager ||
+            $user->role_id !== RoleLevel::Manager->value ||
             $leave->supervisor_id !== $user->id ||
             $leave->status !== LeaveStatus::Created
         ) {
-            Log::warning(RoleLevel::Manager->value);
-            return redirect()->back();
+            return redirect()->route('dashboard');
         }
 
         $leave->status = LeaveStatus::Forwarded;
@@ -99,7 +99,7 @@ class LeaveController extends Controller
             $leave->department_id !== $user->department_id ||
             $leave->status !== LeaveStatus::Forwarded
         ) {
-            return redirect()->back();
+            return redirect()->route('dashboard');
         }
 
         $leave->status = LeaveStatus::Approved;
@@ -121,7 +121,7 @@ class LeaveController extends Controller
             && $leave->status === LeaveStatus::Forwarded;
 
         if (! $isManager && ! $isDepartmentManager) {
-            return redirect()->back();
+            return redirect()->route('dashboard');
         }
 
         $leave->status = LeaveStatus::Denied;
