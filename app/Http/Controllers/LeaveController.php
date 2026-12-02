@@ -52,7 +52,6 @@ class LeaveController extends Controller
         $leave->department()->associate($user->department);
         $leave->supervisor()->associate($user->supervisor);
         $leave->requester()->associate($user);
-        $leave->manager()->associate($user->department->getManager());
         $leave->type()->associate($data['type']);
 
         if ($leave->type->name === 'Verlof' && $leave->getAmountOfDays() > $user->getRemainingLeaveDays()) {
@@ -126,13 +125,13 @@ class LeaveController extends Controller
     {
         $user = auth()->user();
 
-        $isManager = $user->role_id === RoleLevel::Manager ||
-            $leave->supervisor_id === $user->id ||
-            $leave->status === LeaveStatus::Created;
+        $isManager = $user->role_id !== RoleLevel::Manager ||
+            $leave->supervisor_id !== $user->id ||
+            $leave->status !== LeaveStatus::Created;
 
-        $isDepartmentManager = $user->role_id === RoleLevel::DepartmentManager ||
-            $leave->department_id === $user->department_id ||
-            $leave->status === LeaveStatus::Forwarded;
+        $isDepartmentManager = $user->role_id !== RoleLevel::DepartmentManager ||
+            $leave->department_id !== $user->department_id ||
+            $leave->status !== LeaveStatus::Forwarded;
 
         if ($isManager === $isDepartmentManager) {
             return redirect()->route('dashboard');

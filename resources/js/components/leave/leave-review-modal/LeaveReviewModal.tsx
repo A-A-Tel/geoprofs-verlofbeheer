@@ -1,5 +1,6 @@
-import { Leave } from '@/types';
+import { Leave, RoleLevel } from '@/types/types';
 import { Form, Link } from '@inertiajs/react';
+import { useTypedPage } from '@/hooks/typedPage';
 
 export type LeaveRequestOverviewProps = {
     leave: Leave;
@@ -25,7 +26,18 @@ function laravelDateToInput(laravelDate: string,) {
 
 export function LeaveReviewModal({ leave }: LeaveRequestOverviewProps) {
 
-    console.log(leave.id);
+    const {
+        props
+    } = useTypedPage();
+
+    let positiveRoute = 'leaves.forward';
+    let positiveColor = 'bg-secondary'
+    let positiveTitle = 'Doorzetten';
+    if (props.auth?.role.id === RoleLevel.DepartmentManager) {
+        positiveRoute = 'leaves.approve';
+        positiveColor = 'bg-action-good';
+        positiveTitle = 'Goedkeuren';
+    }
 
     return (
         <Form
@@ -93,21 +105,23 @@ export function LeaveReviewModal({ leave }: LeaveRequestOverviewProps) {
                 <div className={'flex gap-5'}>
                     <Link
                         method={'patch'}
-                        href={route('leaves.forward', { id: leave.id })}
-                        className={
-                            'bg-secondary border-text-secondary mt-9 flex w-2/4 cursor-pointer items-center justify-center rounded-md border-2 p-2 text-xl font-bold md:text-2xl'
-                        }
-                    >
-                        Doorzetten
-                    </Link>
-                    <Link
-                        method={'patch'}
                         href={route('leaves.deny', { id: leave.id })}
                         className={
                             'border-text-secondary bg-accent-bad mt-9 flex w-2/4 cursor-pointer items-center justify-center rounded-md border-2 p-2 text-xl font-bold md:text-2xl'
                         }
                     >
                         Afkeuren
+                    </Link>
+                    <Link
+                        method={'patch'}
+                        href={route(positiveRoute, { id: leave.id })}
+                        className={
+                            `border-text-secondary mt-9 flex w-2/4 cursor-pointer items-center justify-center rounded-md border-2 p-2 text-xl font-bold md:text-2xl
+                            ${positiveColor}
+                            `
+                        }
+                    >
+                        {positiveTitle}
                     </Link>
                 </div>
             </div>

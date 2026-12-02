@@ -199,14 +199,7 @@ export function UserEditModal({ departments, users, user }: UserEditModelProps) 
                 {changePassword && <input name="password" required type="hidden" value={password} />}
 
                 <div className={'flex gap-6'}>
-                    <button
-                        type="submit"
-                        className={
-                            'bg-secondary border-text-secondary mt-9 flex w-2/4 cursor-pointer items-center justify-center rounded-md border-2 p-2 text-xl font-bold md:text-2xl'
-                        }
-                    >
-                        Bewerken
-                    </button>
+                    type="submit"
                     <Link
                         method="delete"
                         href={route('users.destroy', { id: user.id })}
@@ -216,6 +209,13 @@ export function UserEditModal({ departments, users, user }: UserEditModelProps) 
                     >
                         Verwijderen
                     </Link>
+                    <button
+                        className={
+                            'bg-secondary border-text-secondary mt-9 flex w-2/4 cursor-pointer items-center justify-center rounded-md border-2 p-2 text-xl font-bold md:text-2xl'
+                        }
+                    >
+                        Bewerken
+                    </button>
                 </div>
             </Form>
         </div>
