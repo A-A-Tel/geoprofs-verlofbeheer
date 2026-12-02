@@ -32,6 +32,7 @@ class Role extends Model
     {
         return [
             'id' => RoleLevel::class,
+            'parent_id' => RoleLevel::class,
         ];
     }
 

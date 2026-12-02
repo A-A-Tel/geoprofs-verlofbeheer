@@ -2,26 +2,15 @@ import { InfoPopup, InfoPopupData } from '@/components/info-popup/InfoPopup';
 import { Sidebar } from '@/components/sidebar';
 import { UserList } from '@/components/user-list';
 import { useTypedPage } from '@/hooks/typedPage';
-import { Action, Status, UserData } from '@/types/types';
+import { Action, Status, User } from '@/types/types';
 import { useEffect, useState } from 'react';
 import { serializeAction } from '@/helpers/serializationHelpers';
 
 type PasswordChangeState = "changed" | "unchanged";
 
 type UserOverviewProps = {
-    users: UserData[];
+    users: User[];
 };
-
-function getActionMessage(action: Action): string {
-    switch (action) {
-        case 'store':
-            return 'aangemaakt';
-        case 'update':
-            return 'bewerkt';
-        case 'destroy':
-            return 'verwijderd';
-    }
-}
 
 export default function Index({ users }: UserOverviewProps) {
     const [popup, setPopup] = useState<InfoPopupData>({ content: '', title: '', isOpen: false });

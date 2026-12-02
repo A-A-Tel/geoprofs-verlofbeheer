@@ -1,9 +1,9 @@
 import { UserListEntry } from '@/components/user-list/UserListEntry';
-import { UserData } from '@/types';
+import { User } from '@/types';
 import { Link } from '@inertiajs/react';
 
 export type UserListOverviewProps = {
-    users: UserData[];
+    users: User[];
 };
 
 export function UserList({ users }: UserListOverviewProps) {
@@ -14,7 +14,7 @@ export function UserList({ users }: UserListOverviewProps) {
             </Link>
             <div className="flex flex-wrap items-center gap-3 p-5">
                 {users.map((user) => (
-                    <UserListEntry key={user.user_id} id={user.user_id} first_name={user.first_name} last_name={user.last_name} />
+                    <UserListEntry key={user.id} id={user.id} first_name={user.data.first_name} last_name={user.data.last_name} />
                 ))}
             </div>
         </div>

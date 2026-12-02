@@ -9,7 +9,6 @@ use App\Models\Leave;
 use App\Models\LeaveType;
 use App\RoleLevel;
 use App\Status;
-use Illuminate\Support\Facades\Log;
 
 class LeaveController extends Controller
 {
@@ -20,7 +19,7 @@ class LeaveController extends Controller
         if ($user->role->id === RoleLevel::Manager) {
             $leaves = $this->getManagerLeaves($user->id);
         } elseif ($user->role->id === RoleLevel::DepartmentManager) {
-            $leaves = $this->getDepartmentManagerLeaves($user->id);
+            $leaves = $this->getDepartmentManagerLeaves($user->department_id);
         } else {
             return redirect()->route('dashboard');
         }
@@ -97,7 +96,7 @@ class LeaveController extends Controller
         return operation_redirect(
             'leaves.index',
             Status::Success,
-            Action::Update
+            Action::Store
         );
     }
 
@@ -127,15 +126,15 @@ class LeaveController extends Controller
     {
         $user = auth()->user();
 
-        $isManager = $user->role_id === RoleLevel::Manager
-            && $leave->supervisor_id === $user->id
-            && $leave->status === LeaveStatus::Created;
+        $isManager = $user->role_id === RoleLevel::Manager ||
+            $leave->supervisor_id === $user->id ||
+            $leave->status === LeaveStatus::Created;
 
-        $isDepartmentManager = $user->role_id === RoleLevel::DepartmentManager
-            && $leave->department_id === $user->department_id
-            && $leave->status === LeaveStatus::Forwarded;
+        $isDepartmentManager = $user->role_id === RoleLevel::DepartmentManager ||
+            $leave->department_id === $user->department_id ||
+            $leave->status === LeaveStatus::Forwarded;
 
-        if (! $isManager && ! $isDepartmentManager) {
+        if ($isManager === $isDepartmentManager) {
             return redirect()->route('dashboard');
         }
 
