@@ -4,6 +4,7 @@ import { UserList } from '@/components/user-list';
 import { useTypedPage } from '@/hooks/typedPage';
 import { Action, Status, UserData } from '@/types/types';
 import { useEffect, useState } from 'react';
+import { serializeAction } from '@/helpers/serializationHelpers';
 
 type PasswordChangeState = "changed" | "unchanged";
 
@@ -34,11 +35,16 @@ export default function Index({ users }: UserOverviewProps) {
 
     useEffect(() => {
         if (status === 'success') {
-            const message = action !== null ? getActionMessage(action) : 'behandeld';
+            const actionMessage = serializeAction(action);
+            const isPasswordChanged = passwordState === 'changed'
 
             setPopup({
                 title: 'Gelukt!',
-                content: `Gebruiker ${message}${passwordState === 'changed'  ? ', het wachtwoord is gekopieerd naar klembord.' : '.'}`,
+                content: `Gebruiker ${actionMessage}${
+                    isPasswordChanged
+                        ? ', het wachtwoord is gekopieerd naar klembord.'
+                        : '.'
+                }`,
                 isOpen: true,
             });
         }
