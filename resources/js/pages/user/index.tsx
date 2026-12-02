@@ -1,12 +1,12 @@
 import { InfoPopup, InfoPopupData } from '@/components/info-popup/InfoPopup';
 import { Sidebar } from '@/components/sidebar';
 import { UserList } from '@/components/user-list';
+import { serializeAction } from '@/helpers/serializationHelpers';
 import { useTypedPage } from '@/hooks/typedPage';
 import { Action, Status, User } from '@/types/propObjects';
 import { useEffect, useState } from 'react';
-import { serializeAction } from '@/helpers/serializationHelpers';
 
-type PasswordChangeState = "changed" | "unchanged";
+type PasswordChangeState = 'changed' | 'unchanged';
 
 type UserOverviewProps = {
     users: User[];
@@ -25,19 +25,15 @@ export default function Index({ users }: UserOverviewProps) {
     useEffect(() => {
         if (status === 'success') {
             const actionMessage = serializeAction(action);
-            const isPasswordChanged = passwordState === 'changed'
+            const isPasswordChanged = passwordState === 'changed';
 
             setPopup({
                 title: 'Gelukt!',
-                content: `Gebruiker ${actionMessage}${
-                    isPasswordChanged
-                        ? ', het wachtwoord is gekopieerd naar klembord.'
-                        : '.'
-                }`,
+                content: `Gebruiker ${actionMessage}${isPasswordChanged ? ', het wachtwoord is gekopieerd naar klembord.' : '.'}`,
                 isOpen: true,
             });
         }
-    }, [action, status]);
+    }, [action, status, passwordState]);
 
     const closePopup = () => {
         setPopup((popup) => ({

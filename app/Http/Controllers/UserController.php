@@ -77,7 +77,7 @@ class UserController extends Controller
             Status::Success,
             Action::Store,
             [
-                "password" => "changed"
+                'password' => 'changed',
             ]
         );
     }
@@ -122,7 +122,7 @@ class UserController extends Controller
             Status::Success,
             Action::Update,
             [
-                "password" => isset($data['password']) ? "changed" : "unchanged"
+                'password' => isset($data['password']) ? 'changed' : 'unchanged',
             ]
         );
     }
@@ -198,7 +198,7 @@ class UserController extends Controller
         }
 
         // Managers automatically receive their department manager as supervisor.
-        if ($departmentId != null && Department::find($departmentId)->getManager() == null) {;
+        if ($departmentId != null && Department::find($departmentId)->getManager() == null) {
 
             throw ValidationException::withMessages([
                 'department_id' => 'Deze afdeling heeft nog geen leider, wijs er eerst eentje toe.',
@@ -209,6 +209,7 @@ class UserController extends Controller
 
         return $data;
     }
+
     private function compareArrKeyIfSet(array $array, string $key, mixed $comparable): bool
     {
         if (! array_key_exists($key, $array)) {

@@ -9,7 +9,6 @@ function operation_redirect(
     Status $status,
     Action $action,
     array $custom = []
-): RedirectResponse
-{
+): RedirectResponse {
     return redirect()->route($route, array_merge(['status' => $status->value, 'action' => $action->value], $custom));
 }

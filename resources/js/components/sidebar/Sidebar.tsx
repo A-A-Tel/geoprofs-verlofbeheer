@@ -1,8 +1,8 @@
+import { getFilteredEntries } from '@/helpers/roleHelpers';
 import { useTypedPage } from '@/hooks/typedPage';
 import LogoutIcon from '@mui/icons-material/Logout';
 import { ReactNode } from 'react';
 import { SidebarEntry } from './SidebarEntry';
-import { getFilteredEntries } from '@/helpers/roleHelpers';
 
 export type SidebarProps = {
     children: ReactNode;

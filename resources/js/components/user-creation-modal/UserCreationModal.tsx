@@ -1,9 +1,8 @@
+import { generatePassword } from '@/helpers/generationHelpers';
+import { getRoleName } from '@/helpers/roleHelpers';
 import { Department, RoleLevel, StaticDepartments, User } from '@/types/propObjects';
 import { Form } from '@inertiajs/react';
 import { useState } from 'react';
-import { getRoleName } from '@/helpers/roleHelpers';
-import { generatePassword } from '@/helpers/generationHelpers';
-
 
 type Props = {
     departments: Department[];
@@ -18,7 +17,6 @@ export function UserCreationModal({ departments, users }: Props) {
 
     let showSupervisor = false;
     let showDepartment = true;
-    let defaultDepartment = 0;
 
     if (role === RoleLevel.Employee) {
         if (department != 0) {
@@ -29,9 +27,7 @@ export function UserCreationModal({ departments, users }: Props) {
         showDepartment = false;
     }
 
-    departments = departments.filter(
-        department => department.id !== StaticDepartments.Ict && department.id !== StaticDepartments.Office
-    );
+    departments = departments.filter((department) => department.id !== StaticDepartments.Ict && department.id !== StaticDepartments.Office);
 
     return (
         <div className={`my-auto`}>

@@ -1,21 +1,24 @@
+import { InfoPopup, InfoPopupData } from '@/components/info-popup/InfoPopup';
 import { LeaveList } from '@/components/leave/leave-list';
 import { Sidebar } from '@/components/sidebar';
+import { useTypedPage } from '@/hooks/typedPage';
 import { Action, Leave, Status } from '@/types';
 import { useEffect, useState } from 'react';
-import { InfoPopup, InfoPopupData } from '@/components/info-popup/InfoPopup';
-import { useTypedPage } from '@/hooks/typedPage';
-import { serializeAction } from '@/helpers/serializationHelpers';
 
 type LeaveOverviewProps = {
     leaves: Leave[];
 };
 
-function getCustomActionMessage(action: Action|null): string {
+function getCustomActionMessage(action: Action | null): string {
     switch (action) {
-        case 'store': return 'doorgezet';
-        case 'update': return 'goedgekeurd';
-        case 'destroy': return 'afgekeurd';
-        default: return 'behandeld';
+        case 'store':
+            return 'doorgezet';
+        case 'update':
+            return 'goedgekeurd';
+        case 'destroy':
+            return 'afgekeurd';
+        default:
+            return 'behandeld';
     }
 }
 

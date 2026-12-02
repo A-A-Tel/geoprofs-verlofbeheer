@@ -40,8 +40,8 @@ class UserCreateRequest extends FormRequest
             'password' => 'required',
             'role_id' => ['required', Rule::enum(RoleLevel::class)],
             'supervisor_id' => 'nullable|exists:users,id',
-            'department_id' => 'required_unless:role_id=' . RoleLevel::OfficeManager->value . ',' . RoleLevel::Administrator->value .
-                '|exists:departments,id'
+            'department_id' => 'required_unless:role_id='.RoleLevel::OfficeManager->value.','.RoleLevel::Administrator->value.
+                '|exists:departments,id',
         ];
     }
 }

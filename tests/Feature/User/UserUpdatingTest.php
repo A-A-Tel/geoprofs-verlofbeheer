@@ -35,7 +35,7 @@ class UserUpdatingTest extends TestCase
 
     private function updateUser(User $user, array $data): TestResponse
     {
-        return $this->put('/users/' . $user->id, $data);
+        return $this->put('/users/'.$user->id, $data);
     }
 
     // ---------------------------------------------------------
@@ -421,7 +421,6 @@ class UserUpdatingTest extends TestCase
     public function test_regular_role_can_be_changed_if_current_department_is_not_static(): void
     {
         $this->actingAsOfficeManager();
-
 
         $user = $this->createUser();
 

@@ -44,7 +44,7 @@ class UserUpdateRequest extends FormRequest
 
                 if (
                     $this->exists('department_id') &&
-                    !$this->exists('role_id') &&
+                    ! $this->exists('role_id') &&
                     in_array($user->role_id, $specialRoles)
                 ) {
                     $validator->errors()->add(
@@ -55,8 +55,8 @@ class UserUpdateRequest extends FormRequest
 
                 if (
                     $this->exists('role_id') &&
-                    !$this->exists('department_id') &&
-                    !in_array((int) $this->input('role_id'), $specialRoles)
+                    ! $this->exists('department_id') &&
+                    ! in_array((int) $this->input('role_id'), $specialRoles)
                 ) {
                     $staticDepartments = array_map(
                         fn (StaticDepartments $department) => $department->value,

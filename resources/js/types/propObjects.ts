@@ -8,7 +8,7 @@ export enum RoleLevel {
 
 export enum StaticDepartments {
     Ict = 1,
-    Office = 2
+    Office = 2,
 }
 
 export type Department = {
@@ -56,7 +56,7 @@ export type Leave = {
     requester: User;
     reason: string;
     start_on: string;
-    end_on: string|null;
+    end_on: string | null;
 };
 export type Status = 'success' | 'failed';
 export type Action = 'store' | 'update' | 'destroy';

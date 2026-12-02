@@ -1,17 +1,15 @@
+import { useTypedPage } from '@/hooks/typedPage';
 import { Leave, RoleLevel } from '@/types/propObjects';
 import { Form, Link } from '@inertiajs/react';
-import { useTypedPage } from '@/hooks/typedPage';
 
 export type LeaveRequestOverviewProps = {
     leave: Leave;
 };
 
-function laravelDateToInput(laravelDate: string,) {
+function laravelDateToInput(laravelDate: string) {
     if (!laravelDate) return '';
 
-    const normalizedString = laravelDate.includes(' ') && !laravelDate.includes('T')
-        ? laravelDate.replace(' ', 'T')
-        : laravelDate;
+    const normalizedString = laravelDate.includes(' ') && !laravelDate.includes('T') ? laravelDate.replace(' ', 'T') : laravelDate;
 
     const date = new Date(normalizedString);
 
@@ -25,13 +23,10 @@ function laravelDateToInput(laravelDate: string,) {
 }
 
 export function LeaveReviewModal({ leave }: LeaveRequestOverviewProps) {
-
-    const {
-        props
-    } = useTypedPage();
+    const { props } = useTypedPage();
 
     let positiveRoute = 'leaves.forward';
-    let positiveColor = 'bg-secondary'
+    let positiveColor = 'bg-secondary';
     let positiveTitle = 'Doorzetten';
     if (props.auth?.role.id === RoleLevel.DepartmentManager) {
         positiveRoute = 'leaves.approve';
@@ -61,7 +56,9 @@ export function LeaveReviewModal({ leave }: LeaveRequestOverviewProps) {
                         disabled={true}
                         placeholder={leave.requester.data.first_name + ' ' + leave.requester.data.last_name}
                         type={'text'}
-                        className={'bg-primary-dark border-text-secondary flex w-full items-center justify-center rounded-md border-2 p-2 text-lg font-bold md:text-xl'}
+                        className={
+                            'bg-primary-dark border-text-secondary flex w-full items-center justify-center rounded-md border-2 p-2 text-lg font-bold md:text-xl'
+                        }
                     />
                 </div>
                 <div className={'flex flex-col gap-2'}>
@@ -71,7 +68,9 @@ export function LeaveReviewModal({ leave }: LeaveRequestOverviewProps) {
                         disabled={true}
                         placeholder={leave.type.name}
                         type={'text'}
-                        className={'bg-primary-dark border-text-secondary flex w-full items-center justify-center rounded-md border-2 p-2 text-lg font-bold md:text-xl'}
+                        className={
+                            'bg-primary-dark border-text-secondary flex w-full items-center justify-center rounded-md border-2 p-2 text-lg font-bold md:text-xl'
+                        }
                     />
                 </div>
                 <div className={'flex gap-6'}>
@@ -87,7 +86,7 @@ export function LeaveReviewModal({ leave }: LeaveRequestOverviewProps) {
                         name="end"
                         required
                         disabled={true}
-                        placeholder={leave.end_on !== null ? laravelDateToInput(leave.end_on) : "Geen einddatum / Enkele dag"}
+                        placeholder={leave.end_on !== null ? laravelDateToInput(leave.end_on) : 'Geen einddatum / Enkele dag'}
                         type="text"
                         maxLength={32}
                         className="bg-primary-dark border-text-secondary flex w-full items-center justify-center rounded-md border-2 p-2 text-lg font-bold md:text-xl"
@@ -99,7 +98,9 @@ export function LeaveReviewModal({ leave }: LeaveRequestOverviewProps) {
                         name="reason"
                         disabled={true}
                         placeholder={leave.reason}
-                        className={'bg-primary-dark border-text-secondary flex w-full items-center justify-center rounded-md border-2 p-2 text-lg font-bold md:text-xl'}
+                        className={
+                            'bg-primary-dark border-text-secondary flex w-full items-center justify-center rounded-md border-2 p-2 text-lg font-bold md:text-xl'
+                        }
                     />
                 </div>
                 <div className={'flex gap-5'}>
@@ -115,11 +116,7 @@ export function LeaveReviewModal({ leave }: LeaveRequestOverviewProps) {
                     <Link
                         method={'patch'}
                         href={route(positiveRoute, { id: leave.id })}
-                        className={
-                            `border-text-secondary mt-9 flex w-2/4 cursor-pointer items-center justify-center rounded-md border-2 p-2 text-xl font-bold md:text-2xl
-                            ${positiveColor}
-                            `
-                        }
+                        className={`border-text-secondary mt-9 flex w-2/4 cursor-pointer items-center justify-center rounded-md border-2 p-2 text-xl font-bold md:text-2xl ${positiveColor} `}
                     >
                         {positiveTitle}
                     </Link>
