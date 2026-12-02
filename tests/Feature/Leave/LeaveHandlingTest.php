@@ -16,25 +16,20 @@ class LeaveHandlingTest extends TestCase
 
     private function createLeave(LeaveStatus $status = LeaveStatus::Created): Leave
     {
-        $department = Department::factory()->create();
+        $departmentManager = User::factory()->departmentManager()->create();
 
         $supervisor = User::factory()->manager()->create([
-            'department_id' => $department->id,
-        ]);
-
-        $departmentManager = User::factory()->departmentManager()->create([
-            'department_id' => $department->id,
+            'department_id' => $departmentManager->department_id,
         ]);
 
         $requester = User::factory()->employee()->create([
-            'department_id' => $department->id,
+            'department_id' => $departmentManager->department_id,
         ]);
 
         return Leave::forceCreate([
-            'department_id' => $department->id,
+            'department_id' => $departmentManager->department_id,
             'requester_id' => $requester->id,
             'supervisor_id' => $supervisor->id,
-            'manager_id' => $departmentManager->id,
             'type_id' => LeaveType::firstOrFail()->id,
             'reason' => 'Test vacation',
             'start_on' => now()->addDays(5),
@@ -53,7 +48,7 @@ class LeaveHandlingTest extends TestCase
 
         $response = $this->patch(route('leaves.forward', $leave));
 
-        $response->assertRedirect(route('leaves.index', ['status' => 'success']));
+        $response->assertRedirect(route('leaves.index', ['status' => 'success', 'action' => 'store']));
 
         $this->assertEquals(LeaveStatus::Forwarded, $leave->fresh()->status);
     }
@@ -108,11 +103,11 @@ class LeaveHandlingTest extends TestCase
     {
         $leave = $this->createLeave(LeaveStatus::Forwarded);
 
-        $this->actingAs($leave->manager);
+        $this->actingAs($leave->department->getManager());
 
         $response = $this->patch(route('leaves.approve', $leave));
 
-        $response->assertRedirect(route('leaves.index', ['status' => 'success']));
+        $response->assertRedirect(route('leaves.index', ['status' => 'success', 'action' => 'update']));
 
         $this->assertEquals(LeaveStatus::Approved, $leave->fresh()->status);
     }
@@ -149,9 +144,9 @@ class LeaveHandlingTest extends TestCase
 
     public function test_department_manager_cannot_approve_leave_that_has_not_been_forwarded()
     {
-        $leave = $this->createLeave(LeaveStatus::Created);
+        $leave = $this->createLeave();
 
-        $this->actingAs($leave->manager);
+        $this->actingAs($leave->department->getManager());
 
         $response = $this->patch(route('leaves.approve', $leave));
 
@@ -169,7 +164,7 @@ class LeaveHandlingTest extends TestCase
 
         $response = $this->patch(route('leaves.deny', $leave));
 
-        $response->assertRedirect(route('leaves.index', ['status' => 'success']));
+        $response->assertRedirect(route('leaves.index', ['status' => 'success', 'action' => 'destroy']));
 
         $this->assertEquals(LeaveStatus::Denied, $leave->fresh()->status);
     }
@@ -178,11 +173,11 @@ class LeaveHandlingTest extends TestCase
     {
         $leave = $this->createLeave(LeaveStatus::Forwarded);
 
-        $this->actingAs($leave->manager);
+        $this->actingAs($leave->department->getManager());
 
         $response = $this->patch(route('leaves.deny', $leave));
 
-        $response->assertRedirect(route('leaves.index', ['status' => 'success']));
+        $response->assertRedirect(route('leaves.index', ['status' => 'success', 'action' => 'destroy']));
 
         $this->assertEquals(LeaveStatus::Denied, $leave->fresh()->status);
     }
@@ -237,7 +232,7 @@ class LeaveHandlingTest extends TestCase
     {
         $leave = $this->createLeave();
 
-        $this->actingAs($leave->manager);
+        $this->actingAs($leave->department->getManager());
 
         $response = $this->patch(route('leaves.deny', $leave));
 

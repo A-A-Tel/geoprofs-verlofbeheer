@@ -19,6 +19,8 @@ class UserCreationTest extends TestCase
 
     private function validPayload(array $overrides = []): array
     {
+        $departmentManager = User::factory()->departmentManager()->create();
+
         return array_merge([
             'first_name' => 'John',
             'last_name' => 'Doe',
@@ -29,7 +31,7 @@ class UserCreationTest extends TestCase
             'annual_leave_days' => 25,
             'password' => 'password123',
             'role_id' => RoleLevel::Employee->value,
-            'department_id' => Department::factory()->create()->id,
+            'department_id' => $departmentManager->department_id,
             'supervisor_id' => User::factory()->manager()->create()->id,
         ], $overrides);
     }
@@ -63,7 +65,7 @@ class UserCreationTest extends TestCase
             ->post($this->endpoint, $this->validPayload())
             ->assertForbidden();
 
-        $this->assertDatabaseCount('users', 4);
+        $this->assertDatabaseCount('users', 5);
     }
 
     public function test_office_manager_can_create_user(): void
