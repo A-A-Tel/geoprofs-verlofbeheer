@@ -25,13 +25,8 @@ export function UserCreationModal({ departments, users }: Props) {
             showSupervisor = true;
         }
     }
-    if (role === RoleLevel.Administrator) {
+    if (role === RoleLevel.Administrator || role === RoleLevel.OfficeManager) {
         showDepartment = false;
-        defaultDepartment = StaticDepartments.Ict;
-    }
-    if (role === RoleLevel.OfficeManager) {
-        showDepartment = false;
-        defaultDepartment = StaticDepartments.Office;
     }
 
     departments = departments.filter(
@@ -111,33 +106,30 @@ export function UserCreationModal({ departments, users }: Props) {
                     })}
                 </select>
 
-                {role !== 0 && showDepartment
-                    ? (
-                        <>
-                            <h2 className="mt-9 mb-4 text-xl font-semibold md:text-2xl">Afdeling</h2>
-                            <select
-                                required
-                                name="department_id"
-                                value={department || ''}
-                                onChange={(e) => {
-                                    setDepartment(Number(e.target.value));
-                                    setSupervisor(0);
-                                }}
-                                className="bg-primary-dark border-text-secondary flex w-full cursor-pointer items-center justify-center rounded-md border-2 p-2 text-lg font-bold md:text-xl"
-                            >
-                                <option value="" disabled>
-                                    Kies een department
+                {role !== 0 && showDepartment && (
+                    <>
+                        <h2 className="mt-9 mb-4 text-xl font-semibold md:text-2xl">Afdeling</h2>
+                        <select
+                            required
+                            name="department_id"
+                            value={department || ''}
+                            onChange={(e) => {
+                                setDepartment(Number(e.target.value));
+                                setSupervisor(0);
+                            }}
+                            className="bg-primary-dark border-text-secondary flex w-full cursor-pointer items-center justify-center rounded-md border-2 p-2 text-lg font-bold md:text-xl"
+                        >
+                            <option value="" disabled>
+                                Kies een department
+                            </option>
+                            {departments.map((department) => (
+                                <option key={department.id} value={department.id}>
+                                    {department.name}
                                 </option>
-                                {departments.map((department) => (
-                                    <option key={department.id} value={department.id}>
-                                        {department.name}
-                                    </option>
-                                ))}
-                            </select>
-                        </>
-                    )
-                    : <input required name='department_id' type='hidden' value={defaultDepartment} />
-                }
+                            ))}
+                        </select>
+                    </>
+                )}
 
                 {showSupervisor && (
                     <>
