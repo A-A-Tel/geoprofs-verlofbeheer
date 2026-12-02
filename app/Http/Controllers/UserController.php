@@ -25,7 +25,7 @@ class UserController extends Controller
             return redirect()->route('dashboard');
         }
 
-        $users = UserData::all();
+        $users = User::with('data')->get();
 
         return inertia('user/index', ['users' => $users]);
     }

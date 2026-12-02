@@ -6,6 +6,11 @@ export enum RoleLevel {
     Administrator = 5,
 }
 
+export enum StaticDepartments {
+    Ict = 1,
+    Office = 2
+}
+
 export type Department = {
     id: number;
     name: string;

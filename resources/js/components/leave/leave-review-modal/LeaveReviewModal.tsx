@@ -1,4 +1,4 @@
-import { Leave, RoleLevel } from '@/types/types';
+import { Leave, RoleLevel } from '@/types/propObjects';
 import { Form, Link } from '@inertiajs/react';
 import { useTypedPage } from '@/hooks/typedPage';
 

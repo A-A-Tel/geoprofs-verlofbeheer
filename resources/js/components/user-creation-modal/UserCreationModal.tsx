@@ -1,4 +1,4 @@
-import { Department, RoleLevel, User } from '@/types/types';
+import { Department, RoleLevel, StaticDepartments, User } from '@/types/propObjects';
 import { Form } from '@inertiajs/react';
 import { useState } from 'react';
 import { getRoleName } from '@/helpers/roleHelpers';
@@ -16,21 +16,27 @@ export function UserCreationModal({ departments, users }: Props) {
     const [supervisor, setSupervisor] = useState(0);
     const [password] = useState(generatePassword());
 
-    let IsDepartment = true;
     let showSupervisor = false;
+    let showDepartment = true;
+    let defaultDepartment = 0;
 
-    if (role == RoleLevel.OfficeManager) {
-        IsDepartment = false;
-    }
-    if (role == RoleLevel.Administrator) {
-        IsDepartment = false;
-    }
-
-    if (role == RoleLevel.Employee) {
+    if (role === RoleLevel.Employee) {
         if (department != 0) {
             showSupervisor = true;
         }
     }
+    if (role === RoleLevel.Administrator) {
+        showDepartment = false;
+        defaultDepartment = StaticDepartments.Ict;
+    }
+    if (role === RoleLevel.OfficeManager) {
+        showDepartment = false;
+        defaultDepartment = StaticDepartments.Office;
+    }
+
+    departments = departments.filter(
+        department => department.id !== StaticDepartments.Ict && department.id !== StaticDepartments.Office
+    );
 
     return (
         <div className={`my-auto`}>
@@ -105,30 +111,33 @@ export function UserCreationModal({ departments, users }: Props) {
                     })}
                 </select>
 
-                {IsDepartment && (
-                    <>
-                        <h2 className="mt-9 mb-4 text-xl font-semibold md:text-2xl">Afdeling</h2>
-                        <select
-                            required
-                            name="department_id"
-                            value={department || ''}
-                            onChange={(e) => {
-                                setDepartment(Number(e.target.value));
-                                setSupervisor(0);
-                            }}
-                            className="bg-primary-dark border-text-secondary flex w-full cursor-pointer items-center justify-center rounded-md border-2 p-2 text-lg font-bold md:text-xl"
-                        >
-                            <option value="" disabled>
-                                Kies een department
-                            </option>
-                            {departments.map((department) => (
-                                <option key={department.id} value={department.id}>
-                                    {department.name}
+                {role !== 0 && showDepartment
+                    ? (
+                        <>
+                            <h2 className="mt-9 mb-4 text-xl font-semibold md:text-2xl">Afdeling</h2>
+                            <select
+                                required
+                                name="department_id"
+                                value={department || ''}
+                                onChange={(e) => {
+                                    setDepartment(Number(e.target.value));
+                                    setSupervisor(0);
+                                }}
+                                className="bg-primary-dark border-text-secondary flex w-full cursor-pointer items-center justify-center rounded-md border-2 p-2 text-lg font-bold md:text-xl"
+                            >
+                                <option value="" disabled>
+                                    Kies een department
                                 </option>
-                            ))}
-                        </select>
-                    </>
-                )}
+                                {departments.map((department) => (
+                                    <option key={department.id} value={department.id}>
+                                        {department.name}
+                                    </option>
+                                ))}
+                            </select>
+                        </>
+                    )
+                    : <input required name='department_id' type='hidden' value={defaultDepartment} />
+                }
 
                 {showSupervisor && (
                     <>

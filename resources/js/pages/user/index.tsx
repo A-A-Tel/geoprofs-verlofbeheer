@@ -2,7 +2,7 @@ import { InfoPopup, InfoPopupData } from '@/components/info-popup/InfoPopup';
 import { Sidebar } from '@/components/sidebar';
 import { UserList } from '@/components/user-list';
 import { useTypedPage } from '@/hooks/typedPage';
-import { Action, Status, User } from '@/types/types';
+import { Action, Status, User } from '@/types/propObjects';
 import { useEffect, useState } from 'react';
 import { serializeAction } from '@/helpers/serializationHelpers';
 

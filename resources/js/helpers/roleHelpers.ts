@@ -1,5 +1,5 @@
 import { SidebarEntryProps } from '@/components/sidebar/SidebarEntry';
-import { Role, RoleLevel } from '@/types/types';
+import { Role, RoleLevel } from '@/types/propObjects';
 import EditIcon from '@mui/icons-material/Edit';
 import GroupIcon from '@mui/icons-material/Group';
 import ReceiptIcon from '@mui/icons-material/Receipt';
