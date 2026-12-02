@@ -49,7 +49,7 @@ export function LeaveReviewModal({ leave }: LeaveRequestOverviewProps) {
                         disabled={true}
                         placeholder={leave.requester.data.first_name + ' ' + leave.requester.data.last_name}
                         type={'text'}
-                        className={'bg-primary-dark border-text-secondary rounded-md border-2 p-2'}
+                        className={'bg-primary-dark border-text-secondary flex w-full items-center justify-center rounded-md border-2 p-2 text-lg font-bold md:text-xl'}
                     />
                 </div>
                 <div className={'flex flex-col gap-2'}>
@@ -59,7 +59,7 @@ export function LeaveReviewModal({ leave }: LeaveRequestOverviewProps) {
                         disabled={true}
                         placeholder={leave.type.name}
                         type={'text'}
-                        className={'bg-primary-dark border-text-secondary rounded-md border-2 p-2'}
+                        className={'bg-primary-dark border-text-secondary flex w-full items-center justify-center rounded-md border-2 p-2 text-lg font-bold md:text-xl'}
                     />
                 </div>
                 <div className={'flex gap-6'}>
@@ -87,7 +87,7 @@ export function LeaveReviewModal({ leave }: LeaveRequestOverviewProps) {
                         name="reason"
                         disabled={true}
                         placeholder={leave.reason}
-                        className={'bg-primary-dark border-text-secondary rounded-md border-2 p-2'}
+                        className={'bg-primary-dark border-text-secondary flex w-full items-center justify-center rounded-md border-2 p-2 text-lg font-bold md:text-xl'}
                     />
                 </div>
                 <div className={'flex gap-5'}>

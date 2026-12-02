@@ -67,7 +67,7 @@ class LeaveController extends Controller
         $leave->save();
 
         return operation_redirect(
-            'leaves.index',
+            'leaves.create',
             Status::Success,
             Action::Store
         );

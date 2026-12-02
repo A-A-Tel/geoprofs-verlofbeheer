@@ -2,11 +2,13 @@
 
 use App\Action;
 use App\Status;
+use Illuminate\Http\RedirectResponse;
 
 function operation_redirect(
     string $route,
     Status $status,
     Action $action,
-) {
-    return redirect()->route($route)->with(['status' => $status->value, 'action' => $action->value]);
+): RedirectResponse
+{
+    return redirect()->route($route, ['status' => $status->value, 'action' => $action->value]);
 }

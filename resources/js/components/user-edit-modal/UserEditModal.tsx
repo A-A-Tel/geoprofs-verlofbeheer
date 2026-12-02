@@ -199,7 +199,7 @@ export function UserEditModal({ departments, users, user }: UserEditModelProps) 
                     <button
                         type="submit"
                         className={
-                            'bg-secondary border-text-secondary mt-9 flex w-2/5 cursor-pointer items-center justify-center rounded-md border-2 p-2 text-xl font-bold md:text-2xl'
+                            'bg-secondary border-text-secondary mt-9 flex w-2/4 cursor-pointer items-center justify-center rounded-md border-2 p-2 text-xl font-bold md:text-2xl'
                         }
                     >
                         Bewerken
@@ -208,7 +208,7 @@ export function UserEditModal({ departments, users, user }: UserEditModelProps) 
                         method="delete"
                         href={route('users.destroy', { id: user.id })}
                         className={
-                            'border-text-secondary bg-accent-bad mt-9 flex w-2/5 cursor-pointer items-center justify-center rounded-md border-2 p-2 text-xl font-bold md:text-2xl'
+                            'border-text-secondary bg-accent-bad mt-9 flex w-2/4 cursor-pointer items-center justify-center rounded-md border-2 p-2 text-xl font-bold md:text-2xl'
                         }
                     >
                         Verwijderen
