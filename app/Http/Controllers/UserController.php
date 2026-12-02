@@ -97,13 +97,6 @@ class UserController extends Controller
 
         $data = $this->validateUserRequest($request);
 
-        if ($data instanceof RedirectResponse) {
-            return $data;
-        }
-        if (! $this->checkArrKeyIfSet($data, 'citizen_service_number')) {
-            $data['citizen_service_number'] = $userData->citizen_service_number;
-        }
-
         $user->update($data);
 
         if (array_key_exists('role_id', $data)) {
@@ -205,14 +198,11 @@ class UserController extends Controller
         }
 
         // Managers automatically receive their department manager as supervisor.
-        if ($roleId == RoleLevel::Manager->value) {
-            $departmentManager = Department::findOrFail($departmentId)->getManager();
+        if ($departmentId != null && Department::find($departmentId)->getManager() == null) {;
 
-            if ($departmentManager === null) {
-                throw ValidationException::withMessages([
-                    'department_id' => 'Deze afdeling heeft nog geen leider, wijs er eerst eentje toe.',
-                ]);
-            }
+            throw ValidationException::withMessages([
+                'department_id' => 'Deze afdeling heeft nog geen leider, wijs er eerst eentje toe.',
+            ]);
 
             $data['supervisor_id'] = $departmentManager->id;
         }
