@@ -49,13 +49,13 @@ class Role extends Model
     public function withParents(): array
     {
         $role = $this->toArray();
-        $nextParent = &$role;
-        $parent = $this->parent;
+        $currentNode = &$role;
+        $ancestor = $this->parent;
 
-        while ($parent != null) {
-            $nextParent['parent'] = $parent;
-            $nextParent = &$nextParent['parent'];
-            $parent = $parent->parent;
+        while ($ancestor != null) {
+            $currentNode['parent'] = $ancestor;
+            $currentNode = &$currentNode['parent'];
+            $ancestor = $ancestor->parent;
         }
 
         return $role;
