@@ -8,8 +8,8 @@ function operation_redirect(
     string $route,
     Status $status,
     Action $action,
-    string ...$params
+    array $custom = []
 ): RedirectResponse
 {
-    return redirect()->route($route, ['status' => $status->value, 'action' => $action->value]);
+    return redirect()->route($route, array_merge(['status' => $status->value, 'action' => $action->value], $custom));
 }

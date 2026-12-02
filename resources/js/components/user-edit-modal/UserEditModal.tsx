@@ -3,6 +3,7 @@ import { Form, Link } from '@inertiajs/react';
 import { useState } from 'react';
 import { getRoleName } from '@/helpers/roleHelpers';
 import { generatePassword } from '@/helpers/generationHelpers';
+import { Switch } from '@mui/material';
 
 type UserEditModelProps = {
     departments: Department[];
@@ -15,17 +16,16 @@ export function UserEditModal({ departments, users, user }: UserEditModelProps) 
     const [department, setDepartment] = useState(0);
     const [, setSupervisor] = useState(0);
     const [password] = useState(generatePassword());
+    const [changePassword, setChangePassword] = useState(false);
 
     let IsDepartment = true;
     let showSupervisor = false;
-
     if (role == RoleLevel.OfficeManager) {
         IsDepartment = false;
     }
     if (role == RoleLevel.Administrator) {
         IsDepartment = false;
     }
-
     if (role == RoleLevel.Employee) {
         if (department != 0) {
             showSupervisor = true;
@@ -83,7 +83,6 @@ export function UserEditModal({ departments, users, user }: UserEditModelProps) 
                     className="bg-primary-dark border-text-secondary flex w-full cursor-pointer items-center justify-center rounded-md border-2 p-2 text-lg font-bold md:text-xl"
                 />
 
-                <input name="password" required type="hidden" value={generatePassword()} />
 
                 <h2 className="mt-9 mb-4 text-xl font-semibold md:text-2xl">Rol *</h2>
                 <select
@@ -196,13 +195,8 @@ export function UserEditModal({ departments, users, user }: UserEditModelProps) 
                     maxLength={9}
                 />
                 <h2 className="mt-9 mb-4 text-xl font-semibold md:text-2xl">Reset wachtwoord</h2>
-                <input
-                    name="started_service_on"
-                    required
-
-                    type="checkbox"
-                    className="bg-primary-dark border-text-secondary flex w-full cursor-pointer items-center justify-center rounded-md border-2 p-2 text-lg font-bold md:text-xl"
-                />
+                <Switch checked={changePassword} onChange={value => setChangePassword(value.currentTarget.checked)}/>
+                {changePassword && <input name="password" required type="hidden" value={password} />}
 
                 <div className={'flex gap-6'}>
                     <button

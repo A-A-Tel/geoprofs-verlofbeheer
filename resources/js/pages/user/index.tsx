@@ -5,6 +5,8 @@ import { useTypedPage } from '@/hooks/typedPage';
 import { Action, Status, UserData } from '@/types/types';
 import { useEffect, useState } from 'react';
 
+type PasswordChangeState = "changed" | "unchanged";
+
 type UserOverviewProps = {
     users: UserData[];
 };
@@ -25,8 +27,10 @@ export default function Index({ users }: UserOverviewProps) {
 
     const { url } = useTypedPage();
 
-    const status = new URL(url, location.origin).searchParams.get('status') as Status | null;
-    const action = new URL(url, location.origin).searchParams.get('action') as Action | null;
+    const urlParams = new URL(url, location.origin);
+    const status = urlParams.searchParams.get('status') as Status | null;
+    const action = urlParams.searchParams.get('action') as Action | null;
+    const passwordState = urlParams.searchParams.get('password') as PasswordChangeState | null;
 
     useEffect(() => {
         if (status === 'success') {
@@ -34,7 +38,7 @@ export default function Index({ users }: UserOverviewProps) {
 
             setPopup({
                 title: 'Gelukt!',
-                content: `Gebruiker ${message}, het wachtwoord is gekopieerd naar klembord.`,
+                content: `Gebruiker ${message}${passwordState === 'changed'  ? ', het wachtwoord is gekopieerd naar klembord.' : '.'}`,
                 isOpen: true,
             });
         }

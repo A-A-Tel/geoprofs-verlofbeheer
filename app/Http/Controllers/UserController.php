@@ -74,7 +74,10 @@ class UserController extends Controller
         return operation_redirect(
             'users.index',
             Status::Success,
-            Action::Store
+            Action::Store,
+            [
+                "password" => "changed"
+            ]
         );
     }
 
@@ -123,7 +126,10 @@ class UserController extends Controller
         return operation_redirect(
             'users.index',
             Status::Success,
-            Action::Update
+            Action::Update,
+            [
+                "password" => isset($data['password']) ? "changed" : "unchanged"
+            ]
         );
     }
 
