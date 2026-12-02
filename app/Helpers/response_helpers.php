@@ -8,6 +8,7 @@ function operation_redirect(
     string $route,
     Status $status,
     Action $action,
+    string ...$params
 ): RedirectResponse
 {
     return redirect()->route($route, ['status' => $status->value, 'action' => $action->value]);

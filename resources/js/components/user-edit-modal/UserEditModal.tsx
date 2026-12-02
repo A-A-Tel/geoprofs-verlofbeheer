@@ -83,7 +83,7 @@ export function UserEditModal({ departments, users, user }: UserEditModelProps) 
                     className="bg-primary-dark border-text-secondary flex w-full cursor-pointer items-center justify-center rounded-md border-2 p-2 text-lg font-bold md:text-xl"
                 />
 
-                <input name="password" required type="hidden" value={user.id} />
+                <input name="password" required type="hidden" value={generatePassword()} />
 
                 <h2 className="mt-9 mb-4 text-xl font-semibold md:text-2xl">Rol *</h2>
                 <select
@@ -195,6 +195,15 @@ export function UserEditModal({ departments, users, user }: UserEditModelProps) 
                     pattern="[0-9]{9}"
                     maxLength={9}
                 />
+                <h2 className="mt-9 mb-4 text-xl font-semibold md:text-2xl">Reset wachtwoord</h2>
+                <input
+                    name="started_service_on"
+                    required
+
+                    type="checkbox"
+                    className="bg-primary-dark border-text-secondary flex w-full cursor-pointer items-center justify-center rounded-md border-2 p-2 text-lg font-bold md:text-xl"
+                />
+
                 <div className={'flex gap-6'}>
                     <button
                         type="submit"

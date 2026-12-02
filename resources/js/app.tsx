@@ -1,6 +1,4 @@
-import { http } from '@inertiajs/core';
 import { createInertiaApp } from '@inertiajs/react';
-import { setupCaseShift, transformInitialPage } from 'inertia-caseshift';
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import { createRoot } from 'react-dom/client';
 import { route as routeFn } from 'ziggy-js';
@@ -12,13 +10,10 @@ declare global {
 
 const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
 
-setupCaseShift(http);
-
-createInertiaApp({
+await createInertiaApp({
     title: (title) => `${title} - ${appName}`,
     resolve: (name) => resolvePageComponent(`./pages/${name}.tsx`, import.meta.glob('./pages/**/*.tsx')),
     setup({ el, App, props }) {
-        transformInitialPage(props as unknown as Record<string, unknown>);
         const root = createRoot(el);
         root.render(<App {...props} />);
     },
