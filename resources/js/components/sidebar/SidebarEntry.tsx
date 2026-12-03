@@ -1,11 +1,11 @@
 import { useTypedPage } from '@/hooks/typedPage';
+import { Method } from '@/types';
+import { RouteDefinition } from '@/wayfinder';
 import { Link } from '@inertiajs/react';
 import SvgIcon from '@mui/material/SvgIcon';
-import { RouteDefinition } from '@/wayfinder';
-import { Method } from '@/types';
 
 export type SidebarEntryProps = {
-    routeDefinition: RouteDefinition<Method>
+    routeDefinition: RouteDefinition<Method>;
     icon: typeof SvgIcon;
     label: string;
 };

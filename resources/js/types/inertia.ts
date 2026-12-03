@@ -6,4 +6,4 @@ export type Auth = {
     role: Role;
 };
 
-export type Method = 'delete'|'get'|'patch'|'post'|'put';
+export type Method = 'delete' | 'get' | 'patch' | 'post' | 'put';

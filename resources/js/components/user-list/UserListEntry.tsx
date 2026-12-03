@@ -1,5 +1,5 @@
+import { edit } from '@/routes/users';
 import { Link } from '@inertiajs/react';
-import { edit } from '@/routes/users'
 import EditIcon from '@mui/icons-material/Edit';
 
 export type UserListEntryProps = {

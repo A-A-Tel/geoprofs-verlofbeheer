@@ -23,7 +23,7 @@ export type User = {
     setting: UserSetting;
     role_id: RoleLevel;
     department_id: number;
-    supervisor_id: number;
+    supervisor_id: number | null;
 };
 
 export type UserData = {

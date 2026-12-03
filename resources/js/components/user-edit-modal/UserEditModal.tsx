@@ -1,11 +1,11 @@
 import { generatePassword } from '@/helpers/generationHelpers';
 import { getRoleName } from '@/helpers/roleHelpers';
+import { destroy, update } from '@/routes/users';
 import { Department, RoleLevel, StaticDepartments, User } from '@/types/propObjects';
+import { FormDataConvertible } from '@inertiajs/core';
 import { Form, Link } from '@inertiajs/react';
 import { Switch } from '@mui/material';
 import { useState } from 'react';
-import { update, destroy } from '@/routes/users'
-import { FormDataConvertible } from '@inertiajs/core';
 
 type UserEditModelProps = {
     departments: Department[];
@@ -14,15 +14,14 @@ type UserEditModelProps = {
 };
 
 export function UserEditModal({ departments, users, user }: UserEditModelProps) {
-    const [role, setRole] = useState(0);
-    const [department, setDepartment] = useState(0);
-    const [, setSupervisor] = useState(0);
+    const [role, setRole] = useState(user.role_id);
+    const [department, setDepartment] = useState(user.department_id);
+    const [, setSupervisor] = useState(user.supervisor_id);
     const [password] = useState(generatePassword());
     const [changePassword, setChangePassword] = useState(false);
 
     let showSupervisor = false;
-    let showDepartment = true;
-    let defaultDepartment = 0;
+    let showDepartmentAndAnnualLeaveDays = true;
 
     if (role === RoleLevel.Employee) {
         if (department != 0) {
@@ -30,18 +29,16 @@ export function UserEditModal({ departments, users, user }: UserEditModelProps) 
         }
     }
     if (role === RoleLevel.Administrator) {
-        showDepartment = false;
-        defaultDepartment = StaticDepartments.Ict;
+        showDepartmentAndAnnualLeaveDays = false;
     }
     if (role === RoleLevel.OfficeManager) {
-        showDepartment = false;
-        defaultDepartment = StaticDepartments.Office;
+        showDepartmentAndAnnualLeaveDays = false;
     }
 
     departments = departments.filter((department) => department.id !== StaticDepartments.Ict && department.id !== StaticDepartments.Office);
 
     const stripEmptyFields = (data: Record<string, FormDataConvertible>): Record<string, FormDataConvertible> =>
-        Object.fromEntries(Object.entries(data).filter(([_, value]) => value !== '' && value !== null && value !== undefined));
+        Object.fromEntries(Object.entries(data).filter(([, value]) => value !== '' && value !== null && value !== undefined));
 
     return (
         <div className={`my-auto`}>
@@ -121,7 +118,7 @@ export function UserEditModal({ departments, users, user }: UserEditModelProps) 
                     })}
                 </select>
 
-                {role !== 0 && showDepartment && (
+                {showDepartmentAndAnnualLeaveDays && (
                     <>
                         <h2 className="mt-9 mb-4 text-xl font-semibold md:text-2xl">Afdeling</h2>
                         <select
@@ -176,16 +173,23 @@ export function UserEditModal({ departments, users, user }: UserEditModelProps) 
                     </>
                 )}
 
-                <h2 className="mt-9 mb-4 text-xl font-semibold md:text-2xl">Jaarlijks verloflimiet *</h2>
-                <input
-                    type="number"
-                    name="annual_leave_days"
-                    defaultValue={user.data.annual_leave_days}
-                    className="bg-primary-dark border-text-secondary w-full rounded-md border-2 p-2 text-lg md:text-xl"
-                    placeholder="Jaarlijkse hoeveelheid"
-                    max={255}
-                    required
-                />
+                {showDepartmentAndAnnualLeaveDays ? (
+                    <>
+                        <h2 className="mt-9 mb-4 text-xl font-semibold md:text-2xl">Jaarlijks verloflimiet *</h2>
+                        <input
+                            type="number"
+                            name="annual_leave_days"
+                            defaultValue={user.data.annual_leave_days}
+                            className="bg-primary-dark border-text-secondary w-full rounded-md border-2 p-2 text-lg md:text-xl"
+                            placeholder="Jaarlijkse hoeveelheid"
+                            max={255}
+                            required
+                        />
+                    </>
+                ) : (
+                    <input type="hidden" name="annual_leave_days" value={0} />
+                )}
+
                 <h2 className="mt-9 mb-4 text-xl font-semibold md:text-2xl">Telefoonnummer *</h2>
                 <input
                     type="tel"

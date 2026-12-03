@@ -1,8 +1,8 @@
 import { generatePassword } from '@/helpers/generationHelpers';
 import { getRoleName } from '@/helpers/roleHelpers';
+import { store } from '@/routes/users';
 import { Department, RoleLevel, StaticDepartments, User } from '@/types/propObjects';
 import { Form } from '@inertiajs/react';
-import { store } from '@/routes/users'
 import { useState } from 'react';
 
 type Props = {
@@ -17,7 +17,7 @@ export function UserCreationModal({ departments, users }: Props) {
     const [password] = useState(generatePassword());
 
     let showSupervisor = false;
-    let showDepartment = true;
+    let showDepartmentAndAnnualLeaveDays = true;
 
     if (role === RoleLevel.Employee) {
         if (department != 0) {
@@ -25,7 +25,7 @@ export function UserCreationModal({ departments, users }: Props) {
         }
     }
     if (role === RoleLevel.Administrator || role === RoleLevel.OfficeManager) {
-        showDepartment = false;
+        showDepartmentAndAnnualLeaveDays = false;
     }
 
     departments = departments.filter((department) => department.id !== StaticDepartments.Ict && department.id !== StaticDepartments.Office);
@@ -102,7 +102,7 @@ export function UserCreationModal({ departments, users }: Props) {
                     })}
                 </select>
 
-                {role !== 0 && showDepartment && (
+                {role !== 0 && showDepartmentAndAnnualLeaveDays && (
                     <>
                         <h2 className="mt-9 mb-4 text-xl font-semibold md:text-2xl">Afdeling</h2>
                         <select
@@ -157,15 +157,22 @@ export function UserCreationModal({ departments, users }: Props) {
                     </>
                 )}
 
-                <h2 className="mt-9 mb-4 text-xl font-semibold md:text-2xl">Jaarlijks verloflimiet</h2>
-                <input
-                    type="number"
-                    name="annual_leave_days"
-                    className="bg-primary-dark border-text-secondary w-full rounded-md border-2 p-2 text-lg md:text-xl"
-                    placeholder="Jaarlijkse hoeveelheid"
-                    max={255}
-                    required
-                />
+                {showDepartmentAndAnnualLeaveDays ? (
+                    <>
+                        <h2 className="mt-9 mb-4 text-xl font-semibold md:text-2xl">Jaarlijks verloflimiet *</h2>
+                        <input
+                            type="number"
+                            name="annual_leave_days"
+                            className="bg-primary-dark border-text-secondary w-full rounded-md border-2 p-2 text-lg md:text-xl"
+                            placeholder="Jaarlijkse hoeveelheid"
+                            max={255}
+                            required
+                        />
+                    </>
+                ) : (
+                    <input type="hidden" name="annual_leave_days" value={0} />
+                )}
+
                 <h2 className="mt-9 mb-4 text-xl font-semibold md:text-2xl">Telefoonnummer</h2>
                 <input
                     type="tel"

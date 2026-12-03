@@ -1,7 +1,7 @@
 import { InfoPopup } from '@/components/info-popup';
-import { store } from '@/routes/leaves'
 import { InfoPopupData } from '@/components/info-popup/InfoPopup';
 import { useTypedPage } from '@/hooks/typedPage';
+import { store } from '@/routes/leaves';
 import { LeaveType, Status } from '@/types';
 import { Form, router } from '@inertiajs/react';
 import { useEffect, useState } from 'react';

@@ -1,7 +1,7 @@
 import { SidebarEntryProps } from '@/components/sidebar/SidebarEntry';
+import { create as leaveCreate, index as leaveIndex } from '@/routes/leaves';
+import { index as userIndex } from '@/routes/users';
 import { Role, RoleLevel } from '@/types/propObjects';
-import { index as leaveIndex, create as leaveCreate } from '@/routes/leaves'
-import { index as userIndex } from '@/routes/users'
 import EditIcon from '@mui/icons-material/Edit';
 import GroupIcon from '@mui/icons-material/Group';
 import ReceiptIcon from '@mui/icons-material/Receipt';

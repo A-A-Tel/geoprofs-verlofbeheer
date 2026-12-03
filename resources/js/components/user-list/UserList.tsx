@@ -1,5 +1,5 @@
 import { UserListEntry } from '@/components/user-list/UserListEntry';
-import { create } from '@/routes/users'
+import { create } from '@/routes/users';
 import { User } from '@/types';
 import { Link } from '@inertiajs/react';
 

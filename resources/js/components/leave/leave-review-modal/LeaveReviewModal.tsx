@@ -1,5 +1,5 @@
 import { useTypedPage } from '@/hooks/typedPage';
-import { index, forward, approve, deny } from '@/routes/leaves'
+import { approve, deny, forward, index } from '@/routes/leaves';
 import { Leave, RoleLevel } from '@/types/propObjects';
 import { Form, Link } from '@inertiajs/react';
 

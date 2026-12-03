@@ -1,5 +1,5 @@
+import { show } from '@/routes/leaves';
 import { Leave } from '@/types';
-import { show } from '@/routes/leaves'
 import { LeaveListEntry } from './LeaveListEntry';
 
 export type LeaveRequestOverviewProps = {

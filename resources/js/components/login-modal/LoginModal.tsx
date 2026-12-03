@@ -1,5 +1,5 @@
+import { login } from '@/routes';
 import { Form } from '@inertiajs/react';
-import { login } from '@/routes'
 
 export function LoginModal() {
     return (
