@@ -33,7 +33,7 @@ composer run dev
 
 Met deze commando's kun je de code standaardiseren:
 ```shell
-php ./vendor/bin/pint
+composer lint
 npm run format
 npm run lint
 ```
