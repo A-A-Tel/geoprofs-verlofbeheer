@@ -96,7 +96,6 @@ class UserController extends Controller
         $userData = $user->data;
 
         $data = $this->validateUserRequest($request);
-
         $user->update($data);
 
         if (array_key_exists('role_id', $data)) {
@@ -141,7 +140,6 @@ class UserController extends Controller
     private function validateUserRequest(FormRequest $request): array
     {
         $data = $request->validated();
-
         $specialRoles = [
             RoleLevel::Administrator->value => [
                 'department' => StaticDepartments::Ict->value,
@@ -203,8 +201,6 @@ class UserController extends Controller
             throw ValidationException::withMessages([
                 'department_id' => 'Deze afdeling heeft nog geen leider, wijs er eerst eentje toe.',
             ]);
-
-            $data['supervisor_id'] = $departmentManager->id;
         }
 
         return $data;

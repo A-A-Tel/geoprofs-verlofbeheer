@@ -4,6 +4,7 @@ import { Department, RoleLevel, StaticDepartments, User } from '@/types/propObje
 import { Form, Link } from '@inertiajs/react';
 import { Switch } from '@mui/material';
 import { useState } from 'react';
+import { FormDataConvertible } from '@inertiajs/core';
 
 type UserEditModelProps = {
     departments: Department[];
@@ -38,6 +39,9 @@ export function UserEditModal({ departments, users, user }: UserEditModelProps) 
 
     departments = departments.filter((department) => department.id !== StaticDepartments.Ict && department.id !== StaticDepartments.Office);
 
+    const stripEmptyFields = (data: Record<string, FormDataConvertible>): Record<string, FormDataConvertible> =>
+        Object.fromEntries(Object.entries(data).filter(([_, value]) => value !== '' && value !== null && value !== undefined));
+
     return (
         <div className={`my-auto`}>
             <Form
@@ -47,6 +51,7 @@ export function UserEditModal({ departments, users, user }: UserEditModelProps) 
                 onSuccess={async () => {
                     await navigator.clipboard.writeText(password);
                 }}
+                transform={stripEmptyFields}
             >
                 <h1 className="text-3xl font-bold md:text-4xl">Gebruiker bewerken</h1>
                 <h2 className="mt-9 mb-4 text-xl font-semibold md:text-2xl">Naam *</h2>
@@ -56,6 +61,7 @@ export function UserEditModal({ departments, users, user }: UserEditModelProps) 
                         required
                         defaultValue={user.data.first_name}
                         type="text"
+                        minLength={1}
                         maxLength={32}
                         placeholder={'Voornaam'}
                         className="bg-primary-dark border-text-secondary flex w-full items-center justify-center rounded-md border-2 p-2 text-lg font-bold md:text-xl"
@@ -65,6 +71,7 @@ export function UserEditModal({ departments, users, user }: UserEditModelProps) 
                         required
                         defaultValue={user.data.last_name}
                         type="text"
+                        minLength={1}
                         maxLength={32}
                         placeholder={'Achternaam'}
                         className="bg-primary-dark border-text-secondary flex w-full items-center justify-center rounded-md border-2 p-2 text-lg font-bold md:text-xl"
@@ -114,7 +121,7 @@ export function UserEditModal({ departments, users, user }: UserEditModelProps) 
                     })}
                 </select>
 
-                {role !== 0 && showDepartment ? (
+                {role !== 0 && showDepartment && (
                     <>
                         <h2 className="mt-9 mb-4 text-xl font-semibold md:text-2xl">Afdeling</h2>
                         <select
@@ -137,8 +144,6 @@ export function UserEditModal({ departments, users, user }: UserEditModelProps) 
                             ))}
                         </select>
                     </>
-                ) : (
-                    <input required name="department_id" type="hidden" value={defaultDepartment} />
                 )}
 
                 {showSupervisor && (
@@ -188,6 +193,7 @@ export function UserEditModal({ departments, users, user }: UserEditModelProps) 
                     name="phone_number"
                     className="bg-primary-dark border-text-secondary w-full rounded-md border-2 p-2 text-lg md:text-xl"
                     placeholder="123 - 123 23 21"
+                    minLength={1}
                     maxLength={16}
                     pattern="\+?[0-9]{10,15}"
                     required
@@ -199,6 +205,7 @@ export function UserEditModal({ departments, users, user }: UserEditModelProps) 
                     className="bg-primary-dark border-text-secondary w-full rounded-md border-2 p-2 text-lg md:text-xl"
                     placeholder="123456782"
                     pattern="[0-9]{9}"
+                    minLength={9}
                     maxLength={9}
                 />
                 <h2 className="mt-9 mb-4 text-xl font-semibold md:text-2xl">Reset wachtwoord</h2>

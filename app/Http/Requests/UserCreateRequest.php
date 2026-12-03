@@ -34,7 +34,7 @@ class UserCreateRequest extends FormRequest
             'last_name' => 'required|max:32',
             'email' => 'required|email|unique:users,email',
             'phone_number' => 'required|max:16',
-            'citizen_service_number' => 'required|max:9',
+            'citizen_service_number' => 'required|min:1|max:9',
             'started_service_on' => 'required|date',
             'annual_leave_days' => 'required|int|min:0|max:255',
             'password' => 'required',
