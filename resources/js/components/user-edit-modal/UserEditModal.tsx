@@ -4,6 +4,7 @@ import { Department, RoleLevel, StaticDepartments, User } from '@/types/propObje
 import { Form, Link } from '@inertiajs/react';
 import { Switch } from '@mui/material';
 import { useState } from 'react';
+import { update, destroy } from '@/routes/users'
 import { FormDataConvertible } from '@inertiajs/core';
 
 type UserEditModelProps = {
@@ -46,8 +47,7 @@ export function UserEditModal({ departments, users, user }: UserEditModelProps) 
         <div className={`my-auto`}>
             <Form
                 className={'bg-primary-light text-text-primary border-text-secondary m-auto w-full rounded-3xl border-3 p-8'}
-                method="put"
-                action={route('users.update', { id: user.id })}
+                action={update(user.id)}
                 onSuccess={async () => {
                     await navigator.clipboard.writeText(password);
                 }}
@@ -214,8 +214,7 @@ export function UserEditModal({ departments, users, user }: UserEditModelProps) 
 
                 <div className={'flex gap-6'}>
                     <Link
-                        method="delete"
-                        href={route('users.destroy', { id: user.id })}
+                        href={destroy(user.id)}
                         className={
                             'border-text-secondary bg-accent-bad mt-9 flex w-2/4 cursor-pointer items-center justify-center rounded-md border-2 p-2 text-xl font-bold md:text-2xl'
                         }

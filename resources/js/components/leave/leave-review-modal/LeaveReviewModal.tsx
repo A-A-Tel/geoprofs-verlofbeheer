@@ -1,4 +1,5 @@
 import { useTypedPage } from '@/hooks/typedPage';
+import { index, forward, approve, deny } from '@/routes/leaves'
 import { Leave, RoleLevel } from '@/types/propObjects';
 import { Form, Link } from '@inertiajs/react';
 
@@ -25,11 +26,11 @@ function laravelDateToInput(laravelDate: string) {
 export function LeaveReviewModal({ leave }: LeaveRequestOverviewProps) {
     const { props } = useTypedPage();
 
-    let positiveRoute = 'leaves.forward';
+    let positiveRoute = forward;
     let positiveColor = 'bg-secondary';
     let positiveTitle = 'Doorzetten';
     if (props.auth?.role.id === RoleLevel.DepartmentManager) {
-        positiveRoute = 'leaves.approve';
+        positiveRoute = approve;
         positiveColor = 'bg-action-good';
         positiveTitle = 'Goedkeuren';
     }
@@ -41,7 +42,7 @@ export function LeaveReviewModal({ leave }: LeaveRequestOverviewProps) {
             action={'#'}
         >
             <div className={'flex flex-col gap-8'}>
-                <Link href={route('leaves.index')}>
+                <Link href={index()}>
                     <button
                         type={'submit'}
                         className={'bg-secondary border-text-secondary flex cursor-pointer items-center justify-center rounded-md p-2'}
@@ -106,7 +107,7 @@ export function LeaveReviewModal({ leave }: LeaveRequestOverviewProps) {
                 <div className={'flex gap-5'}>
                     <Link
                         method={'patch'}
-                        href={route('leaves.deny', { id: leave.id })}
+                        href={deny(leave.id)}
                         className={
                             'border-text-secondary bg-accent-bad mt-9 flex w-2/4 cursor-pointer items-center justify-center rounded-md border-2 p-2 text-xl font-bold md:text-2xl'
                         }
@@ -115,7 +116,7 @@ export function LeaveReviewModal({ leave }: LeaveRequestOverviewProps) {
                     </Link>
                     <Link
                         method={'patch'}
-                        href={route(positiveRoute, { id: leave.id })}
+                        href={positiveRoute(leave.id)}
                         className={`border-text-secondary mt-9 flex w-2/4 cursor-pointer items-center justify-center rounded-md border-2 p-2 text-xl font-bold md:text-2xl ${positiveColor} `}
                     >
                         {positiveTitle}

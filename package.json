@@ -2,7 +2,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "vite build",
+    "build": "vite build && vite build --ssr",
     "build:ssr": "vite build && vite build --ssr",
     "dev": "vite",
     "format": "prettier --write resources/",
@@ -15,6 +15,7 @@
   "devDependencies": {
     "@chromatic-com/storybook": "^5.6.1",
     "@eslint/js": "^9.7.0",
+    "@laravel/vite-plugin-wayfinder": "^0.1.11",
     "@playwright/test": "^1.65.2",
     "@storybook/addon-a11y": "^11.0.1",
     "@storybook/addon-docs": "^11.0.1",
@@ -44,6 +45,7 @@
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
     "@inertiajs/react": "^3.11.0",
+    "@inertiajs/vite": "^3.11.0",
     "@mui/icons-material": "^9.6.0",
     "@mui/material": "^9.6.0",
     "@vitejs/plugin-react": "^6.3.1",

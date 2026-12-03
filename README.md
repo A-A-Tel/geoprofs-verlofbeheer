@@ -5,7 +5,7 @@
 Installeer de deps met:
 ```shell
 composer install --dev
-npm install --include=dev
+npm ci --include=dev
 ```
 
 Voor het opzetten van de ontwikkelingsomgeving voer je deze commando's uit:

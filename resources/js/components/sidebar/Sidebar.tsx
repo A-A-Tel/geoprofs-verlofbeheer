@@ -1,6 +1,7 @@
 import { getFilteredEntries } from '@/helpers/roleHelpers';
 import { useTypedPage } from '@/hooks/typedPage';
 import LogoutIcon from '@mui/icons-material/Logout';
+import { logout } from '@/routes/'
 import { ReactNode } from 'react';
 import { SidebarEntry } from './SidebarEntry';
 
@@ -24,7 +25,7 @@ export function Sidebar({ children }: SidebarProps) {
                     <div className={'bg-divider w-hidden h-1 md:block'} />
                     {entries}
                     <div className={'mt-0 ml-auto md:mt-auto md:ml-0'}>
-                        <SidebarEntry href={route('logout')} method="post" icon={LogoutIcon} label={'Uitloggen'} />
+                        <SidebarEntry routeDefinition={logout()} icon={LogoutIcon} label={'Uitloggen'} />
                     </div>
                 </nav>
             </div>

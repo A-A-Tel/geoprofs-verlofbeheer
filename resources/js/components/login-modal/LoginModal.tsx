@@ -1,12 +1,12 @@
 import { Form } from '@inertiajs/react';
+import { login } from '@/routes'
 
 export function LoginModal() {
     return (
         <div className={`grid h-screen w-full items-center`}>
             <Form
                 className={'bg-primary-light text-text-primary border-text-secondary m-auto grid gap-12 rounded-3xl border-3 p-8 md:w-1/3'}
-                method="POST"
-                action={route('login')}
+                action={login()}
             >
                 <div className={'grid flex-col gap-2'}>
                     <div className={'text-3xl font-bold'}>Welkom</div>

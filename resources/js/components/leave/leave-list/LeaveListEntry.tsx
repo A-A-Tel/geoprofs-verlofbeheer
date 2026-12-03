@@ -1,10 +1,11 @@
-import { Leave } from '@/types';
+import { Leave, Method } from '@/types';
 import { Link } from '@inertiajs/react';
 import ChatIcon from '@mui/icons-material/Chat';
+import { RouteDefinition } from '@/wayfinder';
 
 export type LeaveOverviewEntryProps = {
     leave: Leave;
-    action: string;
+    action: RouteDefinition<Method>;
 };
 
 export function LeaveListEntry({ action, leave }: LeaveOverviewEntryProps) {

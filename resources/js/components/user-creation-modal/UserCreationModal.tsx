@@ -2,6 +2,7 @@ import { generatePassword } from '@/helpers/generationHelpers';
 import { getRoleName } from '@/helpers/roleHelpers';
 import { Department, RoleLevel, StaticDepartments, User } from '@/types/propObjects';
 import { Form } from '@inertiajs/react';
+import { store } from '@/routes/users'
 import { useState } from 'react';
 
 type Props = {
@@ -33,8 +34,7 @@ export function UserCreationModal({ departments, users }: Props) {
         <div className={`my-auto`}>
             <Form
                 className={'bg-primary-light text-text-primary border-text-secondary m-auto w-full rounded-3xl border-3 p-8'}
-                method="post"
-                action={route('users.store')}
+                action={store()}
                 onSuccess={async () => {
                     await navigator.clipboard.writeText(password);
                 }}

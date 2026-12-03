@@ -1,5 +1,7 @@
 import { SidebarEntryProps } from '@/components/sidebar/SidebarEntry';
 import { Role, RoleLevel } from '@/types/propObjects';
+import { index as leaveIndex, create as leaveCreate } from '@/routes/leaves'
+import { index as userIndex } from '@/routes/users'
 import EditIcon from '@mui/icons-material/Edit';
 import GroupIcon from '@mui/icons-material/Group';
 import ReceiptIcon from '@mui/icons-material/Receipt';
@@ -10,19 +12,19 @@ type RoleSidebarEntries = SidebarEntryProps & {
 
 const entries: RoleSidebarEntries[] = [
     {
-        href: route('leaves.create'),
+        routeDefinition: leaveCreate(),
         label: 'Verlofaanvraag aanmaken',
         icon: EditIcon,
         level: RoleLevel.Employee,
     },
     {
-        href: route('users.index'),
+        routeDefinition: userIndex(),
         label: 'Gebruikers inzien',
         icon: GroupIcon,
         level: RoleLevel.OfficeManager,
     },
     {
-        href: route('leaves.index'),
+        routeDefinition: leaveIndex(),
         label: 'Verlofoverzicht',
         icon: ReceiptIcon,
         level: RoleLevel.Manager,
