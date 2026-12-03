@@ -7,6 +7,7 @@ use App\Http\Requests\LeaveCreateRequest;
 use App\LeaveStatus;
 use App\Models\Leave;
 use App\Models\LeaveType;
+use App\Models\User;
 use App\RoleLevel;
 use App\Status;
 
@@ -14,6 +15,7 @@ class LeaveController extends Controller
 {
     public function index()
     {
+        /** @var User $user */
         $user = auth()->user();
 
         if ($user->role->id === RoleLevel::Manager) {
@@ -80,6 +82,7 @@ class LeaveController extends Controller
 
     public function forward(Leave $leave)
     {
+        /** @var User $user */
         $user = auth()->user();
 
         if (
@@ -102,6 +105,7 @@ class LeaveController extends Controller
 
     public function approve(Leave $leave)
     {
+        /** @var User $user */
         $user = auth()->user();
 
         if (
@@ -124,6 +128,7 @@ class LeaveController extends Controller
 
     public function deny(Leave $leave)
     {
+        /** @var User $user */
         $user = auth()->user();
 
         $isManager = $user->role_id !== RoleLevel::Manager ||
