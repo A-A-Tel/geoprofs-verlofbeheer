@@ -1,44 +1,39 @@
 import { InfoPopup, InfoPopupData } from '@/components/info-popup/InfoPopup';
 import { Sidebar } from '@/components/sidebar';
 import { UserList } from '@/components/user-list';
+import { serializeAction } from '@/helpers/serializationHelpers';
 import { useTypedPage } from '@/hooks/typedPage';
-import { Action, Status, UserData } from '@/types/types';
+import { Action, Status, User } from '@/types/propObjects';
 import { useEffect, useState } from 'react';
 
-type UserOverviewProps = {
-    users: UserData[];
-};
+type PasswordChangeState = 'changed' | 'unchanged';
 
-function getActionMessage(action: Action): string {
-    switch (action) {
-        case 'store':
-            return 'aangemaakt';
-        case 'update':
-            return 'bewerkt';
-        case 'destroy':
-            return 'verwijderd';
-    }
-}
+type UserOverviewProps = {
+    users: User[];
+};
 
 export default function Index({ users }: UserOverviewProps) {
     const [popup, setPopup] = useState<InfoPopupData>({ content: '', title: '', isOpen: false });
 
     const { url } = useTypedPage();
 
-    const status = new URL(url, location.origin).searchParams.get('status') as Status | null;
-    const action = new URL(url, location.origin).searchParams.get('action') as Action | null;
+    const urlParams = new URL(url, location.origin);
+    const status = urlParams.searchParams.get('status') as Status | null;
+    const action = urlParams.searchParams.get('action') as Action | null;
+    const passwordState = urlParams.searchParams.get('password') as PasswordChangeState | null;
 
     useEffect(() => {
         if (status === 'success') {
-            const message = action !== null ? getActionMessage(action) : 'behandeld';
+            const actionMessage = serializeAction(action);
+            const isPasswordChanged = passwordState === 'changed';
 
             setPopup({
                 title: 'Gelukt!',
-                content: `Gebruiker ${message}, het wachtwoord is gekopieerd naar klembord.`,
+                content: `Gebruiker ${actionMessage}${isPasswordChanged ? ', het wachtwoord is gekopieerd naar klembord.' : '.'}`,
                 isOpen: true,
             });
         }
-    }, [action, status]);
+    }, [action, status, passwordState]);
 
     const closePopup = () => {
         setPopup((popup) => ({

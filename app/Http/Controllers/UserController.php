@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Action;
 use App\Http\Requests\UserCreateRequest;
 use App\Http\Requests\UserUpdateRequest;
 use App\Models\Department;
@@ -10,9 +11,11 @@ use App\Models\UserData;
 use App\Models\UserSetting;
 use App\RoleLevel;
 use App\StaticDepartments;
+use App\Status;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
 
 class UserController extends Controller
 {
@@ -23,7 +26,7 @@ class UserController extends Controller
             return redirect()->route('dashboard');
         }
 
-        $users = UserData::all();
+        $users = User::with('data')->get();
 
         return inertia('user/index', ['users' => $users]);
     }
@@ -69,7 +72,14 @@ class UserController extends Controller
         $userData->user()->associate($user);
         $userData->save();
 
-        return redirect()->route('users.index', ['status' => 'success', 'action' => 'store']);
+        return operation_redirect(
+            'users.index',
+            Status::Success,
+            Action::Store,
+            [
+                'password' => 'changed',
+            ]
+        );
     }
 
     public function edit(int $id)
@@ -86,14 +96,6 @@ class UserController extends Controller
         $userData = $user->data;
 
         $data = $this->validateUserRequest($request);
-
-        if ($data instanceof RedirectResponse) {
-            return $data;
-        }
-        if (! $this->checkArrKeyIfSet($data, 'citizen_service_number')) {
-            $data['citizen_service_number'] = $userData->citizen_service_number;
-        }
-
         $user->update($data);
 
         if (array_key_exists('role_id', $data)) {
@@ -114,46 +116,91 @@ class UserController extends Controller
         $userData->user()->associate($user);
         $userData->save();
 
-        return redirect()->route('users.index', ['status' => 'success', 'action' => 'update']);
+        return operation_redirect(
+            'users.index',
+            Status::Success,
+            Action::Update,
+            [
+                'password' => isset($data['password']) ? 'changed' : 'unchanged',
+            ]
+        );
     }
 
     public function destroy(User $user)
     {
         $user->delete();
 
-        return redirect()->route('users.index', ['status' => 'success', 'action' => 'destroy']);
+        return operation_redirect(
+            'users.index',
+            Status::Success,
+            Action::Destroy
+        );
     }
 
-    private function validateUserRequest(FormRequest $request): RedirectResponse|array
+    private function validateUserRequest(FormRequest $request): array
     {
         $data = $request->validated();
+        $specialRoles = [
+            RoleLevel::Administrator->value => [
+                'department' => StaticDepartments::Ict->value,
+                'message' => 'Administratoren mogen alleen worden aangemaakt in de ICT-afdeling',
+            ],
+            RoleLevel::OfficeManager->value => [
+                'department' => StaticDepartments::Office->value,
+                'message' => 'Kantoormanagers mogen alleen worden aangemaakt in de Office-afdeling',
+            ],
+        ];
 
-        if ($this->compareArrKeyIfSet($data, 'role_id', RoleLevel::OfficeManager->value)) {
-            $data['department_id'] = StaticDepartments::Office->value;
-            $data['supervisor_id'] = null;
-        } else {
-            if ($this->compareArrKeyIfSet($data, 'department_id', StaticDepartments::Office->value)) {
-                return redirect()->back()->withErrors([
-                    'department_id' => 'Deze afdeling is alleen voor kantoormanagers.',
-                ]);
-            }
+        $roleId = $data['role_id'] ?? null;
+        $departmentId = $data['department_id'] ?? null;
+
+        // Handle special roles.
+        if (isset($specialRoles[$roleId])) {
+            $requiredDepartment = $specialRoles[$roleId]['department'];
+
             if (
-                ! isset($data['supervisor_id']) &&
-                $this->compareArrKeyIfSet($data, 'role_id', RoleLevel::Employee->value)
+                isset($departmentId) &&
+                $departmentId != $requiredDepartment
             ) {
-                return redirect()->back()->withErrors([
-                    'role_id' => 'Medewerkers hebben een supervisor nodig',
+                throw ValidationException::withMessages([
+                    'role_id' => $specialRoles[$roleId]['message'],
                 ]);
             }
-            if ($this->compareArrKeyIfSet($data, 'role_id', RoleLevel::Manager->value)) {
-                $departmentManager = Department::findOrFail($data['department_id'])->getManager();
-                if ($departmentManager == null) {
-                    return redirect()->back()->withErrors([
-                        'department_id' => 'Deze afdeling heeft nog geen leider, wijs er eerst eentje toe.',
-                    ]);
-                }
-                $data['supervisor_id'] = $departmentManager->id;
-            }
+
+            $data['department_id'] = $requiredDepartment;
+            $data['supervisor_id'] = null;
+
+            return $data;
+        }
+
+        // Regular roles cannot belong to static departments.
+        $restrictedDepartments = [
+            StaticDepartments::Ict->value,
+            StaticDepartments::Office->value,
+        ];
+
+        if (in_array($departmentId, $restrictedDepartments)) {
+            throw ValidationException::withMessages([
+                'role_id' => 'Deze afdeling is gereserveerd voor een specifieke functie.',
+            ]);
+        }
+
+        // Employees require a supervisor.
+        if (
+            $roleId == RoleLevel::Employee->value &&
+            empty($data['supervisor_id'])
+        ) {
+            throw ValidationException::withMessages([
+                'role_id' => 'Medewerkers hebben een supervisor nodig',
+            ]);
+        }
+
+        // Managers automatically receive their department manager as supervisor.
+        if ($departmentId != null && Department::find($departmentId)->getManager() == null) {
+
+            throw ValidationException::withMessages([
+                'department_id' => 'Deze afdeling heeft nog geen leider, wijs er eerst eentje toe.',
+            ]);
         }
 
         return $data;

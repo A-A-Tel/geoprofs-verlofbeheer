@@ -1,40 +1,9 @@
-import { Department, RoleLevel, User } from '@/types/types';
+import { generatePassword } from '@/helpers/generationHelpers';
+import { getRoleName } from '@/helpers/roleHelpers';
+import { store } from '@/routes/users';
+import { Department, RoleLevel, StaticDepartments, User } from '@/types/propObjects';
 import { Form } from '@inertiajs/react';
 import { useState } from 'react';
-
-function getRoleName(role: RoleLevel) {
-    switch (role) {
-        case RoleLevel.Employee:
-            return 'Medewerker';
-        case RoleLevel.OfficeManager:
-            return 'Kantoormanager';
-        case RoleLevel.Administrator:
-            return 'Administrator';
-        case RoleLevel.DepartmentManager:
-            return 'Afdelingsleider';
-        case RoleLevel.Manager:
-            return 'Manager';
-    }
-}
-
-function generatePassword() {
-    const length = 12;
-    const numbers = '1234567890';
-    const symbols = '!@#$%^&*()_+{}[]|:;<>,.?/~';
-    let chars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
-
-    chars += numbers;
-    chars += symbols;
-
-    let password = '';
-
-    for (let i = 0; i < length; i++) {
-        const randomIndex = Math.floor(Math.random() * chars.length);
-        password += chars[randomIndex];
-    }
-
-    return password;
-}
 
 type Props = {
     departments: Department[];
@@ -47,28 +16,25 @@ export function UserCreationModal({ departments, users }: Props) {
     const [supervisor, setSupervisor] = useState(0);
     const [password] = useState(generatePassword());
 
-    let IsDepartment = true;
     let showSupervisor = false;
+    let showDepartmentAndAnnualLeaveDays = true;
 
-    if (role == RoleLevel.OfficeManager) {
-        IsDepartment = false;
-    }
-    if (role == RoleLevel.Administrator) {
-        IsDepartment = false;
-    }
-
-    if (role == RoleLevel.Employee) {
+    if (role === RoleLevel.Employee) {
         if (department != 0) {
             showSupervisor = true;
         }
     }
+    if (role === RoleLevel.Administrator || role === RoleLevel.OfficeManager) {
+        showDepartmentAndAnnualLeaveDays = false;
+    }
+
+    departments = departments.filter((department) => department.id !== StaticDepartments.Ict && department.id !== StaticDepartments.Office);
 
     return (
         <div className={`my-auto`}>
             <Form
                 className={'bg-primary-light text-text-primary border-text-secondary m-auto w-full rounded-3xl border-3 p-8'}
-                method="post"
-                action={route('users.store')}
+                action={store()}
                 onSuccess={async () => {
                     await navigator.clipboard.writeText(password);
                 }}
@@ -136,7 +102,7 @@ export function UserCreationModal({ departments, users }: Props) {
                     })}
                 </select>
 
-                {IsDepartment && (
+                {role !== 0 && showDepartmentAndAnnualLeaveDays && (
                     <>
                         <h2 className="mt-9 mb-4 text-xl font-semibold md:text-2xl">Afdeling</h2>
                         <select
@@ -191,15 +157,22 @@ export function UserCreationModal({ departments, users }: Props) {
                     </>
                 )}
 
-                <h2 className="mt-9 mb-4 text-xl font-semibold md:text-2xl">Jaarlijks verloflimiet</h2>
-                <input
-                    type="number"
-                    name="annual_leave_days"
-                    className="bg-primary-dark border-text-secondary w-full rounded-md border-2 p-2 text-lg md:text-xl"
-                    placeholder="Jaarlijkse hoeveelheid"
-                    max={255}
-                    required
-                />
+                {showDepartmentAndAnnualLeaveDays ? (
+                    <>
+                        <h2 className="mt-9 mb-4 text-xl font-semibold md:text-2xl">Jaarlijks verloflimiet *</h2>
+                        <input
+                            type="number"
+                            name="annual_leave_days"
+                            className="bg-primary-dark border-text-secondary w-full rounded-md border-2 p-2 text-lg md:text-xl"
+                            placeholder="Jaarlijkse hoeveelheid"
+                            max={255}
+                            required
+                        />
+                    </>
+                ) : (
+                    <input type="hidden" name="annual_leave_days" value={0} />
+                )}
+
                 <h2 className="mt-9 mb-4 text-xl font-semibold md:text-2xl">Telefoonnummer</h2>
                 <input
                     type="tel"

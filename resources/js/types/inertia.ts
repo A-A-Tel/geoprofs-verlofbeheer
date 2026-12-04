@@ -5,3 +5,5 @@ export type Auth = {
     settings: UserSetting;
     role: Role;
 };
+
+export type Method = 'delete' | 'get' | 'patch' | 'post' | 'put';

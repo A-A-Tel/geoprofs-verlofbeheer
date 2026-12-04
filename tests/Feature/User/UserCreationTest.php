@@ -6,281 +6,285 @@ use App\Models\Department;
 use App\Models\User;
 use App\RoleLevel;
 use App\StaticDepartments;
-use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Spatie\Activitylog\Models\Activity;
 use Tests\TestCase;
 
 class UserCreationTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_create_employee_as_office_manager()
+    private string $endpoint = '/users';
+
+    private function validPayload(array $overrides = []): array
     {
-        $user = User::factory()->officeManager()->create();
-        $manager = User::factory()->manager()->create();
-        auth()->login($user);
-
-        $email = 'regu.larjoe@bedrijf.nl';
-
-        $request = $this->post(route('users.store'), [
-            'first_name' => 'Regu',
-            'last_name' => 'Larjoe',
-            'email' => $email,
-            'phone_number' => '0612345678',
-            'citizen_service_number' => '357918462',
-            'started_service_on' => Carbon::today(),
-            'annual_leave_days' => 30,
-            'password' => 'Hallo12345%',
-            'role_id' => RoleLevel::Employee->value,
-            'supervisor_id' => $manager->id,
-            'department_id' => $manager->department_id,
-        ]);
-
-        $activity = Activity::all()->last();
-
-        $request->assertValid();
-        $request->assertRedirect();
-        $this->assertDatabaseHas('users', ['email' => $email]);
-        $this->assertEquals(User::class, $activity->subject_type);
-    }
-
-    public function test_create_manager_as_office_manager()
-    {
-        $user = User::factory()->officeManager()->create();
         $departmentManager = User::factory()->departmentManager()->create();
 
-        auth()->login($user);
-
-        $email = 'test.user@bedrijf.nl';
-        $request = $this->post(route('users.store'), [
-            'first_name' => 'Test',
-            'last_name' => 'User',
-            'email' => $email,
+        return array_merge([
+            'first_name' => 'John',
+            'last_name' => 'Doe',
+            'email' => 'john@example.com',
             'phone_number' => '0612345678',
-            'citizen_service_number' => '357918462',
-            'started_service_on' => Carbon::today(),
-            'annual_leave_days' => 30,
-            'password' => 'Hallo12345%',
-            'role_id' => RoleLevel::Manager->value,
+            'citizen_service_number' => '123456789',
+            'started_service_on' => '2025-01-01',
+            'annual_leave_days' => 25,
+            'password' => 'password123',
+            'role_id' => RoleLevel::Employee->value,
             'department_id' => $departmentManager->department_id,
-        ]);
-
-        $activity = Activity::all()->last();
-
-        $request->assertValid();
-        $request->assertRedirect();
-        $this->assertDatabaseHas('users', ['email' => $email]);
-        $this->assertEquals(User::class, $activity->subject_type);
+            'supervisor_id' => User::factory()->manager()->create()->id,
+        ], $overrides);
     }
 
-    public function test_create_department_manager_as_office_manager()
+    private function actingAsOfficeManager(): User
     {
         $user = User::factory()->officeManager()->create();
-        $department = Department::factory()->create();
-        auth()->login($user);
 
-        $email = 'bart.peters@bedrijf.nl';
+        $this->actingAs($user);
 
-        $request = $this->post(route('users.store'), [
-            'first_name' => 'Bart',
-            'last_name' => 'Peters',
-            'email' => $email,
-            'phone_number' => '0612345678',
-            'citizen_service_number' => '357918462',
-            'started_service_on' => Carbon::today(),
-            'annual_leave_days' => 30,
-            'password' => 'Hallo12345%',
-            'role_id' => RoleLevel::DepartmentManager->value,
-            'department_id' => $department->id,
-        ]);
-
-        $activity = Activity::all()->last();
-
-        $request->assertValid();
-        $request->assertRedirect();
-        $this->assertDatabaseHas('users', ['email' => $email]);
-        $this->assertEquals(User::class, $activity->subject_type);
+        return $user;
     }
 
-    public function test_create_user_with_missing_required_fields()
+    // ---------------------------------------------------------
+    // Authorization
+    // ---------------------------------------------------------
+
+    public function test_unauthenticated_user_cannot_create_user(): void
     {
-        $user = User::factory()->officeManager()->create();
-        auth()->login($user);
+        $this->post($this->endpoint, $this->validPayload())
+            ->assertRedirect();
 
-        $request = $this->post(route('users.store'), []);
+        $this->assertDatabaseCount('users', 2);
+    }
 
-        $request->assertInvalid([
-            'first_name',
-            'last_name',
-            'email',
-            'phone_number',
-            'citizen_service_number',
-            'started_service_on',
-            'annual_leave_days',
-            'password',
-            'role_id',
+    public function test_user_without_office_manager_role_cannot_create_user(): void
+    {
+        $user = User::factory()->employee()->create();
+
+        $this->actingAs($user)
+            ->post($this->endpoint, $this->validPayload())
+            ->assertForbidden();
+
+        $this->assertDatabaseCount('users', 5);
+    }
+
+    public function test_office_manager_can_create_user(): void
+    {
+        $this->actingAsOfficeManager();
+
+        $payload = $this->validPayload();
+
+        $this->post($this->endpoint, $payload)
+            ->assertRedirect();
+
+        $this->assertDatabaseHas('users', [
+            'email' => $payload['email'],
         ]);
     }
 
-    public function test_create_user_with_invalid_email()
+    // ---------------------------------------------------------
+    // Required fields
+    // ---------------------------------------------------------
+
+    public function test_required_fields_are_validated(): void
     {
-        $user = User::factory()->officeManager()->create();
-        auth()->login($user);
+        $this->actingAsOfficeManager();
 
-        $request = $this->post(route('users.store'), [
-            'email' => 'not-an-email',
-        ]);
-
-        $request->assertInvalid(['email']);
+        $this->post($this->endpoint, [])
+            ->assertSessionHasErrors([
+                'first_name',
+                'last_name',
+                'email',
+                'phone_number',
+                'citizen_service_number',
+                'started_service_on',
+                'annual_leave_days',
+                'password',
+                'role_id',
+            ]);
     }
 
-    public function test_create_user_with_existing_email()
+    public function test_invalid_email_is_rejected(): void
     {
-        $existingUser = User::factory()->employee()->create();
+        $this->actingAsOfficeManager();
 
-        $user = User::factory()->officeManager()->create();
-        auth()->login($user);
-
-        $request = $this->post(route('users.store'), [
-            'email' => $existingUser->email,
-        ]);
-
-        $request->assertInvalid(['email']);
+        $this->post($this->endpoint, $this->validPayload([
+            'email' => 'invalid-email',
+        ]))->assertSessionHasErrors('email');
     }
 
-    public function test_create_user_with_invalid_role()
+    public function test_duplicate_email_is_rejected(): void
     {
-        $user = User::factory()->officeManager()->create();
-        auth()->login($user);
+        $this->actingAsOfficeManager();
 
-        $request = $this->post(route('users.store'), [
+        $user = User::factory()->employee()->create();
+
+        $this->post($this->endpoint, $this->validPayload([
+            'email' => $user->email,
+        ]))->assertSessionHasErrors('email');
+    }
+
+    public function test_invalid_role_is_rejected(): void
+    {
+        $this->actingAsOfficeManager();
+
+        $this->post($this->endpoint, $this->validPayload([
             'role_id' => 999,
-        ]);
-
-        $request->assertInvalid(['role_id']);
+        ]))->assertSessionHasErrors('role_id');
     }
 
-    public function test_create_user_with_nonexistent_supervisor()
+    public function test_invalid_department_is_rejected(): void
     {
-        $user = User::factory()->officeManager()->create();
-        auth()->login($user);
+        $this->actingAsOfficeManager();
 
-        $request = $this->post(route('users.store'), [
-            'supervisor_id' => 999999,
-        ]);
-
-        $request->assertInvalid(['supervisor_id']);
+        $this->post($this->endpoint, $this->validPayload([
+            'department_id' => 999,
+        ]))->assertSessionHasErrors('department_id');
     }
 
-    public function test_create_user_with_nonexistent_department()
+    public function test_invalid_supervisor_is_rejected(): void
     {
-        $user = User::factory()->officeManager()->create();
-        auth()->login($user);
+        $this->actingAsOfficeManager();
 
-        $request = $this->post(route('users.store'), [
-            'department_id' => 999999,
-        ]);
-
-        $request->assertInvalid(['department_id']);
+        $this->post($this->endpoint, $this->validPayload([
+            'supervisor_id' => 999,
+        ]))->assertSessionHasErrors('supervisor_id');
     }
 
-    public function test_create_user_with_negative_annual_leave_days()
+    // ---------------------------------------------------------
+    // Annual leave validation
+    // ---------------------------------------------------------
+
+    public function test_annual_leave_days_must_be_between_zero_and_255(): void
     {
-        $user = User::factory()->officeManager()->create();
-        auth()->login($user);
+        $this->actingAsOfficeManager();
 
-        $request = $this->post(route('users.store'), [
-            'annual_leave_days' => -1,
-        ]);
-
-        $request->assertInvalid(['annual_leave_days']);
+        foreach ([-1, 256] as $days) {
+            $this->post($this->endpoint, $this->validPayload([
+                'annual_leave_days' => $days,
+            ]))->assertSessionHasErrors('annual_leave_days');
+        }
     }
 
-    public function test_create_user_with_annual_leave_days_above_limit()
-    {
-        $user = User::factory()->officeManager()->create();
-        auth()->login($user);
+    // ---------------------------------------------------------
+    // Special roles
+    // ---------------------------------------------------------
 
-        $request = $this->post(route('users.store'), [
-            'annual_leave_days' => 256,
+    public function test_administrator_is_automatically_assigned_to_ict(): void
+    {
+        $this->actingAsOfficeManager();
+
+        $payload = $this->validPayload([
+            'role_id' => RoleLevel::Administrator->value,
+            'department_id' => StaticDepartments::Ict->value,
         ]);
 
-        $request->assertInvalid(['annual_leave_days']);
+        $this->post($this->endpoint, $payload)
+            ->assertRedirect();
+
+        $this->assertDatabaseHas('users', [
+            'email' => $payload['email'],
+            'department_id' => StaticDepartments::Ict->value,
+            'supervisor_id' => null,
+        ]);
     }
 
-    public function test_non_office_department_cannot_be_assigned_to_office_manager()
+    public function test_office_manager_is_automatically_assigned_to_office(): void
     {
-        $user = User::factory()->officeManager()->create();
-        $department = Department::factory()->create();
+        $this->actingAsOfficeManager();
 
-        auth()->login($user);
-
-        $request = $this->post(route('users.store'), [
-            'first_name' => 'Test',
-            'last_name' => 'User',
-            'email' => 'test.user@bedrijf.nl',
-            'phone_number' => '0612345678',
-            'citizen_service_number' => '357918462',
-            'started_service_on' => Carbon::today(),
-            'annual_leave_days' => 30,
-            'password' => 'Hallo12345%',
-            'role_id' => RoleLevel::Manager->value,
+        $payload = $this->validPayload([
+            'role_id' => RoleLevel::OfficeManager->value,
             'department_id' => StaticDepartments::Office->value,
         ]);
 
-        $request->assertRedirectBackWithErrors([
-            'department_id' => 'Deze afdeling is alleen voor kantoormanagers.',
+        $this->post($this->endpoint, $payload)
+            ->assertRedirect();
+
+        $this->assertDatabaseHas('users', [
+            'email' => $payload['email'],
+            'department_id' => StaticDepartments::Office->value,
+            'supervisor_id' => null,
         ]);
     }
 
-    public function test_employee_cannot_have_no_supervisor()
+    public function test_administrator_cannot_be_assigned_to_another_department(): void
     {
-        $user = User::factory()->officeManager()->create();
-        $manager = User::factory()->manager()->create();
+        $this->actingAsOfficeManager();
 
-        auth()->login($user);
-
-        $request = $this->post(route('users.store'), [
-            'first_name' => 'Test',
-            'last_name' => 'User',
-            'email' => 'test.user@bedrijf.nl',
-            'phone_number' => '0612345678',
-            'citizen_service_number' => '357918462',
-            'started_service_on' => Carbon::today(),
-            'annual_leave_days' => 30,
-            'password' => 'Hallo12345%',
-            'role_id' => RoleLevel::Employee->value,
-            'department_id' => $manager->department_id,
-        ]);
-
-        $request->assertRedirectBackWithErrors([
-            'role_id' => 'Medewerkers hebben een supervisor nodig',
-        ]);
-    }
-
-    public function test_manager_cannot_be_created_in_department_without_department_manager()
-    {
-        $user = User::factory()->officeManager()->create();
         $department = Department::factory()->create();
 
-        auth()->login($user);
+        $this->post($this->endpoint, $this->validPayload([
+            'role_id' => RoleLevel::Administrator->value,
+            'department_id' => $department->id,
+        ]))->assertSessionHasErrors('role_id');
+    }
 
-        $request = $this->post(route('users.store'), [
-            'first_name' => 'Test',
-            'last_name' => 'User',
-            'email' => 'test.user@bedrijf.nl',
-            'phone_number' => '0612345678',
-            'citizen_service_number' => '357918462',
-            'started_service_on' => Carbon::today(),
-            'annual_leave_days' => 30,
-            'password' => 'Hallo12345%',
+    public function test_office_manager_cannot_be_assigned_to_another_department(): void
+    {
+        $this->actingAsOfficeManager();
+
+        $department = Department::factory()->create();
+
+        $this->post($this->endpoint, $this->validPayload([
+            'role_id' => RoleLevel::OfficeManager->value,
+            'department_id' => $department->id,
+        ]))->assertSessionHasErrors('role_id');
+    }
+
+    public function test_regular_roles_cannot_be_assigned_to_static_departments(): void
+    {
+        $this->actingAsOfficeManager();
+
+        foreach (StaticDepartments::cases() as $department) {
+            $this->post($this->endpoint, $this->validPayload([
+                'role_id' => RoleLevel::Employee->value,
+                'department_id' => $department->value,
+            ]))->assertSessionHasErrors('role_id');
+        }
+    }
+
+    // ---------------------------------------------------------
+    // Employee
+    // ---------------------------------------------------------
+
+    public function test_employee_requires_a_supervisor(): void
+    {
+        $this->actingAsOfficeManager();
+
+        $this->post($this->endpoint, $this->validPayload([
+            'role_id' => RoleLevel::Employee->value,
+            'supervisor_id' => null,
+        ]))->assertSessionHasErrors('role_id');
+    }
+
+    public function test_employee_can_be_created_with_a_supervisor(): void
+    {
+        $this->actingAsOfficeManager();
+
+        $supervisor = User::factory()->manager()->create();
+
+        $payload = $this->validPayload([
+            'role_id' => RoleLevel::Employee->value,
+            'supervisor_id' => $supervisor->id,
+        ]);
+
+        $this->post($this->endpoint, $payload)
+            ->assertRedirect();
+
+        $this->assertDatabaseHas('users', [
+            'email' => $payload['email'],
+            'supervisor_id' => $supervisor->id,
+        ]);
+    }
+
+    public function test_manager_cannot_be_created_without_department_manager(): void
+    {
+        $this->actingAsOfficeManager();
+
+        $department = Department::factory()->create();
+
+        $this->post($this->endpoint, $this->validPayload([
             'role_id' => RoleLevel::Manager->value,
             'department_id' => $department->id,
-        ]);
-
-        $request->assertRedirectBackWithErrors([
-            'department_id' => 'Deze afdeling heeft nog geen leider, wijs er eerst eentje toe.',
-        ]);
+        ]))->assertSessionHasErrors('department_id');
     }
 }

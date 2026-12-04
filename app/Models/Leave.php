@@ -48,11 +48,6 @@ class Leave extends Model
         return $this->belongsTo(User::class, 'requester_id');
     }
 
-    public function manager(): BelongsTo
-    {
-        return $this->belongsTo(User::class, 'manager_id');
-    }
-
     public function type(): BelongsTo
     {
         return $this->belongsTo(LeaveType::class);

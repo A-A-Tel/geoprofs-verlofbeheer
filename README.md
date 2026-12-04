@@ -5,7 +5,7 @@
 Installeer de deps met:
 ```shell
 composer install --dev
-npm install --include=dev
+npm ci --include=dev
 ```
 
 Voor het opzetten van de ontwikkelingsomgeving voer je deze commando's uit:
@@ -14,7 +14,7 @@ cp .env.example .env
 php artisan key:generate
 php artisan migrate:fresh --seed
 ```
-Voor productieomgeving:
+Voor de productieomgeving:
 ```shell
 cp .env.production.example .env
 docker compose down -v
@@ -22,6 +22,7 @@ docker compose up -d --wait
 php artisan key:generate
 php artisan migrate:fresh --seed
 ```
+Let wel op dat het uitvoeren van deze commando's alle data reset!
 
 Je kan het project dan uitvoeren met:
 ```shell
@@ -32,7 +33,7 @@ composer run dev
 
 Met deze commando's kun je de code standaardiseren:
 ```shell
-php ./vendor/bin/pint
+composer lint
 npm run format
 npm run lint
 ```

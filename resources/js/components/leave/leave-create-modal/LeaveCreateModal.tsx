@@ -1,6 +1,7 @@
 import { InfoPopup } from '@/components/info-popup';
 import { InfoPopupData } from '@/components/info-popup/InfoPopup';
 import { useTypedPage } from '@/hooks/typedPage';
+import { store } from '@/routes/leaves';
 import { LeaveType, Status } from '@/types';
 import { Form, router } from '@inertiajs/react';
 import { useEffect, useState } from 'react';
@@ -77,7 +78,7 @@ export function LeaveCreateModal({ types, availableDays }: LeaveModalProps) {
             <Form
                 className={'bg-primary-light text-text-primary border-text-secondary m-auto w-full rounded-3xl border-3 p-8'}
                 method="post"
-                action={route('leaves.store')}
+                action={store()}
                 onBefore={(event) => {
                     const data = event.data as LeaveFormProps;
 

@@ -1,21 +1,22 @@
-/* prettier-ignore */
-import {
-createInertiaApp
-} from '@inertiajs/react';
+import { createInertiaApp } from '@inertiajs/react';
 import createServer from '@inertiajs/react/server';
 import ReactDOMServer from 'react-dom/server';
+
+const pages = import.meta.glob('./pages/**/*.tsx');
 
 createServer((page) =>
     createInertiaApp({
         page,
         render: ReactDOMServer.renderToString,
         resolve: (name) => {
-            const pages = import.meta.glob('./pages/**/*.tsx', {
-                eager: true,
-            });
-            return pages[`./pages/${name}.tsx`];
+            const loader = pages[`./pages/${name}.tsx`];
+
+            if (!loader) {
+                throw new Error(`Page not found: ${name}`);
+            }
+
+            return loader();
         },
-        // prettier-ignore
         setup: ({ App, props }) => <App {...props} />,
     }),
 );

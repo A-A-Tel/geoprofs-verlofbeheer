@@ -6,6 +6,11 @@ export enum RoleLevel {
     Administrator = 5,
 }
 
+export enum StaticDepartments {
+    Ict = 1,
+    Office = 2,
+}
+
 export type Department = {
     id: number;
     name: string;
@@ -18,7 +23,7 @@ export type User = {
     setting: UserSetting;
     role_id: RoleLevel;
     department_id: number;
-    supervisor_id: number;
+    supervisor_id: number | null;
 };
 
 export type UserData = {
@@ -50,6 +55,8 @@ export type Leave = {
     type: LeaveType;
     requester: User;
     reason: string;
+    start_on: string;
+    end_on: string | null;
 };
 export type Status = 'success' | 'failed';
 export type Action = 'store' | 'update' | 'destroy';

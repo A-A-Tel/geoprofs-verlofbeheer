@@ -1,3 +1,4 @@
+import { edit } from '@/routes/users';
 import { Link } from '@inertiajs/react';
 import EditIcon from '@mui/icons-material/Edit';
 
@@ -9,7 +10,7 @@ export type UserListEntryProps = {
 
 export function UserListEntry({ first_name, last_name, id }: UserListEntryProps) {
     return (
-        <Link href={route('users.edit', { id: id })}>
+        <Link href={edit(id)}>
             <div className={'text-text-primary flex font-bold'}>
                 <div className={'bg-primary-light border-text-secondary flex items-center gap-5 rounded-lg border-3 p-5'}>
                     <span className={'text-lg'}>
