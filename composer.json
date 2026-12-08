@@ -51,7 +51,7 @@
             "@php artisan key:generate",
             "@php artisan migrate --force",
             "npm install",
-            "npx playwright install firefox chrome",
+            "npx playwright install --with-deps",
             "npm run build"
         ],
         "ci:check": [
