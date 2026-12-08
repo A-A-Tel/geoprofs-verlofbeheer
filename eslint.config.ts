@@ -11,8 +11,7 @@ export default [
             "vendor",
             "node_modules",
             "public",
-            "bootstrap/ssr",
-            "tailwind.config.js",
+            "bootstrap/ssr"
         ],
     },
 
