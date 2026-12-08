@@ -1,16 +1,22 @@
-import { defineMain } from '@storybook/react-vite/node';
+import type { StorybookConfig } from '@storybook/react-vite';
+import { fileURLToPath } from 'node:url';
+import { mergeConfig } from 'vite';
 
-export default defineMain({
-  "stories": [
-    "../stories/**/*.mdx",
-    "../stories/**/*.stories.@(js|jsx|mjs|ts|tsx)"
-  ],
-  "addons": [
-    "@chromatic-com/storybook",
-    "@storybook/addon-vitest",
-    "@storybook/addon-a11y",
-    "@storybook/addon-docs",
-    "@storybook/addon-onboarding"
-  ],
-  "framework": "@storybook/react-vite"
-});
+const config: StorybookConfig = {
+    // keep your existing stories, addons and framework values
+    stories: ['../resources/js/**/*.stories.@(ts|tsx)'],
+    addons: [],
+    framework: '@storybook/react-vite',
+
+    // add this
+    viteFinal: (config) =>
+        mergeConfig(config, {
+            resolve: {
+                alias: {
+                    '@inertiajs/react': fileURLToPath(new URL('./mocks/inertia.tsx', import.meta.url)),
+                },
+            },
+        }),
+};
+
+export default config;

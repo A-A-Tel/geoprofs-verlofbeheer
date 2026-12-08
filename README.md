@@ -43,4 +43,6 @@ npm run lint
 Laravel gebruikt PHPUnit voor testen, deze zijn gemakkelijk uit de voeren met:
 ```shell
 php artisan test
+npm run vitest:run
+npm run playwright:run
 ```

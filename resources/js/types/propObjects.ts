@@ -42,7 +42,7 @@ export type UserSetting = {
 export type Role = {
     id: RoleLevel;
     name: string;
-    parent: Role | null;
+    parent?: Role | null;
 };
 
 export type LeaveType = {

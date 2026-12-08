@@ -1,35 +1,41 @@
-// resources/js/components/sidebar/Sidebar.stories.tsx
-import DashboardIcon from '@mui/icons-material/Dashboard';
-import LogoutIcon from '@mui/icons-material/Logout';
+import { authTemplate, enumControl } from '@/helpers/storybook';
+import { RoleLevel } from '@/types';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { InertiaMockProvider } from '../../../../.storybook/mocks/inertia'; // adjust path
+import { Sidebar, type SidebarProps } from './Sidebar';
 
-const meta = {
-    title: 'Sidebar/Sidebar',
-    parameters: { layout: 'fullscreen' },
-} satisfies Meta;
+type SidebarStoryArgs = SidebarProps & {
+    role: RoleLevel;
+};
+
+const meta: Meta<SidebarStoryArgs> = {
+    title: 'Layout/Sidebar',
+    component: Sidebar,
+    parameters: {
+        layout: 'fullscreen',
+    },
+    argTypes: {
+        children: { control: 'text' },
+        role: enumControl(RoleLevel),
+    },
+    args: {
+        children: 'Main page content preview',
+    },
+    decorators: [
+        (Story, { args }) => (
+            <InertiaMockProvider value={{ props: { auth: authTemplate(args.role) } }}>
+                <Story />
+            </InertiaMockProvider>
+        ),
+    ],
+    render: ({ children }) => <Sidebar>{children}</Sidebar>,
+};
 
 export default meta;
+type Story = StoryObj<SidebarStoryArgs>;
 
-export const Default: StoryObj = {
-    render: () => (
-        <div className="flex w-full flex-col md:flex-row">
-            <div className="bg-primary-light grid p-3 md:h-screen md:w-1/7">
-                <div className="flex gap-2 md:flex-col">
-                    <h1 className="hidden text-3xl font-bold text-white md:block">GeoProfs</h1>
-                    <div className="bg-divider hidden h-1 md:block" />
-
-                    <button className="bg-primary text-accent flex h-12 items-center gap-2 rounded-xl p-2 font-bold">
-                        <DashboardIcon fontSize="large" />
-                        <span className="hidden md:block">Dashboard</span>
-                    </button>
-
-                    <button className="text-text-primary hover:bg-primary hover:text-accent flex h-12 items-center gap-2 rounded-xl p-2 font-bold">
-                        <LogoutIcon fontSize="large" />
-                        <span className="hidden md:block">Uitloggen</span>
-                    </button>
-                </div>
-            </div>
-            <div className="m-5">Pagina</div>
-        </div>
-    ),
-};
+export const Employee: Story = { args: { role: RoleLevel.Employee } };
+export const Manager: Story = { args: { role: RoleLevel.Manager } };
+export const DepartmentManager: Story = { args: { role: RoleLevel.DepartmentManager } };
+export const OfficeManager: Story = { args: { role: RoleLevel.OfficeManager } };
+export const Administrator: Story = { args: { role: RoleLevel.Administrator } };

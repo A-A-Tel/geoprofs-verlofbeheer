@@ -12,7 +12,8 @@ export default [
             "vendor",
             "node_modules",
             "public",
-            "bootstrap/ssr"
+            "bootstrap/ssr",
+            ".storybook/",
         ],
     },
 

@@ -1,15 +1,22 @@
-import { definePreview } from '@storybook/react-vite'
-import addonA11y from '@storybook/addon-a11y';
-import addonDocs from '@storybook/addon-docs';
+import { InertiaMockProvider, type InertiaMock } from './mocks/inertia';
+import type { Preview } from '@storybook/react-vite';
+// @ts-ignore
+import '../resources/css/app.css'
 
-export default definePreview({
-  addons: [addonA11y(), addonDocs()],
-  parameters: {
-    controls: {
-      matchers: {
-       color: /(background|color)$/i,
-       date: /Date$/i,
-      },
-    },
-  },
-});
+declare module '@storybook/react-vite' {
+    interface Parameters {
+        inertia?: InertiaMock;
+    }
+}
+
+const preview: Preview = {
+    decorators: [
+        (Story, { parameters }) => (
+            <InertiaMockProvider value={parameters.inertia}>
+                <Story />
+            </InertiaMockProvider>
+        ),
+    ],
+};
+
+export default preview;
