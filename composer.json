@@ -51,6 +51,7 @@
             "@php artisan key:generate",
             "@php artisan migrate --force",
             "npm install",
+            "npx playwright install firefox chrome",
             "npm run build"
         ],
         "ci:check": [
@@ -62,7 +63,9 @@
         ],
         "test": [
             "@php artisan config:clear --ansi",
-            "@php artisan test"
+            "@php artisan test",
+            "npm run vitest:run",
+            "npm run playwright:run"
         ],
         "dev": [
             "Composer\\Config::disableProcessTimeout",

@@ -1,5 +1,6 @@
 import { defineConfig, mergeConfig } from 'vitest/config';
 import viteConfig from './vite.config';
+import { fileURLToPath } from 'node:url';
 
 export default mergeConfig(
     viteConfig,
@@ -7,8 +8,12 @@ export default mergeConfig(
         test: {
             environment: 'jsdom',
             globals: true,
-            setupFiles: ['./resources/js/test/setup.ts'],
             exclude: ['node_modules', 'tests/e2e/**'],
+        },
+        resolve: {
+            alias: {
+                '@inertiajs/react': fileURLToPath(new URL('.storybook/mocks/inertia.tsx', import.meta.url)),
+            },
         },
     })
 );
