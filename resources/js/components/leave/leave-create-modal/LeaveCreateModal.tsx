@@ -1,10 +1,9 @@
 import { InfoPopup } from '@/components/info-popup';
 import { InfoPopupData } from '@/components/info-popup/InfoPopup';
-import { useTypedPage } from '@/hooks/typedPage';
 import { store } from '@/routes/leaves';
 import { LeaveType, Status } from '@/types';
 import { Form, router } from '@inertiajs/react';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 
 export type LeaveModalProps = {
     types: LeaveType[];
@@ -40,30 +39,30 @@ function isBeforeToday(date: Date): boolean {
 export function LeaveCreateModal({ types, availableDays }: LeaveModalProps) {
     const [popup, setPopup] = useState<InfoPopupData>({ content: '', title: '', isOpen: false });
 
-    const { url } = useTypedPage();
+    const handleSuccess = ({ url }: { url: string }) => {
+        const status = new URL(url, location.origin).searchParams.get('status') as Status | null;
+        if (status === null) return;
 
-    const status = new URL(url, location.origin).searchParams.get('status') as Status | null;
+        setPopup(
+            status === 'failed'
+                ? {
+                      isOpen: true,
+                      title: 'Er is iets mis gegaan',
+                      content: 'Let op dat je niet te veel dagen vrij hebt geprobeerd te nemen',
+                  }
+                : {
+                      isOpen: true,
+                      title: 'Gelukt!',
+                      content: 'Je aanvraag is verstuurd.',
+                  },
+        );
 
-    useEffect(() => {
-        if (status !== null) {
-            if (status === 'failed') {
-                setPopup({
-                    isOpen: true,
-                    title: 'Er is iets mis gegaan',
-                    content: 'Let op dat je niet te veel dagen vrij hebt geprobeerd te nemen',
-                });
-            } else {
-                setPopup({
-                    isOpen: true,
-                    title: 'Gelukt!',
-                    content: 'Je aanvraag is verstuurd.',
-                });
-            }
-            router.visit(window.location.pathname, {
-                preserveState: true,
-            });
-        }
-    }, [status]);
+        router.replace({
+            url: window.location.pathname,
+            preserveState: true,
+            preserveScroll: true,
+        });
+    };
 
     const closePopup = () => {
         setPopup((popup) => ({
@@ -78,6 +77,7 @@ export function LeaveCreateModal({ types, availableDays }: LeaveModalProps) {
             <Form
                 className={'bg-primary-light text-text-primary border-text-secondary m-auto w-full rounded-3xl border-3 p-8'}
                 method="post"
+                onSuccess={handleSuccess}
                 action={store()}
                 onBefore={(event) => {
                     const data = event.data as LeaveFormProps;

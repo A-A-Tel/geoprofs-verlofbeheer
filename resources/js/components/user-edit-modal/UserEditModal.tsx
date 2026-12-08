@@ -16,8 +16,7 @@ type UserEditModelProps = {
 export function UserEditModal({ departments, users, user }: UserEditModelProps) {
     const [role, setRole] = useState(user.role_id);
     const [department, setDepartment] = useState(user.department_id);
-    const [, setSupervisor] = useState(user.supervisor_id);
-    const [password] = useState(generatePassword());
+    const [password] = useState(() => generatePassword());
     const [changePassword, setChangePassword] = useState(false);
 
     let showSupervisor = false;
@@ -97,7 +96,6 @@ export function UserEditModal({ departments, users, user }: UserEditModelProps) 
                 <select
                     onChange={(e) => {
                         setRole(Number(e.target.value));
-                        setSupervisor(0);
                     }}
                     required
                     name="role_id"
@@ -127,7 +125,6 @@ export function UserEditModal({ departments, users, user }: UserEditModelProps) 
                             value={department || ''}
                             onChange={(e) => {
                                 setDepartment(Number(e.target.value));
-                                setSupervisor(0);
                             }}
                             className="bg-primary-dark border-text-secondary flex w-full cursor-pointer items-center justify-center rounded-md border-2 p-2 text-lg font-bold md:text-xl"
                         >
@@ -150,7 +147,6 @@ export function UserEditModal({ departments, users, user }: UserEditModelProps) 
                             required
                             name="supervisor_id"
                             defaultValue={user.department_id}
-                            onChange={(e) => setSupervisor(Number(e.target.value))}
                             className="bg-primary-dark border-text-secondary flex w-full cursor-pointer items-center justify-center rounded-md border-2 p-2 text-lg font-bold md:text-xl"
                         >
                             <option value="" disabled>

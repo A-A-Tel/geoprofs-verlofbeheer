@@ -6,10 +6,10 @@ import { ReactNode } from 'react';
 import { SidebarEntry } from './SidebarEntry';
 
 export type SidebarProps = {
-    children: ReactNode;
+    children?: ReactNode;
 };
 
-export function Sidebar({ children }: SidebarProps) {
+export function Sidebar({ children = [] }: SidebarProps) {
     const { props } = useTypedPage();
 
     const entryProps = getFilteredEntries(props.auth?.role ?? null);

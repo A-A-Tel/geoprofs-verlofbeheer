@@ -14,7 +14,7 @@ export function UserCreationModal({ departments, users }: Props) {
     const [role, setRole] = useState(0);
     const [department, setDepartment] = useState(0);
     const [supervisor, setSupervisor] = useState(0);
-    const [password] = useState(generatePassword());
+    const [password] = useState(() => generatePassword());
 
     let showSupervisor = false;
     let showDepartmentAndAnnualLeaveDays = true;

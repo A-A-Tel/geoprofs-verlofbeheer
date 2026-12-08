@@ -1,10 +1,10 @@
-import { InfoPopup, InfoPopupData } from '@/components/info-popup/InfoPopup';
+import { InfoPopup } from '@/components/info-popup/InfoPopup';
 import { Sidebar } from '@/components/sidebar';
 import { UserList } from '@/components/user-list';
 import { serializeAction } from '@/helpers/serializationHelpers';
 import { useTypedPage } from '@/hooks/typedPage';
 import { Action, Status, User } from '@/types/propObjects';
-import { useEffect, useState } from 'react';
+import { router } from '@inertiajs/react';
 
 type PasswordChangeState = 'changed' | 'unchanged';
 
@@ -13,38 +13,38 @@ type UserOverviewProps = {
 };
 
 export default function Index({ users }: UserOverviewProps) {
-    const [popup, setPopup] = useState<InfoPopupData>({ content: '', title: '', isOpen: false });
-
     const { url } = useTypedPage();
 
-    const urlParams = new URL(url, location.origin);
-    const status = urlParams.searchParams.get('status') as Status | null;
-    const action = urlParams.searchParams.get('action') as Action | null;
-    const passwordState = urlParams.searchParams.get('password') as PasswordChangeState | null;
-
-    useEffect(() => {
-        if (status === 'success') {
-            const actionMessage = serializeAction(action);
-            const isPasswordChanged = passwordState === 'changed';
-
-            setPopup({
-                title: 'Gelukt!',
-                content: `Gebruiker ${actionMessage}${isPasswordChanged ? ', het wachtwoord is gekopieerd naar klembord.' : '.'}`,
-                isOpen: true,
-            });
-        }
-    }, [action, status, passwordState]);
+    const currentUrl = new URL(url, location.origin);
+    const action = currentUrl.searchParams.get('action') as Action | null;
+    const status = currentUrl.searchParams.get('status') as Status | null;
+    const passwordChangedState = currentUrl.searchParams.get('password') as PasswordChangeState | null;
 
     const closePopup = () => {
-        setPopup((popup) => ({
-            ...popup,
-            isOpen: false,
-        }));
+        const nextUrl = new URL(currentUrl);
+        nextUrl.searchParams.delete('status');
+        nextUrl.searchParams.delete('action');
+
+        router.replace({
+            url: nextUrl.pathname + nextUrl.search,
+            preserveState: true,
+            preserveScroll: true,
+        });
     };
+
     return (
-        <Sidebar>
-            <InfoPopup title={popup.title} content={popup.content} isOpen={popup.isOpen} onClose={closePopup} />
-            <UserList users={users} />
-        </Sidebar>
+        <>
+            <InfoPopup
+                title="Gelukt!"
+                content={`Verlofaanvraag ${serializeAction(action)}${
+                    passwordChangedState === 'changed' ? ', het wachtwoord is gekopieerd naar het klembord' : '.'
+                }`}
+                isOpen={status === 'success'}
+                onClose={closePopup}
+            />
+            <Sidebar>
+                <UserList users={users} />
+            </Sidebar>
+        </>
     );
 }
