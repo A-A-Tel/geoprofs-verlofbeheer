@@ -1,3 +1,4 @@
+import storybook from "eslint-plugin-storybook";
 import js from "@eslint/js";
 import prettier from "eslint-config-prettier";
 import eslintReact from "@eslint-react/eslint-plugin";
@@ -28,6 +29,7 @@ export default [
             },
         },
     },
+    ...storybook.configs["flat/recommended"],
 
     // Turn off all rules that might conflict with Prettier
     prettier,
