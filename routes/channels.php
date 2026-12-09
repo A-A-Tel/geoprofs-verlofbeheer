@@ -1,12 +1,12 @@
 <?php
 
+use App\Models\User;
 use App\RoleLevel;
 use Illuminate\Support\Facades\Broadcast;
 
-Broadcast::channel('notifications/{manager}', function ($id) {
-    $user = auth()->user();
+Broadcast::channel('notifications.{manager}', function (User|null $user, User|null $manager) {
 
-    if ($user == null || $id !== $user->id) return false;
+    if ($user == null || $manager == null || $manager->id !== $user->id) return false;
 
     if ($user->role_id === RoleLevel::OfficeManager) {
         // TODO: We moeten de officemanager apart toegang geven op basis van of er een afdelingsleider afwezig is.
