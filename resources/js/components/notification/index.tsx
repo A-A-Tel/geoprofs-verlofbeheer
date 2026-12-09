@@ -1,2 +1,3 @@
-export { NotificationList } from './NotificationList';
-export type { NotificationItem } from './NotificationList';
+import { NotificationList } from './NotificationList';
+
+export { NotificationList };

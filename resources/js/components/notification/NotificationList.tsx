@@ -16,3 +16,4 @@ export function NotificationList({ visibleCallback }: NotificationProps) {
         document.body,
     );
 }
+export class NotificationItem {}
