@@ -10,7 +10,9 @@ type LeaveProps = {
 export default function Create({ types, available_days }: LeaveProps) {
     return (
         <>
-            <Sidebar children={[<LeaveCreateModal key="leave-create-modal" types={types} availableDays={available_days} />]} />
+            <Sidebar>
+                <LeaveCreateModal key="leave-create-modal" types={types} availableDays={available_days} />
+            </Sidebar>
         </>
     );
 }

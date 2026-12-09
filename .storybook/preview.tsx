@@ -1,22 +1,22 @@
+import { InertiaMockProvider, type InertiaMock } from './mocks/inertia';
 import type { Preview } from '@storybook/react-vite';
+// @ts-ignore
 import '../resources/css/app.css'
 
-const preview: Preview = {
-    parameters: {
-        controls: {
-            matchers: {
-                color: /(background|color)$/i,
-                date: /Date$/i,
-            },
-        },
+declare module '@storybook/react-vite' {
+    interface Parameters {
+        inertia?: InertiaMock;
+    }
+}
 
-        a11y: {
-            // 'todo' - show a11y violations in the test UI only
-            // 'error' - fail CI on a11y violations
-            // 'off' - skip a11y checks entirely
-            test: 'todo',
-        },
-    },
+const preview: Preview = {
+    decorators: [
+        (Story, { parameters }) => (
+            <InertiaMockProvider value={parameters.inertia}>
+                <Story />
+            </InertiaMockProvider>
+        ),
+    ],
 };
 
 export default preview;

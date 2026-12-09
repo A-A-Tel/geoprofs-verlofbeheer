@@ -1,9 +1,9 @@
-import { InfoPopup, InfoPopupData } from '@/components/info-popup/InfoPopup';
+import { InfoPopup } from '@/components/info-popup/InfoPopup';
 import { LeaveList } from '@/components/leave/leave-list';
 import { Sidebar } from '@/components/sidebar';
 import { useTypedPage } from '@/hooks/typedPage';
 import { Action, Leave, Status } from '@/types';
-import { useEffect, useState } from 'react';
+import { router } from '@inertiajs/react';
 
 type LeaveOverviewProps = {
     leaves: Leave[];
@@ -23,36 +23,35 @@ function getCustomActionMessage(action: Action | null): string {
 }
 
 export default function Index({ leaves }: LeaveOverviewProps) {
-    const [popup, setPopup] = useState<InfoPopupData>({ content: '', title: '', isOpen: false });
-
     const { url } = useTypedPage();
 
-    const urlParams = new URL(url, location.origin);
-    const status = urlParams.searchParams.get('status') as Status | null;
-    const action = urlParams.searchParams.get('action') as Action | null;
-
-    useEffect(() => {
-        if (status === 'success') {
-            const actionMessage = getCustomActionMessage(action);
-
-            setPopup({
-                title: 'Gelukt!',
-                content: `Verlofaanvraag ${actionMessage}`,
-                isOpen: true,
-            });
-        }
-    }, [action, status]);
+    const currentUrl = new URL(url, location.origin);
+    const status = currentUrl.searchParams.get('status') as Status | null;
+    const action = currentUrl.searchParams.get('action') as Action | null;
 
     const closePopup = () => {
-        setPopup((popup) => ({
-            ...popup,
-            isOpen: false,
-        }));
+        const nextUrl = new URL(currentUrl);
+        nextUrl.searchParams.delete('status');
+        nextUrl.searchParams.delete('action');
+
+        router.replace({
+            url: nextUrl.pathname + nextUrl.search,
+            preserveState: true,
+            preserveScroll: true,
+        });
     };
+
     return (
         <>
-            <InfoPopup title={popup.title} content={popup.content} isOpen={popup.isOpen} onClose={closePopup} />
-            <Sidebar children={[<LeaveList key="leave-list" leaves={leaves} />]} />
+            <InfoPopup
+                title="Gelukt!"
+                content={`Verlofaanvraag ${getCustomActionMessage(action)}.`}
+                isOpen={status === 'success'}
+                onClose={closePopup}
+            />
+            <Sidebar>
+                <LeaveList key="leave-list" leaves={leaves} />
+            </Sidebar>
         </>
     );
 }

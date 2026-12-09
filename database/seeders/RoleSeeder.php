@@ -15,7 +15,7 @@ class RoleSeeder extends Seeder
     {
         $office_manager = Role::create([
             'id' => RoleLevel::OfficeManager,
-            'name' => 'Officemanager',
+            'name' => 'Kantoormanager',
         ]);
 
         $department_manager = Role::create([

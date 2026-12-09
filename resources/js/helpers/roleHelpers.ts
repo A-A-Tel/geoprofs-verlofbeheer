@@ -31,7 +31,7 @@ const entries: RoleSidebarEntries[] = [
     },
 ];
 
-export function getFilteredEntries(role: Role | null): SidebarEntryProps[] {
+export function getFilteredEntries(role: Role | null | undefined): SidebarEntryProps[] {
     const roleLevels: RoleLevel[] = [];
 
     while (role != null) {
