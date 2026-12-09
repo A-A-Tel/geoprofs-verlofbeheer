@@ -1,5 +1,3 @@
-import path from 'node:path';
-
 import { defineConfig } from 'vite';
 import laravel from 'laravel-vite-plugin';
 import inertia from '@inertiajs/vite';
@@ -23,10 +21,4 @@ export default defineConfig({
         wayfinder(),
         tailwindcss(),
     ],
-
-    resolve: {
-        alias: {
-            'ziggy-js': path.resolve('vendor/tightenco/ziggy'),
-        },
-    },
 });
