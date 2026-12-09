@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Action;
+use App\Events\LeaveCreated;
 use App\Http\Requests\LeaveCreateRequest;
 use App\LeaveStatus;
 use App\Models\Leave;
@@ -66,6 +67,8 @@ class LeaveController extends Controller
         }
 
         $leave->save();
+
+        broadcast(new LeaveCreated($user->supervisor_id, $leave->id));
 
         return operation_redirect(
             'leaves.create',

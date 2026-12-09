@@ -1,6 +1,6 @@
 <?php
 
-namespace Feature\Leave;
+namespace Tests\Feature\Leave;
 
 use App\LeaveStatus;
 use App\Models\Department;

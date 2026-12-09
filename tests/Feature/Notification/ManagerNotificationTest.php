@@ -2,13 +2,30 @@
 
 namespace Tests\Feature\Notification;
 
+use App\Events\LeaveCreated;
+use App\Models\LeaveType;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Event;
 use Tests\TestCase;
 
 class ManagerNotificationTest extends TestCase
 {
     use RefreshDatabase;
+
+    private function order_leave(): void
+    {
+        $leaveType = LeaveType::where('name', 'Verlof')->firstOrFail();
+        $user = User::factory()->employee()->create();
+
+        $this->actingAs($user)
+            ->post(route('leaves.store'), [
+            'type' => $leaveType->id,
+            'reason' => 'Vacation',
+            'start_on' => now(),
+            'end_on' => now()->addDays(24),
+        ]);
+    }
 
     function test_manager_can_connect_to_notifications_room()
     {
@@ -55,5 +72,14 @@ class ManagerNotificationTest extends TestCase
             'channel_name' => "notifications.$roomOwner->id",
         ])
             ->assertForbidden();
+    }
+
+    function test_leave_event_sent_at_leave_creation()
+    {
+        Event::fake();
+
+        $this->order_leave();
+
+        Event::assertDispatched(LeaveCreated::class);
     }
 }
