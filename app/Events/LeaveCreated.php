@@ -2,7 +2,7 @@
 
 namespace App\Events;
 
-use App\LeaveNotification;
+use App\LeaveNotificationType;
 use Illuminate\Broadcasting\Channel;
 use Illuminate\Broadcasting\InteractsWithSockets;
 use Illuminate\Broadcasting\PresenceChannel;
@@ -47,7 +47,7 @@ class LeaveCreated implements ShouldBroadcast
     {
         return [
             'leave_id' => $this->leaveId,
-            'type' => LeaveNotification::Created,
+            'type' => LeaveNotificationType::Created,
         ];
     }
 }
