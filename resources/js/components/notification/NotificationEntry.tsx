@@ -2,10 +2,11 @@ import { Link } from '@inertiajs/react';
 import { useState } from 'react';
 
 export type NotificationProps = {
-    visibleCallback: (setVisible: (state: boolean) => void) => void
-}
+    visibleCallback: (setVisible: (state: boolean) => void) => void;
+    message: string;
+};
 
-export function NotificationEntry({ visibleCallback }: NotificationProps) {
+export function NotificationEntry({ visibleCallback, message }: NotificationProps) {
     const [visible, setVisible] = useState(true);
 
     if (!visible) return null;
@@ -18,7 +19,7 @@ export function NotificationEntry({ visibleCallback }: NotificationProps) {
             <div className={'text-text-primary relative h-6/7 p-3'}>
                 <div className={'bg-accent absolute -top-1 -left-1 h-4.25 w-4.25 animate-ping rounded-full opacity-60'}></div>
                 <div className={'bg-accent absolute -top-1 -left-1 h-4 w-4 rounded-full'}></div>
-                <p className={'line-clamp-2'}>hallo hallo hallo hallo hallo hallo hallo hallo hallo hallo hallo hallo</p>
+                <p className={'line-clamp-2'}>{message}</p>
             </div>
 
             <div className={'h-1/7 overflow-hidden rounded-b-[calc(1rem-3px)]'}>
