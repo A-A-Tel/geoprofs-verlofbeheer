@@ -11,6 +11,9 @@ export function NotificationList({ visibleCallback }: NotificationProps) {
             <div className={'m-6 mt-17 flex h-full w-1/2 flex-col gap-3 md:mt-5 md:w-1/6'}>
                 <NotificationEntry visibleCallback={visibleCallback} />
                 <NotificationEntry visibleCallback={visibleCallback} />
+                <NotificationEntry visibleCallback={visibleCallback} />
+                <NotificationEntry visibleCallback={visibleCallback} />
+                <NotificationEntry visibleCallback={visibleCallback} />
             </div>
         </div>,
         document.body,
