@@ -13,15 +13,15 @@ class LeaveForwarded
 {
     use Dispatchable, InteractsWithSockets, SerializesModels;
 
-    private int $managerId;
+    private int $departmentManagerId;
     private int $leaveId;
 
     /**
      * Create a new event instance.
      */
-    public function __construct(int $managerId, int $leaveId)
+    public function __construct(int $departmentManagerId, int $leaveId)
     {
-        $this->managerId = $managerId;
+        $this->departmentManagerId = $departmentManagerId;
     }
 
     /**
@@ -32,7 +32,7 @@ class LeaveForwarded
     public function broadcastOn(): array
     {
         return [
-            new PrivateChannel("notifications.$this->managerId"),
+            new PrivateChannel("notifications.$this->departmentManagerId"),
         ];
     }
 
