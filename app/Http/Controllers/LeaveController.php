@@ -67,9 +67,28 @@ class LeaveController extends Controller
             );
         }
 
-        $leave->save();
 
-        broadcast(new LeaveAction($user->supervisor_id, $leave->id, LeaveNotificationType::Created));
+        switch ($user->role_id) {
+            case RoleLevel::Employee:
+                $leave->save();
+                $isUnavailable = $this->broadcastCreatedLeave($leave);
+                if ($isUnavailable) {
+                    $leave->status = LeaveStatus::Forwarded;
+                    $leave->save();
+                }
+                break;
+            case RoleLevel::Manager:
+                $leave->status = LeaveStatus::Forwarded;
+                $leave->save();
+                $this->broadcastForwardedLeave($leave);
+                break;
+            case RoleLevel::DepartmentManager:
+                $leave->status = LeaveStatus::Approved;
+                $leave->save();
+                break;
+            default:
+                break;
+        }
 
         return operation_redirect(
             'leaves.create',
@@ -188,5 +207,36 @@ class LeaveController extends Controller
         ])
             ->with(['requester.data', 'type'])
             ->get();
+    }
+
+    /**
+     * Broadcasts it to the right person.
+     *
+     * @param Leave $leave
+     * @return bool When the manager is not available.
+     */
+    private function broadcastCreatedLeave(Leave $leave): bool
+    {
+
+        if ($leave->supervisor->isFreeToday()){
+            $this->broadcastForwardedLeave($leave);
+            return true;
+        }
+
+        broadcast(new LeaveAction($leave->supervisor_id, $leave->id, LeaveNotificationType::Created));
+        return false;
+    }
+
+    private function broadcastForwardedLeave(Leave $leave)
+    {
+        $departmentManager = $leave->department->getManager();
+        if ($departmentManager->isFreeToday()){
+            $officeManagers = User::where('role_id', RoleLevel::OfficeManager)->get();
+            foreach ($officeManagers as $officeManager) {
+                broadcast(new LeaveAction($officeManager->id, $leave->id, LeaveNotificationType::Forwarded));
+            }
+        } else {
+            broadcast(new LeaveAction($departmentManager->id, $leave->id, LeaveNotificationType::Forwarded));
+        }
     }
 }

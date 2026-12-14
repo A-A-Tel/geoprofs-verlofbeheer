@@ -118,4 +118,15 @@ class User extends Authenticatable
 
         return $days;
     }
+
+    public function isFreeToday(): bool
+    {
+        $today = today();
+
+        return $this->leaves()
+            ->where('status', LeaveStatus::Approved)
+            ->whereDate('start_on', '<=', $today)
+            ->whereDate('end_on', '>=', $today)
+            ->exists();
+    }
 }
