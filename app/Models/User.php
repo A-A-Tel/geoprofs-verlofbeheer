@@ -82,7 +82,8 @@ class User extends Authenticatable
     {
         $role = $this->role->withParents();
         do {
-            if ($role['id'] === $roleLevel->value) {
+
+            if ($role['id'] === $roleLevel) {
                 return true;
             }
             $role = $role['parent'];
@@ -119,7 +120,7 @@ class User extends Authenticatable
         return $days;
     }
 
-    public function isFreeToday(): bool
+    public function isOffToday(): bool
     {
         $today = today();
 

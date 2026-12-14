@@ -7,10 +7,12 @@ use App\Events\LeaveAction;
 use App\Http\Requests\LeaveCreateRequest;
 use App\LeaveNotificationType;
 use App\LeaveStatus;
+use App\Models\Department;
 use App\Models\Leave;
 use App\Models\LeaveType;
 use App\Models\User;
 use App\RoleLevel;
+use App\StaticDepartments;
 use App\Status;
 
 class LeaveController extends Controller
@@ -24,6 +26,8 @@ class LeaveController extends Controller
             $leaves = $this->getManagerLeaves($user->id);
         } elseif ($user->role->id === RoleLevel::DepartmentManager) {
             $leaves = $this->getDepartmentManagerLeaves($user->department_id);
+        } elseif ($user->role->id === RoleLevel::OfficeManager) {
+            $leaves = $this->getOfficeManagerLeaves();
         } else {
             return redirect()->route('dashboard');
         }
@@ -218,7 +222,7 @@ class LeaveController extends Controller
     private function broadcastCreatedLeave(Leave $leave): bool
     {
 
-        if ($leave->supervisor->isFreeToday()){
+        if ($leave->supervisor->isOffToday()){
             $this->broadcastForwardedLeave($leave);
             return true;
         }
@@ -230,7 +234,7 @@ class LeaveController extends Controller
     private function broadcastForwardedLeave(Leave $leave)
     {
         $departmentManager = $leave->department->getManager();
-        if ($departmentManager->isFreeToday()){
+        if ($departmentManager->isOffToday()){
             $officeManagers = User::where('role_id', RoleLevel::OfficeManager)->get();
             foreach ($officeManagers as $officeManager) {
                 broadcast(new LeaveAction($officeManager->id, $leave->id, LeaveNotificationType::Forwarded));
@@ -238,5 +242,20 @@ class LeaveController extends Controller
         } else {
             broadcast(new LeaveAction($departmentManager->id, $leave->id, LeaveNotificationType::Forwarded));
         }
+    }
+
+    private function getOfficeManagerLeaves()
+    {
+        $departmentIds = Department::all()
+            ->whereNotIn('id', [StaticDepartments::Ict, StaticDepartments::Office])
+            ->filter(function ($department) {
+                $manager = $department->getManager();
+
+                return $manager !== null && $manager->isOffToday();
+            })
+            ->pluck('id');
+
+        return Leave::where('status', LeaveStatus::Forwarded)
+            ->whereIn('department_id', $departmentIds);
     }
 }
