@@ -76,7 +76,9 @@ class ManagerNotificationTest extends TestCase
 
     function test_leave_event_sent_at_leave_creation()
     {
-        Event::fake();
+        Event::fake([
+            LeaveAction::class,
+        ]);
 
         $this->order_leave();
 

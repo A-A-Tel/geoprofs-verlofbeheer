@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Leave;
 
+use App\Events\LeaveAction;
 use App\Models\Leave;
 use App\Models\LeaveType;
 use App\Models\User;
@@ -16,7 +17,9 @@ class LeaveOrderingTest extends TestCase
 
     public function test_user_can_order_leave()
     {
-        Event::fake();
+        Event::fake([
+            LeaveAction::class,
+        ]);
 
         $leaveType = LeaveType::where('name', 'Verlof')->firstOrFail();
         $user = User::factory()->employee()->create();
@@ -32,14 +35,13 @@ class LeaveOrderingTest extends TestCase
 
         $availableDays = $user->getRemainingLeaveDays();
 
-        $activity = Activity::all();
+        $activity = Activity::all()->last();
+
+        var_dump(Activity::all());
 
         $request->assertValid();
         $request->assertRedirect();
         $this->assertEquals(5, $availableDays);
-
-        var_dump($activity);
-
         $this->assertEquals(Leave::class, $activity->subject_type);
     }
 
