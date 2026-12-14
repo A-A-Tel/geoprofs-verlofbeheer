@@ -19,7 +19,9 @@ class ActivityController extends Controller
             return redirect()->route('dashboard');
         }
 
-        return inertia("activity/index");
+        $activities = Activity::latest()->paginate(10)->withQueryString();
+
+        return inertia("activity/index", [ 'activities' => $activities ]);
     }
 
     /**

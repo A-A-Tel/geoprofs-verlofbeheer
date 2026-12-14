@@ -77,3 +77,18 @@ export type ManagerLeaveNotification = LeaveNotification & {
     leave: LeaveNotificationType.Created | LeaveNotificationType.Forwarded;
     leave_id: number;
 };
+
+export type Activity = {
+    id: number,
+    log_name: string,
+    description: string,
+    subject_type: string,
+    subject_id: number,
+    event: string,
+    causer_type: string,
+    causer_id: number,
+    attribute_changes: [],
+    properties: Record<string, string|number>,
+    created_at: string,
+    updated_at: string
+}
