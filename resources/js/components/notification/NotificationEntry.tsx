@@ -22,7 +22,11 @@ export function NotificationEntry({ message }: NotificationProps) {
             </div>
 
             <div className={'h-1/7 overflow-hidden rounded-b-[calc(1rem-3px)]'}>
-                <div className={'bg-primary animate-shrink-left h-full w-full origin-left'} onAnimationEnd={() => setVisible(false)}></div>
+                <div
+                    data-testid="notification-progress"
+                    className={'bg-primary animate-shrink-left h-full w-full origin-left'}
+                    onAnimationEnd={() => setVisible(false)}
+                ></div>
             </div>
         </Link>
     );
