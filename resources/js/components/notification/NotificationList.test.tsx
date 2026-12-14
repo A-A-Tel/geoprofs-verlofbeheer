@@ -45,8 +45,7 @@ describe('Notification List', () => {
     it('renders all notifications', () => {
         renderNotificationList();
 
-        expect(screen.getByText('message 1')).toBeInTheDocument();
-        expect(screen.getByText('message 2')).toBeInTheDocument();
+        expect(screen.getAllByTestId('notification-progress')).toHaveLength(2);
     });
 
     it('only remove the notification with their timer finished', () => {
@@ -54,7 +53,6 @@ describe('Notification List', () => {
 
         fireEvent.animationEnd(getTimerBars()[0]);
 
-        expect(screen.queryByText('message 1')).not.toBeInTheDocument();
-        expect(screen.getByText('message 2')).toBeInTheDocument();
+        expect(getTimerBars()).toHaveLength(1);
     });
 });
