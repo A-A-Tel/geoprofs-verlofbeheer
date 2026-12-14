@@ -82,8 +82,7 @@ class User extends Authenticatable
     {
         $role = $this->role->withParents();
         do {
-
-            if ($role['id'] === $roleLevel) {
+            if ($role['id'] === $roleLevel->value || $role['id'] === $roleLevel) {
                 return true;
             }
             $role = $role['parent'];
@@ -125,9 +124,12 @@ class User extends Authenticatable
         $today = today();
 
         return $this->leaves()
-            ->where('status', LeaveStatus::Approved)
+            ->where('status', LeaveStatus::Approved->value)
             ->whereDate('start_on', '<=', $today)
-            ->whereDate('end_on', '>=', $today)
+            ->where(function ($query) use ($today) {
+                $query->whereDate('end_on', '>=', $today)
+                    ->orWhereNull('end_on');
+            })
             ->exists();
     }
 }

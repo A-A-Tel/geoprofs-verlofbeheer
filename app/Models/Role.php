@@ -46,9 +46,9 @@ class Role extends Model
         return $this->belongsTo(Role::class);
     }
 
-    public function withParents(): Role
+    public function withParents(): array
     {
-        $role = $this->replicate();
+        $role = $this->toArray();
         $currentNode = &$role;
         $ancestor = $this->parent;
 
