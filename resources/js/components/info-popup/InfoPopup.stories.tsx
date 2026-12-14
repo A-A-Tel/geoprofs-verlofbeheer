@@ -4,7 +4,7 @@ import { fn } from 'storybook/test';
 import { InfoPopup } from './InfoPopup';
 
 const meta: Meta<typeof InfoPopup> = {
-    title: 'Feedback/InfoPopup',
+    title: 'Popup/InfoPopup',
     component: InfoPopup,
     parameters: {
         layout: 'fullscreen',
