@@ -59,6 +59,10 @@ describe('Notification Entry', () => {
                 'Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo',
         });
 
-        expect(screen.getByText(/Hallo Hallo/)).toHaveClass('line-clamp-2');
+        expect(
+            screen.getByText(
+                'Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo',
+            ),
+        ).toHaveClass('line-clamp-2');
     });
 });
