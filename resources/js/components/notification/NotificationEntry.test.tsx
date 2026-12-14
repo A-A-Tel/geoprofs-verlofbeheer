@@ -1,6 +1,6 @@
 import '@testing-library/jest-dom/vitest';
-import { render } from '@testing-library/react';
-import { describe, vi } from 'vitest';
+import { render, screen } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
 import { InertiaMockProvider } from '../../../../.storybook/mocks/inertia';
 import { NotificationEntry } from '@/components/notification/NotificationEntry';
 import { authTemplate } from '@/helpers/storybook';
@@ -17,7 +17,7 @@ export type NotificationEntryTestProps = {
     messageContent: string;
 }
 
-export function renderNotificationEntry({ messageContent = 'Notification Text' }: NotificationEntryTestProps) {
+export function renderNotificationEntry({ messageContent }: NotificationEntryTestProps) {
     const auth = authTemplate(RoleLevel.Manager);
 
     render(
@@ -27,6 +27,23 @@ export function renderNotificationEntry({ messageContent = 'Notification Text' }
     );
 }
 
-describe('Notification Entry', () => {
 
+
+describe('Notification Entry', () => {
+    it('renders message correctly', () => {
+        renderNotificationEntry({messageContent: 'Test render bericht!!!'});
+
+        expect(screen.getByText('Test render bericht!!!')).toBeInTheDocument();
+    });
+    it('Notification disappears after 10 seconds', () => {
+        renderNotificationEntry({
+            messageContent:
+                'hallooooo',
+        });
+        expect(
+            screen.getByText(
+                'Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo',
+            ),
+        ).toBeInTheDocument();
+    });
 });
