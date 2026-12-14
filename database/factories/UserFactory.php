@@ -93,4 +93,12 @@ class UserFactory extends Factory
             'department_id' => fn () => Department::findOrFail(StaticDepartments::Office)->id,
         ]);
     }
+
+    public function administrator(): static
+    {
+        return $this->state([
+            'role_id' => RoleLevel::Administrator,
+            'department_id' => fn () => Department::findOrFail(StaticDepartments::Ict)->id,
+        ]);
+    }
 }

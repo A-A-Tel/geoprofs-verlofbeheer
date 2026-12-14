@@ -37,8 +37,6 @@ class LeaveOrderingTest extends TestCase
 
         $activity = Activity::all()->last();
 
-        var_dump(Activity::all());
-
         $request->assertValid();
         $request->assertRedirect();
         $this->assertEquals(5, $availableDays);
