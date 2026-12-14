@@ -22,6 +22,10 @@ Route::middleware('auth')->group(function () {
         return Inertia::render('dashboard', []);
     })->name('dashboard');
 
+    Route::get('/test', function () {
+        return Inertia::render('testpage', []);
+    })->name('testpage');
+
     Route::resource('leaves', LeaveController::class)->parameters(['leaves' => 'leave']);
     Route::prefix('leaves')->group(function () {
         Route::patch('/{leave}/forward', [LeaveController::class, 'forward'])->name('leaves.forward');

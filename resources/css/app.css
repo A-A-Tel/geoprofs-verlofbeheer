@@ -45,6 +45,17 @@
     --font-sans: 'Inter Variable', sans-serif;
     --font-serif: 'Inter Variable', sans-serif;
     --font-italic: 'Inter Italic', sans-italic;
+
+    --animate-shrink-left: shrink-left 10s linear forwards;
+
+    @keyframes shrink-left {
+        from {
+            transform: scaleX(1);
+        }
+        to {
+            transform: scaleX(0);
+        }
+    }
 }
 
 body {

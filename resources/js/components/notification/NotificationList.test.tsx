@@ -1,0 +1,58 @@
+import { NotificationList } from '@/components/notification/NotificationList';
+import { authTemplate } from '@/helpers/storybook';
+import { RoleLevel } from '@/types';
+import '@testing-library/jest-dom/vitest';
+import { fireEvent, render, screen } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
+import { InertiaMockProvider } from '../../../../.storybook/mocks/inertia';
+
+vi.hoisted(() => {
+    if (!('AnimationEvent' in window)) {
+        Object.defineProperty(window, 'AnimationEvent', {
+            value: class AnimationEvent extends Event {},
+            writable: true,
+        });
+    }
+});
+
+vi.mock('@/routes/', () => ({
+    logout: () => ({
+        url: '/logout',
+        method: 'post',
+    }),
+}));
+
+export function renderNotificationList(
+    messages = [
+        { key: 1, message: 'message 1' },
+        { key: 2, message: 'message 2' },
+    ],
+) {
+    const auth = authTemplate(RoleLevel.Manager);
+
+    return render(
+        <InertiaMockProvider value={{ props: { auth: auth } }}>
+            <NotificationList entries={messages} />
+        </InertiaMockProvider>,
+    );
+}
+
+function getTimerBars() {
+    return document.body.querySelectorAll('.animate-shrink-left');
+}
+
+describe('Notification List', () => {
+    it('renders all notifications', () => {
+        renderNotificationList();
+
+        expect(screen.getAllByTestId('notification-progress')).toHaveLength(2);
+    });
+
+    it('only remove the notification with their timer finished', () => {
+        renderNotificationList();
+
+        fireEvent.animationEnd(getTimerBars()[0]);
+
+        expect(getTimerBars()).toHaveLength(1);
+    });
+});
