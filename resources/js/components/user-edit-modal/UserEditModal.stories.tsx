@@ -1,4 +1,4 @@
-import { type Department, RoleLevel, StaticDepartments, type User } from '@/types/propObjects';
+import { type Department, RoleLevel, type User } from '@/types/propObjects';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { UserEditModal } from './UserEditModal';
 
@@ -32,13 +32,9 @@ const makeEditUser = (id: number, role_id: RoleLevel, department_id: number, fir
         },
     }) as User;
 
-const departments: Department[] = [
-    makeDepartment(100, 'Geodussy'),
-];
+const departments: Department[] = [makeDepartment(100, 'Geodussy')];
 
-const users: User[] = [
-    makeUser(1, RoleLevel.Manager, 100, 'Regu', 'Larjoe'),
-];
+const users: User[] = [makeUser(1, RoleLevel.Manager, 100, 'Regu', 'Larjoe')];
 
 const meta: Meta<typeof UserEditModal> = {
     title: 'Users/UserEditModal',

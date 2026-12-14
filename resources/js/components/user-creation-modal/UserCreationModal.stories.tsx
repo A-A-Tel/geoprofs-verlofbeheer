@@ -44,7 +44,7 @@ const meta: Meta<typeof UserCreationModal> = {
     },
     decorators: [
         (Story) => (
-            <div className="bg-background flex min-h-screen justify-center w-full p-8">
+            <div className="bg-background flex min-h-screen w-full justify-center p-8">
                 <Story />
             </div>
         ),
@@ -55,4 +55,3 @@ export default meta;
 type Story = StoryObj<typeof UserCreationModal>;
 
 export const Default: Story = {};
-

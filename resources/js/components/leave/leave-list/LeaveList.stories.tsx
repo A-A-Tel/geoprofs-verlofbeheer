@@ -22,4 +22,3 @@ export default meta;
 type Story = StoryObj<typeof LeaveList>;
 
 export const Default: Story = {};
-
