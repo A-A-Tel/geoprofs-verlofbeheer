@@ -2,11 +2,10 @@ import { Link } from '@inertiajs/react';
 import { useState } from 'react';
 
 export type NotificationProps = {
-    visibleCallback: (setVisible: (state: boolean) => void) => void;
     message: string;
 };
 
-export function NotificationEntry({ visibleCallback, message }: NotificationProps) {
+export function NotificationEntry({ message }: NotificationProps) {
     const [visible, setVisible] = useState(true);
 
     if (!visible) return null;
@@ -23,7 +22,7 @@ export function NotificationEntry({ visibleCallback, message }: NotificationProp
             </div>
 
             <div className={'h-1/7 overflow-hidden rounded-b-[calc(1rem-3px)]'}>
-                <div className={'bg-primary animate-shrink-left h-full w-full origin-left'} onAnimationEnd={() => visibleCallback(setVisible)}></div>
+                <div className={'bg-primary animate-shrink-left h-full w-full origin-left'} onAnimationEnd={() => setVisible(false)}></div>
             </div>
         </Link>
     );
