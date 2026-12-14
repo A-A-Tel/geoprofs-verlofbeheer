@@ -18,7 +18,7 @@ Voor de productieomgeving:
 Installeer de afhankelijkheden met:
 ```shell
 composer install
-npm ci
+npm install
 npx playwright install chromium firefox
 ```
 

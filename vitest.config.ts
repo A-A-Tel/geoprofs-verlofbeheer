@@ -16,6 +16,7 @@ export default defineConfig(() => {
                 environment: 'jsdom',
                 globals: true,
                 exclude: ['node_modules', 'tests/e2e/**'],
+                setupFiles: ['./resources/js/vitest-setup.tsx']
             },
             resolve: {
                 alias: {

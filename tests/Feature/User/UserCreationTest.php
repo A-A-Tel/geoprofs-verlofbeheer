@@ -1,6 +1,6 @@
 <?php
 
-namespace Feature\User;
+namespace Tests\Feature\User;
 
 use App\Models\Department;
 use App\Models\User;
