@@ -1,18 +1,22 @@
 import { Link } from '@inertiajs/react';
 import { useState } from 'react';
+import { RouteDefinition } from '@/wayfinder';
+import { Method } from '@/types';
 
-export type NotificationProps = {
+export type NotificationEntryProps = {
+    key: number
     message: string;
+    route?: RouteDefinition<Method>;
 };
 
-export function NotificationEntry({ message }: NotificationProps) {
+export function NotificationEntry({ message, route }: NotificationEntryProps) {
     const [visible, setVisible] = useState(true);
 
     if (!visible) return null;
 
     return (
         <Link
-            href={''}
+            href={route}
             className={`bg-primary-light pointer-events-auto block h-1/8 rounded-2xl border-3 shadow-xl/30 drop-shadow-md transition-opacity ${visible ? 'opacity-100' : 'opacity-0'}`}
         >
             <div className={'text-text-primary relative h-6/7 p-3'}>
