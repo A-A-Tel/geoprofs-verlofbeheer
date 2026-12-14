@@ -1,13 +1,15 @@
 <?php
 
-namespace Feature\Leave;
+namespace Tests\Feature\Leave;
 
+use App\Events\LeaveAction;
 use App\LeaveStatus;
 use App\Models\Department;
 use App\Models\Leave;
 use App\Models\LeaveType;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Event;
 use Tests\TestCase;
 
 class LeaveHandlingTest extends TestCase
@@ -42,6 +44,10 @@ class LeaveHandlingTest extends TestCase
 
     public function test_manager_can_forward_leave()
     {
+        Event::fake([
+            LeaveAction::class,
+        ]);
+
         $leave = $this->createLeave();
 
         $this->actingAs($leave->supervisor);
