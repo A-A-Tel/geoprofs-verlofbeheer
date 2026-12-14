@@ -9,7 +9,7 @@ import ReceiptIcon from '@mui/icons-material/Receipt';
 import VisibilityIcon from '@mui/icons-material/Visibility';
 
 type RoleSidebarEntries = SidebarEntryProps & {
-    level: RoleLevel|RoleLevel[];
+    level: RoleLevel | RoleLevel[];
 };
 
 const entries: RoleSidebarEntries[] = [
@@ -50,11 +50,7 @@ export function getFilteredEntries(role: Role | null | undefined): SidebarEntryP
 
     const roleLevelSet = new Set(roleLevels);
 
-    return entries.filter((entry) =>
-        Array.isArray(entry.level)
-            ? entry.level.some((lvl) => roleLevelSet.has(lvl))
-            : roleLevelSet.has(entry.level)
-    );
+    return entries.filter((entry) => (Array.isArray(entry.level) ? entry.level.some((lvl) => roleLevelSet.has(lvl)) : roleLevelSet.has(entry.level)));
 }
 
 export function getRoleName(role: RoleLevel) {

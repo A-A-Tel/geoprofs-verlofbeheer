@@ -17,7 +17,7 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->bind(LeaveService::class, function ($app) {
-            return new LeaveService();
+            return new LeaveService;
         });
     }
 

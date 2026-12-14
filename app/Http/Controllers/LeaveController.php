@@ -13,9 +13,7 @@ use App\Status;
 
 class LeaveController extends Controller
 {
-    public function __construct(private readonly LeaveService $leaveService)
-    {
-    }
+    public function __construct(private readonly LeaveService $leaveService) {}
 
     public function index()
     {

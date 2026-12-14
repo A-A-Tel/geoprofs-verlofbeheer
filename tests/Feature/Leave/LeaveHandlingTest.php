@@ -11,7 +11,6 @@ use App\Models\User;
 use App\RoleLevel;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Event;
-use Inertia\Testing\AssertableInertia;
 use Tests\Concerns\MakesUsersOffDuty;
 use Tests\TestCase;
 

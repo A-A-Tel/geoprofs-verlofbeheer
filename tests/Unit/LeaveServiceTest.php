@@ -19,16 +19,20 @@ class LeaveServiceTest extends TestCase
     use RefreshDatabase;
 
     private LeaveService $service;
+
     private User $departmentManager;
+
     private User $manager;
+
     private User $employee;
+
     private User $officeManager;
 
     protected function setUp(): void
     {
         parent::setUp();
 
-        $this->service = new LeaveService();
+        $this->service = new LeaveService;
         $department = Department::factory()->create();
 
         $this->departmentManager = User::factory()->departmentManager()->create([
