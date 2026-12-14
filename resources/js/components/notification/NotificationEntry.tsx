@@ -14,7 +14,7 @@ export function NotificationEntry({ visibleCallback, message }: NotificationProp
     return (
         <Link
             href={''}
-            className={`bg-background pointer-events-auto block h-1/8 rounded-2xl border-3 shadow-xl/30 drop-shadow-md transition-opacity ${visible ? 'opacity-100' : 'opacity-0'}`}
+            className={`bg-primary-light pointer-events-auto block h-1/8 rounded-2xl border-3 shadow-xl/30 drop-shadow-md transition-opacity ${visible ? 'opacity-100' : 'opacity-0'}`}
         >
             <div className={'text-text-primary relative h-6/7 p-3'}>
                 <div className={'bg-accent absolute -top-1 -left-1 h-4.25 w-4.25 animate-ping rounded-full opacity-60'}></div>
