@@ -1,13 +1,15 @@
 import { SidebarEntryProps } from '@/components/sidebar/SidebarEntry';
+import { index as activityIndex } from '@/routes/activities';
 import { create as leaveCreate, index as leaveIndex } from '@/routes/leaves';
 import { index as userIndex } from '@/routes/users';
 import { Role, RoleLevel } from '@/types/propObjects';
 import EditIcon from '@mui/icons-material/Edit';
 import GroupIcon from '@mui/icons-material/Group';
 import ReceiptIcon from '@mui/icons-material/Receipt';
+import VisibilityIcon from '@mui/icons-material/Visibility';
 
 type RoleSidebarEntries = SidebarEntryProps & {
-    level: RoleLevel;
+    level: RoleLevel | RoleLevel[];
 };
 
 const entries: RoleSidebarEntries[] = [
@@ -27,19 +29,28 @@ const entries: RoleSidebarEntries[] = [
         routeDefinition: leaveIndex(),
         label: 'Verlofoverzicht',
         icon: ReceiptIcon,
-        level: RoleLevel.Manager,
+        level: [RoleLevel.Manager, RoleLevel.OfficeManager],
+    },
+    {
+        routeDefinition: activityIndex(),
+        label: 'Auditlog',
+        icon: VisibilityIcon,
+        level: RoleLevel.Administrator,
     },
 ];
 
 export function getFilteredEntries(role: Role | null | undefined): SidebarEntryProps[] {
     const roleLevels: RoleLevel[] = [];
 
-    while (role != null) {
-        roleLevels.push(role.id);
-        role = role.parent;
+    let current = role;
+    while (current != null) {
+        roleLevels.push(current.id);
+        current = current.parent;
     }
 
-    return entries.filter((entry) => roleLevels.includes(entry.level));
+    const roleLevelSet = new Set(roleLevels);
+
+    return entries.filter((entry) => (Array.isArray(entry.level) ? entry.level.some((lvl) => roleLevelSet.has(lvl)) : roleLevelSet.has(entry.level)));
 }
 
 export function getRoleName(role: RoleLevel) {

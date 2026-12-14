@@ -41,8 +41,6 @@ class RoleSeeder extends Seeder
         $manager->parent()->associate($employee);
         $department_manager->parent()->associate($manager);
 
-        $administrator->parent()->associate($employee);
-
         $employee->save();
         $manager->save();
         $department_manager->save();

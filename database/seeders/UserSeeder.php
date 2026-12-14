@@ -8,6 +8,7 @@ use App\Models\User;
 use App\Models\UserData;
 use App\Models\UserSetting;
 use App\RoleLevel;
+use App\StaticDepartments;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Date;
 
@@ -18,9 +19,19 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
+        $testPassword = 'Hallo12345%';
+
+        $administrator = new User([
+            'email' => 'admin.istrator@bedrijf.nl',
+            'password' => $testPassword,
+        ]);
+        $administrator->role()->associate(Role::findOrFail(RoleLevel::Administrator));
+        $administrator->department()->associate(Department::findOrFail(StaticDepartments::Ict->value));
+        $administrator->save();
+
         $officeManager = new User([
             'email' => 'kan.toor@bedrijf.nl',
-            'password' => 'Hallo12345%',
+            'password' => $testPassword,
         ]);
         $officeManager->role()->associate(Role::findOrFail(RoleLevel::OfficeManager));
         $officeManager->department()->associate(Department::where('name', 'Office')->firstOrFail());
@@ -28,7 +39,7 @@ class UserSeeder extends Seeder
 
         $departmentManager = new User([
             'email' => 'afd.eling@bedrijf.nl',
-            'password' => 'Hallo12345%',
+            'password' => $testPassword,
         ]);
         $departmentManager->role()->associate(Role::findOrFail(RoleLevel::DepartmentManager));
         $departmentManager->department()->associate(Department::where('name', 'Geodesy')->firstOrFail());
@@ -36,7 +47,7 @@ class UserSeeder extends Seeder
 
         $manager = new User([
             'email' => 'man.ager@bedrijf.nl',
-            'password' => 'Hallo12345%',
+            'password' => $testPassword,
         ]);
         $manager->role()->associate(Role::findOrFail(RoleLevel::Manager));
         $manager->department()->associate(Department::where('name', 'Geodesy')->firstOrFail());
@@ -45,7 +56,7 @@ class UserSeeder extends Seeder
 
         $employee = new User([
             'email' => 'regu.larjoe@bedrijf.nl',
-            'password' => 'Hallo12345%',
+            'password' => $testPassword,
         ]);
         $employee->role()->associate(Role::findOrFail(RoleLevel::Employee));
         $employee->department()->associate(Department::where('name', 'Geodesy')->firstOrFail());
@@ -67,6 +78,10 @@ class UserSeeder extends Seeder
         $officeManagerSetting = new UserSetting;
         $officeManagerSetting->user()->associate($officeManager);
         $officeManagerSetting->save();
+
+        $administratorSetting = new UserSetting;
+        $administratorSetting->user()->associate($administrator);
+        $administratorSetting->save();
 
         $employeeData = new UserData([
             'first_name' => 'Regu',
@@ -96,5 +111,12 @@ class UserSeeder extends Seeder
         $officeManagerData->last_name = 'Toor';
         $officeManagerData->user()->associate($officeManager);
         $officeManagerData->save();
+
+        $administratorData = $officeManagerData->replicate();
+        $administratorData->first_name = 'Admin';
+        $administratorData->last_name = 'Istrator';
+        $administratorData->user()->associate($administrator);
+        $administratorData->save();
+
     }
 }

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ActivityController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\LeaveController;
 use App\Http\Controllers\UserController;
@@ -32,5 +33,6 @@ Route::middleware('auth')->group(function () {
         Route::patch('/{leave}/deny', [LeaveController::class, 'deny'])->name('leaves.deny');
     });
 
-    Route::resource('users', UserController::class);
+    Route::resource('users', UserController::class)->parameters(['users' => 'user']);
+    Route::resource('activities', ActivityController::class)->parameters(['activities' => 'user']);
 });

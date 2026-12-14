@@ -17,7 +17,9 @@ export default defineConfig({
             refresh: true,
         }),
 
-        inertia(),
+        inertia({
+            ssr: false
+        }),
         react(),
         wayfinder(),
         tailwindcss(),
