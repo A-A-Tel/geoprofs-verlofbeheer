@@ -1,7 +1,7 @@
 import { SidebarEntryProps } from '@/components/sidebar/SidebarEntry';
+import { index as activityIndex } from '@/routes/activities';
 import { create as leaveCreate, index as leaveIndex } from '@/routes/leaves';
 import { index as userIndex } from '@/routes/users';
-import { index as activityIndex } from '@/routes/activities';
 import { Role, RoleLevel } from '@/types/propObjects';
 import EditIcon from '@mui/icons-material/Edit';
 import GroupIcon from '@mui/icons-material/Group';
@@ -35,8 +35,8 @@ const entries: RoleSidebarEntries[] = [
         routeDefinition: activityIndex(),
         label: 'Auditlog',
         icon: VisibilityIcon,
-        level: RoleLevel.Administrator
-    }
+        level: RoleLevel.Administrator,
+    },
 ];
 
 export function getFilteredEntries(role: Role | null | undefined): SidebarEntryProps[] {

@@ -22,7 +22,7 @@ class UserSeeder extends Seeder
         $testPassword = 'Hallo12345%';
 
         $administrator = new User([
-            "email" => "admin.istrator@bedrijf.nl",
+            'email' => 'admin.istrator@bedrijf.nl',
             'password' => $testPassword,
         ]);
         $administrator->role()->associate(Role::findOrFail(RoleLevel::Administrator));

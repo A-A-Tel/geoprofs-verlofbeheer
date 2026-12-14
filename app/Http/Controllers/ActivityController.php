@@ -3,8 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\RoleLevel;
-use Spatie\Activitylog\Models\Activity;
 use Illuminate\Http\Request;
+use Spatie\Activitylog\Models\Activity;
 
 class ActivityController extends Controller
 {
@@ -21,7 +21,7 @@ class ActivityController extends Controller
 
         $activities = Activity::latest()->paginate(10)->withQueryString();
 
-        return inertia("activity/index", [ 'activities' => $activities ]);
+        return inertia('activity/index', ['activities' => $activities]);
     }
 
     /**
