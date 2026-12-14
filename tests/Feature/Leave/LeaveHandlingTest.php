@@ -8,17 +8,22 @@ use App\Models\Department;
 use App\Models\Leave;
 use App\Models\LeaveType;
 use App\Models\User;
+use App\RoleLevel;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Event;
+use Tests\Concerns\MakesUsersOffDuty;
 use Tests\TestCase;
 
 class LeaveHandlingTest extends TestCase
 {
+    use MakesUsersOffDuty;
     use RefreshDatabase;
 
     private function createLeave(LeaveStatus $status = LeaveStatus::Created): Leave
     {
-        $departmentManager = User::factory()->departmentManager()->create();
+        $departmentManager = User::factory()->departmentManager()->create([
+            'department_id' => Department::factory()->create()->id,
+        ]);
 
         $supervisor = User::factory()->manager()->create([
             'department_id' => $departmentManager->department_id,
@@ -260,5 +265,79 @@ class LeaveHandlingTest extends TestCase
 
         $response->assertRedirect();
         $this->assertEquals(LeaveStatus::Created, $leave->fresh()->status);
+    }
+
+    // COVER FOR ABSENT MANAGERS
+
+    private function createOfficeManager(): User
+    {
+        return User::factory()->employee()->create([
+            'role_id' => RoleLevel::OfficeManager,
+        ]);
+    }
+
+    public function test_department_manager_can_approve_when_manager_is_off()
+    {
+        $leave = $this->createLeave();
+        $this->makeOffDuty($leave->supervisor);
+
+        $this->actingAs($leave->department->getManager());
+
+        $response = $this->patch(route('leaves.approve', $leave));
+
+        $response->assertRedirect(route('leaves.index', ['status' => 'success', 'action' => 'update']));
+        $this->assertEquals(LeaveStatus::Approved, $leave->fresh()->status);
+    }
+
+    public function test_office_manager_can_approve_when_department_manager_is_off()
+    {
+        $leave = $this->createLeave(LeaveStatus::Forwarded);
+        $this->makeOffDuty($leave->department->getManager());
+
+        $this->actingAs($this->createOfficeManager());
+
+        $response = $this->patch(route('leaves.approve', $leave));
+
+        $response->assertRedirect(route('leaves.index', ['status' => 'success', 'action' => 'update']));
+        $this->assertEquals(LeaveStatus::Approved, $leave->fresh()->status);
+    }
+
+    public function test_office_manager_can_deny_when_both_managers_are_off()
+    {
+        $leave = $this->createLeave();
+        $this->makeOffDuty($leave->supervisor);
+        $this->makeOffDuty($leave->department->getManager());
+
+        $this->actingAs($this->createOfficeManager());
+
+        $response = $this->patch(route('leaves.deny', $leave));
+
+        $response->assertRedirect(route('leaves.index', ['status' => 'success', 'action' => 'destroy']));
+        $this->assertEquals(LeaveStatus::Denied, $leave->fresh()->status);
+    }
+
+    public function test_office_manager_cannot_approve_when_department_manager_is_on_duty()
+    {
+        $leave = $this->createLeave(LeaveStatus::Forwarded);
+
+        $this->actingAs($this->createOfficeManager());
+
+        $response = $this->patch(route('leaves.approve', $leave));
+
+        $response->assertRedirect(route('dashboard'));
+        $this->assertEquals(LeaveStatus::Forwarded, $leave->fresh()->status);
+    }
+
+    public function test_administrator_cannot_handle_leave()
+    {
+        $leave = $this->createLeave(LeaveStatus::Forwarded);
+
+        $this->actingAs(User::factory()->administrator()->create());
+
+        foreach (['forward', 'approve', 'deny'] as $action) {
+            $this->patch(route("leaves.$action", $leave))->assertRedirect(route('dashboard'));
+        }
+
+        $this->assertEquals(LeaveStatus::Forwarded, $leave->fresh()->status);
     }
 }
