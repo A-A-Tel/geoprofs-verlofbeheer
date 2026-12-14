@@ -3,9 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Action;
-use App\Events\LeaveCreated;
-use App\Events\LeaveForwarded;
+use App\Events\LeaveAction;
 use App\Http\Requests\LeaveCreateRequest;
+use App\LeaveNotificationType;
 use App\LeaveStatus;
 use App\Models\Leave;
 use App\Models\LeaveType;
@@ -69,7 +69,7 @@ class LeaveController extends Controller
 
         $leave->save();
 
-        broadcast(new LeaveCreated($user->supervisor_id, $leave->id));
+        broadcast(new LeaveAction($user->supervisor_id, $leave->id, LeaveNotificationType::Created));
 
         return operation_redirect(
             'leaves.create',
@@ -100,7 +100,7 @@ class LeaveController extends Controller
         $leave->status = LeaveStatus::Forwarded;
         $leave->save();
 
-        broadcast(new LeaveForwarded($leave->department_id, $leave->id));
+        broadcast(new LeaveAction($leave->department->getManager()->id, $leave->id, LeaveNotificationType::Forwarded));
 
         return operation_redirect(
             'leaves.index',

@@ -5,25 +5,28 @@ namespace App\Events;
 use App\LeaveNotificationType;
 use Illuminate\Broadcasting\Channel;
 use Illuminate\Broadcasting\InteractsWithSockets;
-use Illuminate\Broadcasting\PresenceChannel;
 use Illuminate\Broadcasting\PrivateChannel;
 use Illuminate\Contracts\Broadcasting\ShouldBroadcast;
 use Illuminate\Foundation\Events\Dispatchable;
 use Illuminate\Queue\SerializesModels;
 
-class LeaveCreated implements ShouldBroadcast
+class LeaveAction implements ShouldBroadcast
 {
     use Dispatchable, InteractsWithSockets, SerializesModels;
 
     private int $managerId;
     private int $leaveId;
 
+    private LeaveNotificationType $notificationType;
+
     /**
      * Create a new event instance.
      */
-    public function __construct(int $managerId, int $leaveId)
+    public function __construct(int $managerId, int $leaveId, LeaveNotificationType $notificationType)
     {
         $this->managerId = $managerId;
+        $this->leaveId = $leaveId;
+        $this->notificationType = $notificationType;
     }
 
     /**
@@ -47,7 +50,7 @@ class LeaveCreated implements ShouldBroadcast
     {
         return [
             'leave_id' => $this->leaveId,
-            'type' => LeaveNotificationType::Created,
+            'type' => $this->notificationType->value,
         ];
     }
 }

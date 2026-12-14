@@ -4,6 +4,7 @@ import { logout } from '@/routes/';
 import LogoutIcon from '@mui/icons-material/Logout';
 import { ReactNode } from 'react';
 import { SidebarEntry } from './SidebarEntry';
+import { NotificationReceiver } from '@/components/notification-receiver';
 
 export type SidebarProps = {
     children?: ReactNode;
@@ -18,18 +19,21 @@ export function Sidebar({ children = [] }: SidebarProps) {
     const entries = entryProps.map((props) => <SidebarEntry key={(i += 1)} {...props} />);
 
     return (
-        <div className="flex w-full flex-col md:flex-row">
-            <div className={'bg-primary-light mb-5 w-full md:m-0 md:min-h-screen md:w-fit'}>
-                <nav className={'flex gap-2 md:flex-col'}>
-                    <h1 className={'m-5 hidden text-3xl font-bold text-white md:block'}>GeoProfs</h1>
-                    <div className={'bg-divider w-hidden h-1 md:block'} />
-                    {entries}
-                    <div className={'mt-0 ml-auto md:mt-auto md:ml-0'}>
-                        <SidebarEntry routeDefinition={logout()} icon={LogoutIcon} label={'Uitloggen'} />
-                    </div>
-                </nav>
+        <>
+            <NotificationReceiver />
+            <div className="flex w-full flex-col md:flex-row">
+                <div className={'bg-primary-light mb-5 w-full md:m-0 md:min-h-screen md:w-fit'}>
+                    <nav className={'flex gap-2 md:flex-col'}>
+                        <h1 className={'m-5 hidden text-3xl font-bold text-white md:block'}>GeoProfs</h1>
+                        <div className={'bg-divider w-hidden h-1 md:block'} />
+                        {entries}
+                        <div className={'mt-0 ml-auto md:mt-auto md:ml-0'}>
+                            <SidebarEntry routeDefinition={logout()} icon={LogoutIcon} label={'Uitloggen'} />
+                        </div>
+                    </nav>
+                </div>
+                <main className={'w-full p-10'}>{children}</main>
             </div>
-            <main className={'w-full p-10'}>{children}</main>
-        </div>
+        </>
     );
 }

@@ -2,7 +2,7 @@
 
 namespace Tests\Feature\Notification;
 
-use App\Events\LeaveCreated;
+use App\Events\LeaveAction;
 use App\Models\LeaveType;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -80,6 +80,6 @@ class ManagerNotificationTest extends TestCase
 
         $this->order_leave();
 
-        Event::assertDispatched(LeaveCreated::class);
+        Event::assertDispatched(LeaveAction::class);
     }
 }
