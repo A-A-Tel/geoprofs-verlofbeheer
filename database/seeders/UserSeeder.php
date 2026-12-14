@@ -80,7 +80,7 @@ class UserSeeder extends Seeder
         $officeManagerSetting->save();
 
         $administratorSetting = new UserSetting;
-        $administratorSetting->user()->associate($employee);
+        $administratorSetting->user()->associate($administrator);
         $administratorSetting->save();
 
         $employeeData = new UserData([
