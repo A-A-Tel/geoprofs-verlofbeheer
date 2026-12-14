@@ -29,7 +29,7 @@ export function LeaveReviewModal({ leave }: LeaveRequestOverviewProps) {
     let positiveRoute = forward;
     let positiveColor = 'bg-secondary';
     let positiveTitle = 'Doorzetten';
-    if (props.auth?.role.id === RoleLevel.DepartmentManager) {
+    if (props.auth?.role.id === RoleLevel.DepartmentManager || props.auth?.role.id === RoleLevel.OfficeManager) {
         positiveRoute = approve;
         positiveColor = 'bg-action-good';
         positiveTitle = 'Goedkeuren';
