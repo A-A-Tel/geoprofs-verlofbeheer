@@ -1,6 +1,9 @@
+import { Sidebar } from '@/components/sidebar';
 
 export default function Index() {
     return <>
-        Pagina
+        <Sidebar>
+            Pagina
+        </Sidebar>
     </>
 }

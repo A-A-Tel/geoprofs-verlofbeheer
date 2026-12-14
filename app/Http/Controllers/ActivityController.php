@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\RoleLevel;
 use Spatie\Activitylog\Models\Activity;
 use Illuminate\Http\Request;
 
@@ -12,6 +13,11 @@ class ActivityController extends Controller
      */
     public function index()
     {
+        $user = auth()->user();
+
+        if ($user->role_id !== RoleLevel::Administrator) {
+            return redirect()->route('dashboard');
+        }
 
         return inertia("activity/index");
     }
