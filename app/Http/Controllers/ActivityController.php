@@ -19,7 +19,10 @@ class ActivityController extends Controller
             return redirect()->route('dashboard');
         }
 
-        $activities = Activity::latest()->paginate(10)->withQueryString();
+        $activities = Activity::with(['causer.data', 'subject'])
+            ->latest()
+            ->paginate(10)
+            ->withQueryString();
 
         return inertia('activity/index', ['activities' => $activities]);
     }

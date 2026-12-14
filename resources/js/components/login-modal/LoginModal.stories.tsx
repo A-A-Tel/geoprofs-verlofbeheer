@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { LoginModal } from './LoginModal';
 
 const meta: Meta<typeof LoginModal> = {
-    title: 'Login/LoginModal',
+    title: 'Login/Pagination',
     component: LoginModal,
     parameters: {
         layout: 'fullscreen',

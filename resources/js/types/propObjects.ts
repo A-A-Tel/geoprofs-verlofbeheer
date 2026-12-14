@@ -91,4 +91,6 @@ export type Activity = {
     properties: Record<string, string | number>;
     created_at: string;
     updated_at: string;
+    causer?: User | null;
+    subject?: User | null;
 };
