@@ -1,1 +1,1 @@
-export * from './NotificationReceiver'
+export * from './NotificationReceiver';

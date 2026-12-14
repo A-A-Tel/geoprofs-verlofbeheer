@@ -15,6 +15,7 @@ class LeaveAction implements ShouldBroadcast
     use Dispatchable, InteractsWithSockets, SerializesModels;
 
     private int $managerId;
+
     private int $leaveId;
 
     private LeaveNotificationType $notificationType;

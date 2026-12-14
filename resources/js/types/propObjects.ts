@@ -62,20 +62,18 @@ export type Leave = {
 export type Status = 'success' | 'failed';
 export type Action = 'store' | 'update' | 'destroy';
 
-export enum LeaveNotificationType
-{
- Created,
- Forwarded,
- Approved,
- Denied
+export enum LeaveNotificationType {
+    Created,
+    Forwarded,
+    Approved,
+    Denied,
 }
 
 export type LeaveNotification = {
-    leave: LeaveNotificationType
-}
+    leave: LeaveNotificationType;
+};
 
 export type ManagerLeaveNotification = LeaveNotification & {
-    leave: LeaveNotificationType.Created|LeaveNotificationType.Forwarded
-    leave_id: number
-}
-
+    leave: LeaveNotificationType.Created | LeaveNotificationType.Forwarded;
+    leave_id: number;
+};

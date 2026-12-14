@@ -1,7 +1,6 @@
 import { createInertiaApp } from '@inertiajs/react';
-import '../css/app.css';
 import { configureEcho } from '@laravel/echo-react';
-import { createRoot } from 'react-dom/client';
+import '../css/app.css';
 
 configureEcho({
     broadcaster: 'reverb',

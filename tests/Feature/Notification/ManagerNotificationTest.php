@@ -20,14 +20,14 @@ class ManagerNotificationTest extends TestCase
 
         $this->actingAs($user)
             ->post(route('leaves.store'), [
-            'type' => $leaveType->id,
-            'reason' => 'Vacation',
-            'start_on' => now(),
-            'end_on' => now()->addDays(24),
-        ]);
+                'type' => $leaveType->id,
+                'reason' => 'Vacation',
+                'start_on' => now(),
+                'end_on' => now()->addDays(24),
+            ]);
     }
 
-    function test_manager_can_connect_to_notifications_room()
+    public function test_manager_can_connect_to_notifications_room()
     {
         $user = User::factory()->manager()->create();
 
@@ -39,7 +39,7 @@ class ManagerNotificationTest extends TestCase
             ->assertOk();
     }
 
-    function test_guest_cannot_connect_to_notifications_room()
+    public function test_guest_cannot_connect_to_notifications_room()
     {
         $user = User::factory()->manager()->create();
 
@@ -50,7 +50,7 @@ class ManagerNotificationTest extends TestCase
             ->assertForbidden();
     }
 
-    function test_employee_cannot_connect_to_notifications_room()
+    public function test_employee_cannot_connect_to_notifications_room()
     {
         $user = User::factory()->employee()->create();
 
@@ -61,20 +61,20 @@ class ManagerNotificationTest extends TestCase
             ->assertForbidden();
     }
 
-    function test_manager_cannot_connect_to_different_notifications_room()
+    public function test_manager_cannot_connect_to_different_notifications_room()
     {
         $roomOwner = User::factory()->employee()->create();
         $user = User::factory()->employee()->create();
 
         $this->actingAs($user)
             ->postJson('/broadcasting/auth', [
-            'socket_id' => '123.456',
-            'channel_name' => "notifications.$roomOwner->id",
-        ])
+                'socket_id' => '123.456',
+                'channel_name' => "notifications.$roomOwner->id",
+            ])
             ->assertForbidden();
     }
 
-    function test_leave_event_sent_at_leave_creation()
+    public function test_leave_event_sent_at_leave_creation()
     {
         Event::fake([
             LeaveAction::class,

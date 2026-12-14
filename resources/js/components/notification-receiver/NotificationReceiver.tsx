@@ -1,30 +1,16 @@
-import { createPortal } from 'react-dom';
-import { useEcho } from '@laravel/echo-react';
 import { useTypedPage } from '@/hooks/typedPage';
 import { LeaveNotification, ManagerLeaveNotification } from '@/types';
+import { useEcho } from '@laravel/echo-react';
+import { createPortal } from 'react-dom';
 
 export function NotificationReceiver() {
-
     const { props } = useTypedPage();
 
     const userId = props.auth?.user.user_id;
 
-    if (userId != null) {
-        const { channel } = useEcho(
-            `notifications.${userId}`,
-            'LeaveAction',
-            (payload: LeaveNotification|ManagerLeaveNotification) => {
-                console.log(JSON.stringify(payload));
-            });
-    }
+    useEcho(`notifications.${userId}`, 'LeaveAction', (payload: LeaveNotification | ManagerLeaveNotification) => {
+        console.log(JSON.stringify(payload));
+    });
 
-
-    return (
-        createPortal(
-            <>
-
-            </>
-            , document.body
-        )
-    )
+    return createPortal(<></>, document.body);
 }

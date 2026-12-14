@@ -1,10 +1,10 @@
+import { NotificationReceiver } from '@/components/notification-receiver';
 import { getFilteredEntries } from '@/helpers/roleHelpers';
 import { useTypedPage } from '@/hooks/typedPage';
 import { logout } from '@/routes/';
 import LogoutIcon from '@mui/icons-material/Logout';
 import { ReactNode } from 'react';
 import { SidebarEntry } from './SidebarEntry';
-import { NotificationReceiver } from '@/components/notification-receiver';
 
 export type SidebarProps = {
     children?: ReactNode;
