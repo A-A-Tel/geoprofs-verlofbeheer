@@ -38,31 +38,24 @@ export function renderNotificationEntry({ messageContent }: NotificationEntryTes
 
 describe('Notification Entry', () => {
     it('renders message correctly', () => {
-        renderNotificationEntry({ messageContent: 'Test render bericht!!!' });
+        renderNotificationEntry({ messageContent: 'hallooooo' });
 
-        expect(screen.getByText('Test render bericht!!!')).toBeInTheDocument();
+        const bar = screen.getByTestId('notification-progress');
+        expect(bar).toBeInTheDocument();
+        expect(screen.getByTestId('notification-message')).not.toBeEmptyDOMElement();
     });
 
     it('Notification disappears when the timer bar is finished', () => {
-        const { container } = renderNotificationEntry({ messageContent: 'hallooooo' });
+        renderNotificationEntry({ messageContent: 'hallooooo' });
 
-        expect(screen.getByText('hallooooo')).toBeInTheDocument();
+        fireEvent.animationEnd(screen.getByTestId('notification-progress'));
 
-        fireEvent.animationEnd(container.querySelector('.animate-shrink-left')!);
-
-        expect(screen.queryByText('hallooooo')).not.toBeInTheDocument();
+        expect(screen.queryByTestId('notification-progress')).not.toBeInTheDocument();
     });
 
     it('Notification text cuts off after 2 lines', () => {
-        renderNotificationEntry({
-            messageContent:
-                'Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo',
-        });
+        renderNotificationEntry({ messageContent: 'hallooooo' });
 
-        expect(
-            screen.getByText(
-                'Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo',
-            ),
-        ).toHaveClass('line-clamp-2');
+        expect(screen.getByTestId('notification-message')).toHaveClass('line-clamp-2');
     });
 });

@@ -45,8 +45,8 @@ describe('Notification List', () => {
     it('renders all notifications', () => {
         renderNotificationList();
 
-        expect(screen.getByText('Testbericht Testbericht Testbericht Testbericht')).toBeInTheDocument();
-        expect(screen.getByText('Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo Hallo')).toBeInTheDocument();
+        expect(screen.getByText('message 1')).toBeInTheDocument();
+        expect(screen.getByText('message 2')).toBeInTheDocument();
     });
 
     it('only remove the notification with their timer finished', () => {
@@ -54,7 +54,7 @@ describe('Notification List', () => {
 
         fireEvent.animationEnd(getTimerBars()[0]);
 
-        expect(screen.queryByText('Testbericht Testbericht Testbericht Testbericht')).not.toBeInTheDocument();
-        expect(screen.getByText('Testbericht Testbericht Testbericht Testbericht')).toBeInTheDocument();
+        expect(screen.queryByText('message 1')).not.toBeInTheDocument();
+        expect(screen.getByText('message 2')).toBeInTheDocument();
     });
 });

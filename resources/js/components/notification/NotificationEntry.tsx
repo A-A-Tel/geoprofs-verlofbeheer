@@ -22,7 +22,9 @@ export function NotificationEntry({ message, route }: NotificationEntryProps) {
             <div className={'text-text-primary relative h-6/7 p-3'}>
                 <div className={'bg-accent absolute -top-1 -left-1 h-4.25 w-4.25 animate-ping rounded-full opacity-60'}></div>
                 <div className={'bg-accent absolute -top-1 -left-1 h-4 w-4 rounded-full'}></div>
-                <p className={'line-clamp-2'}>{message}</p>
+                <p data-testid="notification-message" className={'line-clamp-2'}>
+                    {message}
+                </p>
             </div>
 
             <div className={'h-1/7 overflow-hidden rounded-b-[calc(1rem-3px)]'}>
