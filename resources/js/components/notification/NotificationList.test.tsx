@@ -5,7 +5,6 @@ import '@testing-library/jest-dom/vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { InertiaMockProvider } from '../../../../.storybook/mocks/inertia';
-import { NotificationEntryProps } from '@/components/notification/NotificationEntry';
 
 vi.hoisted(() => {
     if (!('AnimationEvent' in window)) {
@@ -23,10 +22,11 @@ vi.mock('@/routes/', () => ({
     }),
 }));
 
-
-export function renderNotificationList(messages = [
-    {key: 1, message: "message 1"},
-    {key: 2, message: "message 2"}]
+export function renderNotificationList(
+    messages = [
+        { key: 1, message: 'message 1' },
+        { key: 2, message: 'message 2' },
+    ],
 ) {
     const auth = authTemplate(RoleLevel.Manager);
 
