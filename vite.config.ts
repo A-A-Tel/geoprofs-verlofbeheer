@@ -7,6 +7,7 @@ import tailwindcss from '@tailwindcss/vite';
 import { wayfinder } from '@laravel/vite-plugin-wayfinder';
 
 export default defineConfig({
+    
     plugins: [
         laravel({
             input: [
