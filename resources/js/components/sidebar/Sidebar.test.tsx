@@ -14,24 +14,6 @@ vi.mock('@/routes/', () => ({
     }),
 }));
 
-window.Echo = {
-    channel: vi.fn(() => ({
-        listen: vi.fn().mockReturnThis(),
-        stopListening: vi.fn().mockReturnThis(),
-    })),
-    private: vi.fn(() => ({
-        listen: vi.fn().mockReturnThis(),
-        whisper: vi.fn().mockReturnThis(),
-    })),
-    join: vi.fn(() => ({
-        here: vi.fn().mockReturnThis(),
-        joining: vi.fn().mockReturnThis(),
-        leaving: vi.fn().mockReturnThis(),
-        listen: vi.fn().mockReturnThis(),
-    })),
-    leave: vi.fn(),
-};
-
 function renderSidebar(role: RoleLevel, children = 'Test page content'): Auth {
     const auth = authTemplate(role);
 
