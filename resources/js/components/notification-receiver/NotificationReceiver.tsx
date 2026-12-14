@@ -1,11 +1,11 @@
-import { useTypedPage } from '@/hooks/typedPage';
-import { LeaveNotification, LeaveNotificationType, ManagerLeaveNotification } from '@/types';
-import { useEcho } from '@laravel/echo-react';
-import { createPortal } from 'react-dom';
 import { NotificationList } from '@/components/notification';
 import { NotificationEntryProps } from '@/components/notification/NotificationEntry';
+import { useTypedPage } from '@/hooks/typedPage';
+import { show } from '@/routes/leaves';
+import { LeaveNotification, LeaveNotificationType, ManagerLeaveNotification } from '@/types';
+import { useEcho } from '@laravel/echo-react';
 import { useState } from 'react';
-import { show } from '@/routes/leaves'
+import { createPortal } from 'react-dom';
 
 export function NotificationReceiver() {
     const [notifications, setNotifications] = useState<NotificationEntryProps[]>([]);
@@ -21,22 +21,24 @@ export function NotificationReceiver() {
                 {
                     key: Date.now(),
                     message: 'Er is een verlofaanvraag ' + (payload.type === LeaveNotificationType.Created ? 'aangemaakt' : 'doorgezet') + '!',
-                    route: show(payload.leave_id)
-                }
+                    route: show(payload.leave_id),
+                },
             ]);
         } else {
             setNotifications([
                 ...notifications,
                 {
                     key: Date.now(),
-                    message: 'Je verlofaanvraag is behandeld!'
-                }
-            ])
+                    message: 'Je verlofaanvraag is behandeld!',
+                },
+            ]);
         }
     });
 
-    return createPortal(<>
-        <NotificationList entries={notifications}/>
-    </>,
-        document.body);
+    return createPortal(
+        <>
+            <NotificationList entries={notifications} />
+        </>,
+        document.body,
+    );
 }

@@ -69,13 +69,9 @@ export enum LeaveNotificationType {
     Denied,
 }
 
-type ManagerNotificationType =
-    | LeaveNotificationType.Created
-    | LeaveNotificationType.Forwarded;
+type ManagerNotificationType = LeaveNotificationType.Created | LeaveNotificationType.Forwarded;
 
-type BaseLeaveNotification = {
-
-};
+type BaseLeaveNotification = { unused: string };
 
 export type LeaveNotification = BaseLeaveNotification & {
     type: Exclude<LeaveNotificationType, ManagerNotificationType>;

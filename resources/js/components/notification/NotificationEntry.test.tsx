@@ -1,10 +1,10 @@
+import { NotificationEntry } from '@/components/notification/NotificationEntry';
+import { authTemplate } from '@/helpers/storybook';
+import { RoleLevel } from '@/types';
 import '@testing-library/jest-dom/vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { InertiaMockProvider } from '../../../../.storybook/mocks/inertia';
-import { NotificationEntry } from '@/components/notification/NotificationEntry';
-import { authTemplate } from '@/helpers/storybook';
-import { RoleLevel } from '@/types';
 
 vi.hoisted(() => {
     if (!('AnimationEvent' in window)) {

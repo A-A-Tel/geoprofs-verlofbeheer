@@ -1,10 +1,10 @@
+import { Method } from '@/types';
+import { RouteDefinition } from '@/wayfinder';
 import { Link } from '@inertiajs/react';
 import { useState } from 'react';
-import { RouteDefinition } from '@/wayfinder';
-import { Method } from '@/types';
 
 export type NotificationEntryProps = {
-    key: number
+    key: number;
     message: string;
     route?: RouteDefinition<Method>;
 };
