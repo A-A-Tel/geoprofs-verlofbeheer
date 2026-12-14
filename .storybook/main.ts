@@ -14,6 +14,7 @@ const config: StorybookConfig = {
             resolve: {
                 alias: {
                     '@inertiajs/react': fileURLToPath(new URL('./mocks/inertia.tsx', import.meta.url)),
+                    '@laravel/echo-react': fileURLToPath(new URL('./mocks/echo-react.ts', import.meta.url)),
                 },
             },
         }),
