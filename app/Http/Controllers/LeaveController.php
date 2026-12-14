@@ -78,11 +78,17 @@ class LeaveController extends Controller
         );
     }
 
-    public function edit(string $id) {}
+    public function edit(Leave $id) {
+        return redirect()->back();
+    }
 
-    public function update(string $id) {}
+    public function update(Leave $id) {
+        return redirect()->back();
+    }
 
-    public function destroy(string $id) {}
+    public function destroy(Leave $id) {
+        return redirect()->back();
+    }
 
     public function forward(Leave $leave)
     {
