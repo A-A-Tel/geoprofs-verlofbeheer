@@ -21,7 +21,7 @@ const makeEditUser = (id: number, role_id: RoleLevel, department_id: number, fir
         id,
         role_id,
         department_id,
-        email: `${first_name.toLowerCase()}@geoprofs.nl`,
+        email: `${first_name}@geoprofs.nl`,
         data: {
             user_id: id,
             first_name,
