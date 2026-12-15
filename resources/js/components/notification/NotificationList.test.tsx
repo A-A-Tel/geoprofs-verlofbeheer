@@ -24,8 +24,8 @@ vi.mock('@/routes/', () => ({
 
 export function renderNotificationList(
     messages = [
-        { key: 1, message: 'message 1' },
-        { key: 2, message: 'message 2' },
+        { id: 1, message: 'message 1' },
+        { id: 2, message: 'message 2' },
     ],
 ) {
     const auth = authTemplate(RoleLevel.Manager);
