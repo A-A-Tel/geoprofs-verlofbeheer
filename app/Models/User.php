@@ -73,7 +73,7 @@ class User extends Authenticatable
     {
         return LogOptions::defaults()
             ->logAll()
-            ->logExcept(['id', 'created_at', 'updated_at'])
+            ->logExcept(['id', 'created_at', 'updated_at', 'password', 'remember_token', 'two_factor_secret'])
             ->logOnlyDirty()
             ->dontLogEmptyChanges();
     }
