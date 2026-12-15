@@ -31,7 +31,7 @@ export function renderNotificationEntry({ messageContent }: NotificationEntryTes
 
     return render(
         <InertiaMockProvider value={{ props: { auth: auth } }}>
-            <NotificationEntry key={1} message={messageContent} />
+            <NotificationEntry id={1} message={messageContent} />
         </InertiaMockProvider>,
     );
 }
