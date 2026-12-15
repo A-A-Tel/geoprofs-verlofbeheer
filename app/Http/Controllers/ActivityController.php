@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\RoleLevel;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Http\Request;
 use Spatie\Activitylog\Models\Activity;
+use App\Models\User;
 
 class ActivityController extends Controller
 {
@@ -23,6 +25,10 @@ class ActivityController extends Controller
             ->latest()
             ->paginate(10)
             ->withQueryString();
+
+        $activities->getCollection()->loadMorph('subject', [
+            User::class => ['data'],
+        ]);
 
         return inertia('activity/index', ['activities' => $activities]);
     }

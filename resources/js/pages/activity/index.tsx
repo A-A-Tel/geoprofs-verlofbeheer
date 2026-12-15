@@ -8,7 +8,6 @@ type ActivityIndexProps = {
 };
 
 export default function Index({ activities }: ActivityIndexProps) {
-    console.log(activities.data[0]);
     return (
         <Sidebar>
             <div className="flex flex-col p-8">

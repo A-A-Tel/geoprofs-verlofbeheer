@@ -91,8 +91,8 @@ export type Activity = {
     event: string;
     causer_type: string;
     causer_id: number;
-    attribute_changes: [];
-    properties: Record<string, string | number>;
+    attribute_changes: string | Record<string, unknown> | unknown[] | null;
+    properties: string | Record<string, unknown> | null;
     created_at: string;
     updated_at: string;
     causer?: User | null;
