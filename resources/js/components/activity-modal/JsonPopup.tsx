@@ -66,7 +66,9 @@ function highlightLine(line: string): ReactNode[] {
 }
 
 export function JsonPopup({ title, data, onClose }: JsonPopupProps) {
-    const lines = JSON.stringify(data, null, 2).split('\n');
+    const lines = JSON.stringify(data, null, 2)
+        .split('\n')
+        .map((text, position) => ({ number: position + 1, text }));
 
     return createPortal(
         <div className="bg-text-secondary/75 fixed inset-0 flex h-screen w-screen items-center justify-center" onClick={onClose}>
@@ -81,8 +83,8 @@ export function JsonPopup({ title, data, onClose }: JsonPopupProps) {
                     </button>
                 </div>
                 <pre className="bg-primary-dark max-h-[60vh] overflow-auto rounded-md p-3 font-mono text-sm whitespace-pre">
-                    {lines.map((line, i) => (
-                        <div key={i}>{highlightLine(line)}</div>
+                    {lines.map((line) => (
+                        <div key={line.number}>{highlightLine(line.text)}</div>
                     ))}
                 </pre>
             </div>

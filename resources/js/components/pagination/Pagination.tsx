@@ -17,16 +17,18 @@ function cleanLabel(label: string) {
 export function Pagination({ links }: PaginationProps) {
     if (links.length <= 3) return null;
 
+    const items = links.map((link, position) => ({ ...link, id: `${position}-${link.label}` }));
+
     return (
         <nav className="flex flex-wrap items-center justify-center gap-2 p-5">
-            {links.map((link, index) =>
+            {items.map((link) =>
                 link.url === null ? (
-                    <span key={index} className="text-text-secondary rounded-md px-3 py-1 opacity-50">
+                    <span key={link.id} className="text-text-secondary rounded-md px-3 py-1 opacity-50">
                         {cleanLabel(link.label)}
                     </span>
                 ) : (
                     <Link
-                        key={index}
+                        key={link.id}
                         href={link.url}
                         preserveScroll
                         preserveState

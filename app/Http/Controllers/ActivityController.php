@@ -2,11 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\User;
 use App\RoleLevel;
-use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Http\Request;
 use Spatie\Activitylog\Models\Activity;
-use App\Models\User;
 
 class ActivityController extends Controller
 {
