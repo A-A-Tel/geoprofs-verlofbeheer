@@ -4,6 +4,7 @@ export type Auth = {
     user: UserData;
     settings: UserSetting;
     role: Role;
+    pending_leaves: string;
 };
 
 export type Method = 'delete' | 'get' | 'patch' | 'post' | 'put';

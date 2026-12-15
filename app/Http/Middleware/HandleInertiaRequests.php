@@ -8,11 +8,8 @@ use Inertia\Middleware;
 
 class HandleInertiaRequests extends Middleware
 {
+    public function __construct(private readonly LeaveService $leaveService) {}
 
-    public function __construct(private readonly LeaveService $leaveService)
-    {
-
-    }
     /**
      * The root template that's loaded on the first page visit.
      *
@@ -47,7 +44,7 @@ class HandleInertiaRequests extends Middleware
             'user' => $user->data,
             'role' => $user->role->withParents(),
             'settings' => $user->setting,
-            'pending_leaves' => $this->leaveService->pendingFor($user)->count()
+            'pending_leaves' => $this->leaveService->pendingFor($user)->count(),
         ];
 
         return array_merge(parent::share($request), [

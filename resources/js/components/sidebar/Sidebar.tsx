@@ -16,7 +16,11 @@ export function Sidebar({ children = [] }: SidebarProps) {
     const entryProps = getFilteredEntries(props.auth?.role ?? null);
 
     let i = 0;
-    const entries = entryProps.map((props) => <SidebarEntry key={(i += 1)} {...props} />);
+    const entries = entryProps.map((entry) => {
+        entry.notifierCount = entry.shouldHaveNotifier && props.auth?.pending_leaves != null ? parseInt(props.auth?.pending_leaves) : undefined;
+
+        return <SidebarEntry key={(i += 1)} {...entry} />;
+    });
 
     return (
         <>

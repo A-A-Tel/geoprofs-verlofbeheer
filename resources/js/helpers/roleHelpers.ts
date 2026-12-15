@@ -10,6 +10,7 @@ import VisibilityIcon from '@mui/icons-material/Visibility';
 
 type RoleSidebarEntries = SidebarEntryProps & {
     level: RoleLevel | RoleLevel[];
+    shouldHaveNotifier?: boolean;
 };
 
 const entries: RoleSidebarEntries[] = [
@@ -30,6 +31,7 @@ const entries: RoleSidebarEntries[] = [
         label: 'Verlofoverzicht',
         icon: ReceiptIcon,
         level: [RoleLevel.Manager, RoleLevel.OfficeManager],
+        shouldHaveNotifier: true,
     },
     {
         routeDefinition: activityIndex(),
@@ -39,7 +41,7 @@ const entries: RoleSidebarEntries[] = [
     },
 ];
 
-export function getFilteredEntries(role: Role | null | undefined): SidebarEntryProps[] {
+export function getFilteredEntries(role: Role | null | undefined): RoleSidebarEntries[] {
     const roleLevels: RoleLevel[] = [];
 
     let current = role;
