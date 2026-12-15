@@ -88,7 +88,7 @@ export function ActivityModal({ activities }: ActivityModalProps) {
         <>
             {popup && <JsonPopup title={popup.title} data={popup.data} onClose={() => setPopup(null)} />}
 
-            <div className="w-full overflow-x-auto">
+            <div className="w-0 min-w-full overflow-x-auto">
                 <div className="min-w-max overflow-hidden rounded-t-xl border-2 border-black">
                     <div className="bg-primary-dark text-text-primary grid text-center text-xs font-semibold" style={gridStyle}>
                         {columns.map((column) => (
