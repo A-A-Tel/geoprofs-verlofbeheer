@@ -14,6 +14,8 @@ return new class extends Migration
         Schema::create('leave_types', function (Blueprint $table) {
             $table->id();
             $table->string('name', 32);
+            $table->boolean('uses_leave_days');
+            $table->tinyInteger('window');
             $table->timestamps();
             $table->softDeletes();
         });

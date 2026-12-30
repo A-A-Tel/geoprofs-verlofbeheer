@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Events\LeaveAction;
 use App\LeaveNotificationType;
 use App\LeaveStatus;
+use App\LeaveWindow;
 use App\Models\Department;
 use App\Models\Leave;
 use App\Models\User;
@@ -45,10 +46,14 @@ class LeaveService
         $leave->department()->associate($user->department);
         $leave->supervisor()->associate($user->supervisor);
         $leave->requester()->associate($user);
-        $leave->type()->associate($data['type']);
+        $leave->type()->associate($data['type_id']);
 
-        if ($leave->type->name === 'Verlof' && $leave->getAmountOfDays() > $user->getRemainingLeaveDays()) {
+        if ($leave->type->uses_leave_days && $leave->getAmountOfDays() > $user->getRemainingLeaveDays()) {
             return false;
+        }
+
+        if ($leave->type->window === LeaveWindow::CurrentDay) {
+            $leave->start_on = now();
         }
 
         $leave->status = $status;
@@ -63,7 +68,6 @@ class LeaveService
 
     /**
      * The leaves this user can act on right now.
-     * Uses the same rules as the actions, so the list and the buttons agree.
      */
     public function pendingFor(User $user): Collection
     {

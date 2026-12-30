@@ -48,6 +48,8 @@ export type Role = {
 export type LeaveType = {
     id: number;
     name: string;
+    uses_leave_days: boolean;
+    window: LeaveWindow;
 };
 
 export type Leave = {
@@ -98,3 +100,9 @@ export type Activity = {
     causer?: User | null;
     subject?: User | null;
 };
+
+export enum LeaveWindow {
+    CurrentDay,
+    SingleDay,
+    MultiDay
+}

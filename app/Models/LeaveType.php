@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\LeaveWindow;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Spatie\Activitylog\Models\Concerns\LogsActivity;
@@ -31,5 +32,13 @@ class LeaveType extends Model
             ->logExcept(['id', 'created_at', 'updated_at'])
             ->logOnlyDirty()
             ->dontLogEmptyChanges();
+    }
+
+    protected function casts(): array
+    {
+        return [
+            'window' => LeaveWindow::class,
+            'uses_leave_days' => 'boolean'
+        ];
     }
 }
