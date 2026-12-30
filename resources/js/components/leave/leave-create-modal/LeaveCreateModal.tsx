@@ -147,7 +147,7 @@ export function LeaveCreateModal({ types, availableDays }: LeaveModalProps) {
 
                 {typeIndex != null && <>
                     {types[typeIndex].uses_leave_days && <p className="mt-3 text-lg md:text-xl">
-                        Voor deze aanvraag gebruik je een stuk van je verlofsaldo. Je hebt daarvan nog {availableDays} verlofdag{availableDays === 1 ? '' : 'en'} over.
+                        Voor deze aanvraag gebruik je een stuk van je verlofsaldo. Je hebt daarvan nog {availableDays} dag{availableDays === 1 ? '' : 'en'} over.
                     </p>}
 
                     <input type="hidden" name="type_id" value={types[typeIndex].id} />
