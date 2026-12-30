@@ -20,7 +20,7 @@ class ManagerNotificationTest extends TestCase
 
         $this->actingAs($user)
             ->post(route('leaves.store'), [
-                'type' => $leaveType->id,
+                'type_id' => $leaveType->id,
                 'reason' => 'Vacation',
                 'start_on' => now(),
                 'end_on' => now()->addDays(24),
