@@ -9,11 +9,15 @@ use App\Models\Department;
 class DepartmentController extends Controller
 {
     /**
-     * Display the specified resource.
+     * Creates the specified resource.
      */
-    public function show(Department $department)
+    public function store(StoreDepartmentRequest $request)
     {
-        //
+        $data = $request->validated();
+
+        Department::create($data);
+
+        return redirect()->route('system-data');
     }
 
     /**
@@ -21,7 +25,11 @@ class DepartmentController extends Controller
      */
     public function update(UpdateDepartmentRequest $request, Department $department)
     {
-        //
+        $data = $request->validated();
+
+        $department->update($data);
+
+        return redirect()->route('system-data');
     }
 
     /**
@@ -29,6 +37,8 @@ class DepartmentController extends Controller
      */
     public function destroy(Department $department)
     {
-        //
+        $department->delete();
+
+        return redirect()->route('system-data');
     }
 }

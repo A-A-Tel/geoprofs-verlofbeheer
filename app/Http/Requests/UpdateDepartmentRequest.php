@@ -23,7 +23,7 @@ class UpdateDepartmentRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'name' => 'sometimes|min:1|max:32',
         ];
     }
 }

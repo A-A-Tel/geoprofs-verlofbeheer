@@ -2,10 +2,12 @@
 
 use App\Http\Controllers\ActivityController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\DepartmentController;
 use App\Http\Controllers\LeaveController;
 use App\Http\Controllers\LeaveTypeController;
 use App\Http\Controllers\SystemDataController;
 use App\Http\Controllers\UserController;
+use App\Models\Department;
 use App\Models\Leave;
 use App\Models\LeaveType;
 use App\Models\User;
@@ -69,6 +71,13 @@ Route::middleware('auth')->group(function () {
         ->middlewareFor('store', 'can:create,' . LeaveType::class)
         ->middlewareFor('update', 'can:update,leaveType')
         ->middlewareFor('destroy', 'can:delete,leaveType');
+
+    Route::apiResource('departments', DepartmentController::class)
+        ->parameters(['departments' => 'department'])
+        ->except(['index', 'show'])
+        ->middlewareFor('store', 'can:create,' . Department::class)
+        ->middlewareFor('update', 'can:update,department')
+        ->middlewareFor('destroy', 'can:delete,department');
 
     Route::get('activities', [ActivityController::class, 'index'])
         ->name('activities')
