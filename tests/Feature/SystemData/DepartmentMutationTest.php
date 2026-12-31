@@ -12,7 +12,7 @@ use Tests\TestCase;
 class DepartmentMutationTest extends TestCase {
     use RefreshDatabase;
 
-    private function getPayload($overrides = [])
+    private function getPayload($overrides = []): array
     {
         return array_merge([
             'name' => 'HRM',

@@ -20,7 +20,6 @@ class LeaveController extends Controller
 
     public function show(Leave $leave)
     {
-        // Don't send relations loaded by the policy to the frontend.
         $leave->unsetRelation('supervisor')->unsetRelation('department');
 
         return inertia('leave/show', ['leave' => $leave->load(['type', 'requester.data'])]);

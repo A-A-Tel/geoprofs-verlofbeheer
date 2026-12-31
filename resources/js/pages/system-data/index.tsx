@@ -1,6 +1,12 @@
 import { Sidebar } from '@/components/sidebar';
+import { Department, LeaveType } from '@/types';
 
-export default function index() {
+type SystemDataProps = {
+    departments: Department[]
+    leave_types: LeaveType[]
+}
+
+export default function index({ departments, leave_types }: SystemDataProps) {
     return (
         <>
             <Sidebar/>
