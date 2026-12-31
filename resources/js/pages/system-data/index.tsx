@@ -1,5 +1,6 @@
 import { Sidebar } from '@/components/sidebar';
 import { Department, LeaveType } from '@/types';
+import { SystemDataListSplitter } from '@/components/list-splitter';
 
 type SystemDataProps = {
     departments: Department[]
@@ -9,7 +10,9 @@ type SystemDataProps = {
 export default function index({ departments, leave_types }: SystemDataProps) {
     return (
         <>
-            <Sidebar/>
+            <Sidebar>
+                <SystemDataListSplitter departments={departments} leaveTypes={leave_types}/>
+            </Sidebar>
         </>
     )
 }
