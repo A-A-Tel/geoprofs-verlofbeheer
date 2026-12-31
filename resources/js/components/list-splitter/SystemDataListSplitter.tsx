@@ -1,4 +1,5 @@
 import { Department, LeaveType } from '@/types';
+import { DepartmentList } from '@/components/department-list';
 
 export type SystemDataListSplitterProps = {
     departments: Department[];
@@ -14,7 +15,7 @@ export function SystemDataListSplitter({ departments, leaveTypes }: SystemDataLi
 
         <div className='flex flex-col gap-5'>
             <h2 className='text-3xl text-text-primary'>Afdelingen</h2>
-            e
+            <DepartmentList departments={departments}/>
         </div>
     </div>
 }
