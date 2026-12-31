@@ -19,13 +19,8 @@ use Illuminate\Validation\ValidationException;
 
 class UserController extends Controller
 {
-    public function index(Request $request)
+    public function index()
     {
-        $user = $request->user();
-        if ($user == null || ! $user->hasRoleLevel(RoleLevel::OfficeManager)) {
-            return redirect()->route('dashboard');
-        }
-
         $users = User::with('data')->get();
 
         return inertia('user/index', ['users' => $users]);
