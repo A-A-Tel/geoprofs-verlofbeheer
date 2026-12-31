@@ -1,1 +1,1 @@
-export * from './SystemDataListSplitter'
+export * from './SystemDataListSplitter';

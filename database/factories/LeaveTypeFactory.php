@@ -21,7 +21,7 @@ class LeaveTypeFactory extends Factory
         return [
             'name' => $this->faker->word(),
             'uses_leave_days' => true,
-            'window' => LeaveWindow::MultiDay->value
+            'window' => LeaveWindow::MultiDay->value,
         ];
     }
 }

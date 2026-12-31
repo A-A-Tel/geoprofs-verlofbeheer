@@ -3,8 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
-use App\RoleLevel;
-use Illuminate\Http\Request;
 use Spatie\Activitylog\Models\Activity;
 
 class ActivityController extends Controller

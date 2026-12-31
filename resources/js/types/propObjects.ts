@@ -104,5 +104,5 @@ export type Activity = {
 export enum LeaveWindow {
     CurrentDay,
     SingleDay,
-    MultiDay
+    MultiDay,
 }

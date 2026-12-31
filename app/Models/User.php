@@ -116,7 +116,7 @@ class User extends Authenticatable
             ->get();
 
         foreach ($leaves as $leave) {
-            if (!$leave->type->uses_leave_days) {
+            if (! $leave->type->uses_leave_days) {
                 continue;
             }
             $days -= $leave->getAmountOfDays();

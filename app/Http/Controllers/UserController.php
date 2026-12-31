@@ -13,8 +13,6 @@ use App\RoleLevel;
 use App\StaticDepartments;
 use App\Status;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
 
 class UserController extends Controller

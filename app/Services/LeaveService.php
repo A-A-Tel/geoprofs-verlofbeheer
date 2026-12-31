@@ -10,7 +10,6 @@ use App\Models\Department;
 use App\Models\Leave;
 use App\Models\User;
 use App\RoleLevel;
-use App\StaticDepartments;
 use Illuminate\Support\Collection;
 
 /**
@@ -133,6 +132,7 @@ class LeaveService
     {
         if (! $leave->isAtDepartmentStep()) {
             broadcast(new LeaveAction($leave->supervisor_id, $leave->id, LeaveNotificationType::Created));
+
             return;
         }
 

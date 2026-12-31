@@ -4,7 +4,6 @@ namespace Tests\Feature\Leave;
 
 use App\Events\LeaveAction;
 use App\LeaveStatus;
-use App\LeaveWindow;
 use App\Models\Department;
 use App\Models\Leave;
 use App\Models\LeaveType;
@@ -12,6 +11,7 @@ use App\Models\User;
 use App\RoleLevel;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Testing\TestResponse;
 use Spatie\Activitylog\Models\Activity;
 use Tests\Concerns\MakesUsersOffDuty;
 use Tests\TestCase;
@@ -26,7 +26,7 @@ class LeaveOrderingTest extends TestCase
         return LeaveType::where('name', $name)->firstOrFail();
     }
 
-    private function orderLeave(User $user, array $overrides = []): \Illuminate\Testing\TestResponse
+    private function orderLeave(User $user, array $overrides = []): TestResponse
     {
         return $this->actingAs($user)->post(route('leaves.store'), array_merge([
             'type_id' => $this->leaveType('Verlof')->id,
@@ -63,7 +63,7 @@ class LeaveOrderingTest extends TestCase
         $response = $this->orderLeave($user, [
             'type_id' => $this->leaveType('Kerst')->id,
             'start_on' => now()->addDays(5)->toDateString(),
-            'end_on' => null
+            'end_on' => null,
         ]);
 
         $response->assertValid();
@@ -76,7 +76,7 @@ class LeaveOrderingTest extends TestCase
 
         $response = $this->actingAs($user)->post(route('leaves.store'), [
             'type_id' => $this->leaveType('Ziek')->id,
-            'reason' => 'Sick'
+            'reason' => 'Sick',
         ]);
 
         $response->assertValid();
@@ -265,7 +265,7 @@ class LeaveOrderingTest extends TestCase
 
         $this->actingAs($user)->post(route('leaves.store'), [
             'type_id' => $this->leaveType('Ziek')->id,
-            'reason' => 'Sick'
+            'reason' => 'Sick',
         ])->assertValid();
 
         $this->assertEquals(30, $user->getRemainingLeaveDays());

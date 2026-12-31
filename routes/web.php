@@ -37,8 +37,8 @@ Route::middleware('auth')->group(function () {
     Route::resource('leaves', LeaveController::class)
         ->parameters(['leaves' => 'leave'])
         ->except(['edit', 'update', 'destroy'])
-        ->middlewareFor('index', 'can:viewAny,' . Leave::class)
-        ->middlewareFor(['create', 'store'], 'can:create,' . Leave::class)
+        ->middlewareFor('index', 'can:viewAny,'.Leave::class)
+        ->middlewareFor(['create', 'store'], 'can:create,'.Leave::class)
         ->middlewareFor('show', 'can:view,leave');
 
     Route::controller(LeaveController::class)
@@ -59,8 +59,8 @@ Route::middleware('auth')->group(function () {
 
     Route::resource('users', UserController::class)
         ->parameters(['users' => 'user'])
-        ->middlewareFor('index', 'can:viewAny,' . User::class)
-        ->middlewareFor(['create', 'store'], 'can:create,' . User::class)
+        ->middlewareFor('index', 'can:viewAny,'.User::class)
+        ->middlewareFor(['create', 'store'], 'can:create,'.User::class)
         ->middlewareFor('show', 'can:view,user')
         ->middlewareFor(['edit', 'update'], 'can:update,user')
         ->middlewareFor('destroy', 'can:delete,user');
@@ -68,20 +68,20 @@ Route::middleware('auth')->group(function () {
     Route::apiResource('leaveTypes', LeaveTypeController::class)
         ->parameters(['leaveTypes' => 'leaveType'])
         ->except(['index', 'show'])
-        ->middlewareFor('store', 'can:create,' . LeaveType::class)
+        ->middlewareFor('store', 'can:create,'.LeaveType::class)
         ->middlewareFor('update', 'can:update,leaveType')
         ->middlewareFor('destroy', 'can:delete,leaveType');
 
     Route::apiResource('departments', DepartmentController::class)
         ->parameters(['departments' => 'department'])
         ->except(['index', 'show'])
-        ->middlewareFor('store', 'can:create,' . Department::class)
+        ->middlewareFor('store', 'can:create,'.Department::class)
         ->middlewareFor('update', 'can:update,department')
         ->middlewareFor('destroy', 'can:delete,department');
 
     Route::get('activities', [ActivityController::class, 'index'])
         ->name('activities')
-        ->middleware('can:viewAny,' . Activity::class);
+        ->middleware('can:viewAny,'.Activity::class);
 
     Route::get('system-data', [SystemDataController::class, 'index'])
         ->name('system-data')

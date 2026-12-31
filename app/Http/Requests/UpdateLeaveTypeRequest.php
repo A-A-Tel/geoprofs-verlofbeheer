@@ -3,7 +3,6 @@
 namespace App\Http\Requests;
 
 use App\LeaveWindow;
-use App\RoleLevel;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -22,7 +21,7 @@ class UpdateLeaveTypeRequest extends FormRequest
             'uses_leave_days' => 'sometimes|boolean',
             'window' => [
                 'sometimes',
-                Rule::enum(LeaveWindow::class)
+                Rule::enum(LeaveWindow::class),
             ],
         ];
     }

@@ -18,7 +18,7 @@ class LeaveTypeMutationTest extends TestCase
         return array_merge([
             'name' => 'Bijzonder',
             'uses_leave_days' => true,
-            'window' => LeaveWindow::MultiDay->value
+            'window' => LeaveWindow::MultiDay->value,
         ], $overrides);
     }
 
@@ -60,14 +60,13 @@ class LeaveTypeMutationTest extends TestCase
         $this->assertDatabaseHas('leave_types', ['name' => $payload['name']]);
     }
 
-
     public function test_admin_can_create_leave_type_with_every_valid_window()
     {
         $admin = User::factory()->administrator()->create();
 
         foreach (LeaveWindow::cases() as $window) {
             $payload = $this->getPayload([
-                'name' => 'Bijzonder ' . $window->value,
+                'name' => 'Bijzonder '.$window->value,
                 'window' => $window->value,
             ]);
 
@@ -81,7 +80,6 @@ class LeaveTypeMutationTest extends TestCase
             ]);
         }
     }
-
 
     public function test_admin_cannot_create_incomplete_leave_type()
     {
@@ -103,7 +101,7 @@ class LeaveTypeMutationTest extends TestCase
         $admin = User::factory()->administrator()->create();
 
         $payload = $this->getPayload([
-            'window' => 10000
+            'window' => 10000,
         ]);
 
         $this->actingAs($admin)
@@ -112,7 +110,6 @@ class LeaveTypeMutationTest extends TestCase
 
         $this->assertDatabaseMissing('leave_types', ['name' => $payload['name']]);
     }
-
 
     public function test_guest_cannot_update_leave_type()
     {
@@ -148,7 +145,7 @@ class LeaveTypeMutationTest extends TestCase
         $leaveType = LeaveType::factory()->create();
 
         $payload = $this->getPayload([
-            'name' => "Interessant",
+            'name' => 'Interessant',
             'uses_leave_days' => false,
         ]);
         $this->actingAs($admin)
@@ -163,10 +160,9 @@ class LeaveTypeMutationTest extends TestCase
         $this->assertDatabaseHas('leave_types', [
             'name' => $payload['name'],
             'id' => $leaveType->id,
-            'uses_leave_days' => false
+            'uses_leave_days' => false,
         ]);
     }
-
 
     public function test_failed_update_preserves_original_leave_type()
     {
@@ -196,14 +192,13 @@ class LeaveTypeMutationTest extends TestCase
         ]);
     }
 
-
     public function test_admin_cannot_update_leave_type_with_invalid_window()
     {
         $admin = User::factory()->administrator()->create();
         $leaveType = LeaveType::factory()->create();
 
         $payload = $this->getPayload([
-            'window' => 10000
+            'window' => 10000,
         ]);
 
         $this->actingAs($admin)
@@ -212,7 +207,6 @@ class LeaveTypeMutationTest extends TestCase
 
         $this->assertDatabaseMissing('leave_types', ['name' => $payload['name']]);
     }
-
 
     public function test_admin_cannot_update_nonexistent_leave_type()
     {
@@ -245,8 +239,8 @@ class LeaveTypeMutationTest extends TestCase
         $this->assertDatabaseHas('leave_types', ['id' => $leaveType->id]);
     }
 
-
-    public function test_admin_can_delete_leave_type() {
+    public function test_admin_can_delete_leave_type()
+    {
         $admin = User::factory()->administrator()->create();
         $leaveType = LeaveType::factory()->create();
 

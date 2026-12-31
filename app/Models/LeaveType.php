@@ -12,12 +12,12 @@ use Spatie\Activitylog\Support\LogOptions;
 
 class LeaveType extends Model
 {
-    use LogsActivity;
     use HasFactory;
+    use LogsActivity;
     use SoftDeletes;
 
     protected $fillable = [
-        'name', 'uses_leave_days', 'window'
+        'name', 'uses_leave_days', 'window',
     ];
 
     protected $hidden = [
@@ -42,7 +42,7 @@ class LeaveType extends Model
     {
         return [
             'window' => LeaveWindow::class,
-            'uses_leave_days' => 'boolean'
+            'uses_leave_days' => 'boolean',
         ];
     }
 }

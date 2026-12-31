@@ -7,12 +7,17 @@ import { describe, expect, it, vi } from 'vitest';
 import { InertiaMockProvider } from '../../../../.storybook/mocks/inertia';
 import { Sidebar } from './Sidebar';
 
-vi.mock('@/routes/', () => ({
-    logout: () => ({
-        url: '/logout',
-        method: 'post',
-    }),
-}));
+vi.mock('@/routes/', async (importOriginal) => {
+    const actual = (await importOriginal()) as { url: string; method: string }[];
+
+    return {
+        ...actual,
+        logout: () => ({
+            url: '/logout',
+            method: 'post',
+        }),
+    };
+});
 
 function renderSidebar(role: RoleLevel, children = 'Test page content'): Auth {
     const auth = authTemplate(role);

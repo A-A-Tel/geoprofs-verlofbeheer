@@ -1,1 +1,1 @@
-export * from './LeaveTypeList'
+export * from './LeaveTypeList';

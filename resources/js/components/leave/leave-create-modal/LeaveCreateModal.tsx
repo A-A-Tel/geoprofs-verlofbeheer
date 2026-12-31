@@ -38,7 +38,7 @@ function isBeforeToday(date: Date): boolean {
 
 export function LeaveCreateModal({ types, availableDays }: LeaveModalProps) {
     const [popup, setPopup] = useState<InfoPopupData>({ content: '', title: '', isOpen: false });
-    const [typeIndex, setTypeIndex] = useState<number|undefined>(undefined);
+    const [typeIndex, setTypeIndex] = useState<number | undefined>(undefined);
 
     const handleSuccess = ({ url }: { url: string }) => {
         const status = new URL(url, location.origin).searchParams.get('status') as Status | null;
@@ -126,51 +126,58 @@ export function LeaveCreateModal({ types, availableDays }: LeaveModalProps) {
             >
                 <h1 className="text-3xl font-bold md:text-4xl">Stuur een verlofaanvraag</h1>
 
-
-
                 <h2 className="mt-9 mb-4 text-xl font-semibold md:text-2xl">Verlofaanvraag type*</h2>
                 <select
                     required
                     defaultValue=""
                     className="bg-primary-dark border-text-secondary flex w-full cursor-pointer items-center justify-center rounded-md border-2 p-2 text-lg font-bold md:text-xl"
-                    onChange={(event)=> setTypeIndex(parseInt(event.target.value))}
+                    onChange={(event) => setTypeIndex(parseInt(event.target.value))}
                 >
                     <option value="" disabled>
                         Kies een verloftype
                     </option>
                     {types.map((type, index) => (
-                        <option key={index} value={index}>
+                        <option key={type.id} value={index}>
                             {type.name}
                         </option>
                     ))}
                 </select>
 
-                {typeIndex != null && <>
-                    {types[typeIndex].uses_leave_days && <p className="mt-3 text-lg md:text-xl">
-                        Voor deze aanvraag gebruik je een stuk van je verlofsaldo. Je hebt daarvan nog {availableDays} dag{availableDays === 1 ? '' : 'en'} over.
-                    </p>}
+                {typeIndex != null && (
+                    <>
+                        {types[typeIndex].uses_leave_days && (
+                            <p className="mt-3 text-lg md:text-xl">
+                                Voor deze aanvraag gebruik je een stuk van je verlofsaldo. Je hebt daarvan nog {availableDays} dag
+                                {availableDays === 1 ? '' : 'en'} over.
+                            </p>
+                        )}
 
-                    <input type="hidden" name="type_id" value={types[typeIndex].id} />
+                        <input type="hidden" name="type_id" value={types[typeIndex].id} />
 
-                    {types[typeIndex].window !== LeaveWindow.CurrentDay && <>
-                        <h2 className="mt-9 mb-4 text-xl font-semibold md:text-2xl">Begindatum*</h2>
-                        <input
-                            name="start_on"
-                            required
-                            type="date"
-                            className="bg-primary-dark border-text-secondary flex w-full cursor-pointer items-center justify-center rounded-md border-2 p-2 text-lg font-bold md:text-xl"
-                        />
-                    </>}
+                        {types[typeIndex].window !== LeaveWindow.CurrentDay && (
+                            <>
+                                <h2 className="mt-9 mb-4 text-xl font-semibold md:text-2xl">Begindatum*</h2>
+                                <input
+                                    name="start_on"
+                                    required
+                                    type="date"
+                                    className="bg-primary-dark border-text-secondary flex w-full cursor-pointer items-center justify-center rounded-md border-2 p-2 text-lg font-bold md:text-xl"
+                                />
+                            </>
+                        )}
 
-                    {types[typeIndex].window === LeaveWindow.MultiDay && <>
-                        <h2 className="mt-9 mb-4 text-xl font-semibold md:text-2xl">Einddatum*</h2>
-                        <input
-                            name="end_on"
-                            type="date"
-                            className="bg-primary-dark border-text-secondary flex w-full cursor-pointer items-center justify-center rounded-md border-2 p-2 text-lg font-bold md:text-xl"
-                        />
-                    </>}
-                </>}
+                        {types[typeIndex].window === LeaveWindow.MultiDay && (
+                            <>
+                                <h2 className="mt-9 mb-4 text-xl font-semibold md:text-2xl">Einddatum*</h2>
+                                <input
+                                    name="end_on"
+                                    type="date"
+                                    className="bg-primary-dark border-text-secondary flex w-full cursor-pointer items-center justify-center rounded-md border-2 p-2 text-lg font-bold md:text-xl"
+                                />
+                            </>
+                        )}
+                    </>
+                )}
 
                 <h2 className="mt-9 mb-4 text-xl font-semibold md:text-2xl">Verlofaanvraag reden*</h2>
                 <textarea

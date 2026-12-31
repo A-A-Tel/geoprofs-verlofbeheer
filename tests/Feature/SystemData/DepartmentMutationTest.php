@@ -2,14 +2,14 @@
 
 namespace Tests\Feature\SystemData;
 
-
 use App\Models\Department;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Spatie\Activitylog\Models\Activity;
 use Tests\TestCase;
 
-class DepartmentMutationTest extends TestCase {
+class DepartmentMutationTest extends TestCase
+{
     use RefreshDatabase;
 
     private function getPayload($overrides = []): array
@@ -192,7 +192,8 @@ class DepartmentMutationTest extends TestCase {
         $this->assertDatabaseHas('departments', ['id' => $department->id, 'name' => $department->name]);
     }
 
-    public function test_employee_cannot_delete_department() {
+    public function test_employee_cannot_delete_department()
+    {
         $employee = User::factory()->employee()->create();
         $payload = $this->getPayload();
 
@@ -203,7 +204,8 @@ class DepartmentMutationTest extends TestCase {
         $this->assertDatabaseMissing('departments', ['id' => $employee->id, 'name' => $employee->name]);
     }
 
-    public function test_admin_cannot_delete_department_with_empty_name() {
+    public function test_admin_cannot_delete_department_with_empty_name()
+    {
         $admin = User::factory()->administrator()->create();
         $department = Department::factory()->create();
 

@@ -7,7 +7,8 @@ use App\Models\LeaveType;
 
 class SystemDataController extends Controller
 {
-    public function index() {
+    public function index()
+    {
         $departments = Department::all();
         $leaveTypes = LeaveType::all();
 

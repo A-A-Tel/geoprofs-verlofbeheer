@@ -5,11 +5,9 @@ namespace App\Policies;
 use App\Models\Department;
 use App\Models\User;
 use App\RoleLevel;
-use Illuminate\Auth\Access\Response;
 
 class DepartmentPolicy
 {
-
     /**
      * Determine whether the user can create models.
      */

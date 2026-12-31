@@ -4,7 +4,6 @@ namespace App\Http\Requests;
 
 use App\LeaveWindow;
 use App\Models\LeaveType;
-use App\RoleLevel;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -27,13 +26,13 @@ class StoreLeaveRequest extends FormRequest
                 Rule::prohibitedIf($type?->window === LeaveWindow::CurrentDay),
                 Rule::requiredIf($type?->window !== LeaveWindow::CurrentDay),
                 'date',
-                'after_or_equal:today'
+                'after_or_equal:today',
             ],
             'end_on' => [
                 Rule::prohibitedIf($type?->window !== LeaveWindow::MultiDay),
                 'nullable',
                 'date',
-                'after_or_equal:start_on'
+                'after_or_equal:start_on',
             ],
         ];
     }
