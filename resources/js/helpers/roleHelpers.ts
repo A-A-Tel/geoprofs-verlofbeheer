@@ -1,5 +1,5 @@
 import { SidebarEntryProps } from '@/components/sidebar/SidebarEntry';
-import { index as activityIndex } from '@/routes/activities';
+import { activities as activityIndex } from '@/routes';
 import { create as leaveCreate, index as leaveIndex } from '@/routes/leaves';
 import { index as userIndex } from '@/routes/users';
 import { Role, RoleLevel } from '@/types/propObjects';
