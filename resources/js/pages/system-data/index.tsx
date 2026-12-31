@@ -1,6 +1,6 @@
 import { Sidebar } from '@/components/sidebar';
 import { Department, LeaveType } from '@/types';
-import { SystemDataListSplitter } from '@/components/list-splitter';
+import { SystemDataListSplitter } from '@/components/system-data-list-splitter';
 
 type SystemDataProps = {
     departments: Department[]
