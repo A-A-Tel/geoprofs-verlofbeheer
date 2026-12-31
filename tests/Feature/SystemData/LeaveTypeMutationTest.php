@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Feature\LeaveType;
+namespace Tests\Feature\SystemData;
 
 use App\LeaveWindow;
 use App\Models\LeaveType;

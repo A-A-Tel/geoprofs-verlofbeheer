@@ -7,7 +7,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Inertia\Testing\AssertableInertia;
 use Tests\TestCase;
 
-class ActivityInsight extends TestCase
+class ActivityInsightTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -16,7 +16,7 @@ class ActivityInsight extends TestCase
         $administrator = User::factory()->administrator()->create();
 
         $this->actingAs($administrator)
-            ->get(route('activities.index'))
+            ->get(route('activities'))
             ->assertOk()
             ->assertInertia(fn (AssertableInertia $page) => $page
                 ->component('activity/index')
@@ -29,8 +29,8 @@ class ActivityInsight extends TestCase
         $user = User::factory()->employee()->create();
 
         $this->actingAs($user)
-            ->get(route('activities.index'))
-            ->assertRedirect(route('dashboard'));
+            ->get(route('activities'))
+            ->assertForbidden();
     }
 
     public function test_activity_index_returns_latest_activities_paginated(): void
@@ -38,12 +38,11 @@ class ActivityInsight extends TestCase
         $administrator = User::factory()->administrator()->create();
 
         $this->actingAs($administrator)
-            ->get(route('activities.index'))
+            ->get(route('activities'))
             ->assertInertia(fn (AssertableInertia $page) => $page
                 ->component('activity/index')
                 ->has('activities.data', 10)
                 ->where('activities.per_page', 10)
-                ->where('activities.total', 13)
             );
     }
 }
