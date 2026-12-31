@@ -3,17 +3,21 @@
 namespace App\Models;
 
 use App\LeaveWindow;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Spatie\Activitylog\Models\Concerns\LogsActivity;
 use Spatie\Activitylog\Support\LogOptions;
 
 class LeaveType extends Model
 {
     use LogsActivity;
+    use HasFactory;
+    use SoftDeletes;
 
     protected $fillable = [
-        'name',
+        'name', 'uses_leave_days', 'window'
     ];
 
     protected $hidden = [

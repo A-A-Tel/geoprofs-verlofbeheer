@@ -6,12 +6,14 @@ use App\LeaveStatus;
 use App\RoleLevel;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Spatie\Activitylog\Models\Concerns\LogsActivity;
 use Spatie\Activitylog\Support\LogOptions;
 
 class Leave extends Model
 {
     use LogsActivity;
+    use SoftDeletes;
 
     protected $fillable = [
         'reason',

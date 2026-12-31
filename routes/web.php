@@ -3,9 +3,11 @@
 use App\Http\Controllers\ActivityController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\LeaveController;
+use App\Http\Controllers\LeaveTypeController;
 use App\Http\Controllers\SystemDataController;
 use App\Http\Controllers\UserController;
 use App\Models\Leave;
+use App\Models\LeaveType;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -60,6 +62,13 @@ Route::middleware('auth')->group(function () {
         ->middlewareFor('show', 'can:view,user')
         ->middlewareFor(['edit', 'update'], 'can:update,user')
         ->middlewareFor('destroy', 'can:delete,user');
+
+    Route::apiResource('leaveTypes', LeaveTypeController::class)
+        ->parameters(['leaveTypes' => 'leaveType'])
+        ->except(['index', 'show'])
+        ->middlewareFor('store', 'can:create,' . LeaveType::class)
+        ->middlewareFor('update', 'can:update,leaveType')
+        ->middlewareFor('destroy', 'can:delete,leaveType');
 
     Route::get('activities', [ActivityController::class, 'index'])
         ->name('activities')
