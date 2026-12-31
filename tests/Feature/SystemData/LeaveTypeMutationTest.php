@@ -13,7 +13,7 @@ class LeaveTypeMutationTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function getPayload($overrides = []): array
+    private function getPayload($overrides = []): array
     {
         return array_merge([
             'name' => 'Bijzonder',
