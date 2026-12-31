@@ -8,7 +8,7 @@ use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-class LeaveTypeUpdateRequest extends FormRequest
+class UpdateLeaveTypeRequest extends FormRequest
 {
     /**
      * Get the validation rules that apply to the request.

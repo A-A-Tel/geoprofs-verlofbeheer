@@ -3,8 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Action;
-use App\Http\Requests\UserCreateRequest;
-use App\Http\Requests\UserUpdateRequest;
+use App\Http\Requests\StoreUserRequest;
+use App\Http\Requests\UpdateUserRequest;
 use App\Models\Department;
 use App\Models\User;
 use App\Models\UserData;
@@ -39,7 +39,7 @@ class UserController extends Controller
         return inertia('user/create', ['users' => $users, 'departments' => $departments]);
     }
 
-    public function store(UserCreateRequest $request)
+    public function store(StoreUserRequest $request)
     {
         $user = $request->user();
         if ($user == null || ! $user->hasRoleLevel(RoleLevel::OfficeManager)) {
@@ -83,7 +83,7 @@ class UserController extends Controller
         return inertia('user/edit', ['user' => $user, 'users' => $users, 'departments' => $departments]);
     }
 
-    public function update(UserUpdateRequest $request, User $user)
+    public function update(UpdateUserRequest $request, User $user)
     {
         $userData = $user->data;
 

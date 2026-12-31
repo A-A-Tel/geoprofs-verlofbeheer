@@ -2,13 +2,13 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\LeaveTypeCreateRequest;
-use App\Http\Requests\LeaveTypeUpdateRequest;
+use App\Http\Requests\StoreLeaveTypeRequest;
+use App\Http\Requests\UpdateLeaveTypeRequest;
 use App\Models\LeaveType;
 
 class LeaveTypeController extends Controller
 {
-    public function store(LeaveTypeCreateRequest $request)
+    public function store(StoreLeaveTypeRequest $request)
     {
         $data = $request->validated();
 
@@ -17,7 +17,7 @@ class LeaveTypeController extends Controller
         return redirect()->route('system-data');
     }
 
-    public function update(LeaveTypeUpdateRequest $request, LeaveType $leaveType)
+    public function update(UpdateLeaveTypeRequest $request, LeaveType $leaveType)
     {
         $data = $request->validated();
 

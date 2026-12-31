@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Action;
-use App\Http\Requests\LeaveCreateRequest;
+use App\Http\Requests\StoreLeaveRequest;
 use App\Models\Leave;
 use App\Models\LeaveType;
 use App\Services\LeaveService;
@@ -34,7 +34,7 @@ class LeaveController extends Controller
         ]);
     }
 
-    public function store(LeaveCreateRequest $request)
+    public function store(StoreLeaveRequest $request)
     {
         $created = $this->leaveService->create(auth()->user(), $request->validated());
 
