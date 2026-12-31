@@ -71,7 +71,10 @@ class LeaveService
      */
     public function pendingFor(User $user): Collection
     {
-        $query = Leave::with(['requester.data', 'type']);
+        $query = Leave::with([
+            'requester.data',
+            'type' => fn ($query) => $query->withTrashed(),
+        ]);
 
         if ($user->role_id === RoleLevel::Manager) {
             return $query
@@ -82,14 +85,18 @@ class LeaveService
 
         $departmentIds = $user->role_id === RoleLevel::OfficeManager
             ? $this->departmentIdsNeedingCover()
-            : [$user->department_id];
+            : array_filter([$user->department_id]);
+
+        if (empty($departmentIds)) {
+            return collect();
+        }
 
         return $query
+            ->with(['supervisor', 'department'])
             ->whereIn('department_id', $departmentIds)
             ->whereIn('status', [LeaveStatus::Created, LeaveStatus::Forwarded])
             ->get()
             ->filter(fn (Leave $leave) => $user->can('approve', $leave))
-            // Don't send the relations used for the check to the frontend.
             ->each(fn (Leave $leave) => $leave->unsetRelation('supervisor')->unsetRelation('department'))
             ->values();
     }

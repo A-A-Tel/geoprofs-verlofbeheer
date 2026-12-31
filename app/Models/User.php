@@ -109,6 +109,7 @@ class User extends Authenticatable
         $servicePeriodEnds = $currentServicePeriod->copy()->addYear();
 
         $leaves = $this->leaves()
+            ->with(['type' => fn ($query) => $query->withTrashed()])
             ->where('start_on', '>=', $currentServicePeriod)
             ->where('start_on', '<', $servicePeriodEnds)
             ->where('status', '!=', LeaveStatus::Denied)
