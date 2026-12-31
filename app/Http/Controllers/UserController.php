@@ -52,10 +52,6 @@ class UserController extends Controller
         }
         $data = $this->validateUserRequest($request);
 
-        if ($data instanceof RedirectResponse) {
-            return $data;
-        }
-
         $user = new User($data);
         $user->role()->associate($data['role_id']);
         $user->department()->associate($data['department_id']);
@@ -82,9 +78,10 @@ class UserController extends Controller
         );
     }
 
-    public function edit(int $id)
+    public function edit(User $user)
     {
-        $user = User::with(['department', 'role', 'data'])->findOrFail($id);
+        $user->load(['department', 'role', 'data']);
+
         $users = User::with(['department', 'role', 'data'])->get()->toArray();
         $departments = Department::all()->toArray();
 
