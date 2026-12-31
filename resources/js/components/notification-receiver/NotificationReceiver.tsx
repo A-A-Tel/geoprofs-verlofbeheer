@@ -19,7 +19,7 @@ export function NotificationReceiver() {
             setNotifications([
                 ...notifications,
                 {
-                    key: Date.now(),
+                    id: Date.now(),
                     message: 'Er is een verlofaanvraag ' + (payload.type === LeaveNotificationType.Created ? 'aangemaakt' : 'doorgezet') + '!',
                     route: show(payload.leave_id),
                 },
@@ -28,7 +28,7 @@ export function NotificationReceiver() {
             setNotifications([
                 ...notifications,
                 {
-                    key: Date.now(),
+                    id: Date.now(),
                     message: 'Je verlofaanvraag is behandeld!',
                 },
             ]);

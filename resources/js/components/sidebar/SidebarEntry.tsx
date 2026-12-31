@@ -8,12 +8,15 @@ export type SidebarEntryProps = {
     routeDefinition: RouteDefinition<Method>;
     icon: typeof SvgIcon;
     label: string;
+    notifierCount?: number;
 };
 
-export function SidebarEntry({ routeDefinition, icon: Icon, label }: SidebarEntryProps) {
+export function SidebarEntry({ routeDefinition, icon: Icon, label, notifierCount }: SidebarEntryProps) {
     const { url } = useTypedPage();
 
     const isActive = url === routeDefinition.url;
+
+    console.log(JSON.stringify(notifierCount && notifierCount > 0));
     return (
         <Link
             href={routeDefinition}
@@ -21,7 +24,13 @@ export function SidebarEntry({ routeDefinition, icon: Icon, label }: SidebarEntr
                 isActive ? 'bg-primary text-accent' : 'text-text-primary hover:bg-primary hover:text-accent'
             } `}
         >
-            <Icon fontSize="large" />
+            <div className="relative">
+                <Icon fontSize="large" />
+                {notifierCount != null && notifierCount > 0 && (
+                    <span className="text-text-primary absolute -top-2 -right-2 rounded-full bg-red-500 px-2 text-base">{notifierCount}</span>
+                )}
+            </div>
+
             <div className={'hidden font-bold md:block'}>{label}</div>
         </Link>
     );

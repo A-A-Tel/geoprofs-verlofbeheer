@@ -4,7 +4,7 @@ import { Link } from '@inertiajs/react';
 import { useState } from 'react';
 
 export type NotificationEntryProps = {
-    key: number;
+    id: number;
     message: string;
     route?: RouteDefinition<Method>;
 };
