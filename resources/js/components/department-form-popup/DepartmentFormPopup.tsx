@@ -21,14 +21,16 @@ export function DepartmentFormPopup({ department, closePopup }: DepartmentFormPo
                 onClick={e => e.stopPropagation()}
                 onSuccess={closePopup}
             >
-                <button className={'text-3xl md:text-5xl'} onClick={closePopup}>
-                    <CloseIcon fontSize="inherit" className="block" />
-                </button>
+                <div className="flex w-full flex-row items-center justify-between">
+                    <h2 className='text-2xl font-bold'>Afdeling {department == null ? 'aanmaken' : 'bewerken' }</h2>
+                    <button className={'text-3xl md:text-5xl'} onClick={closePopup} type='button'>
+                        <CloseIcon fontSize="inherit" className="block" />
+                    </button>
+                </div>
 
-                <h2 className='text-2xl font-bold'>Afdeling {department == null ? 'aanmaken' : 'bewerken' }</h2>
 
                 <div>
-                    <h2 className="mt-4 mb-4 text-xl font-semibold md:text-2xl">Afdelingsnaam</h2>
+                    <h2 className="mt-4 mb-4 text-xl font-semibold md:text-2xl">Afdelingsnaam*</h2>
                     <input type="text"
                            name='name'
                            defaultValue={department?.name}

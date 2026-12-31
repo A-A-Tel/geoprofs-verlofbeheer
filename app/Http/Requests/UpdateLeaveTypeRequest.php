@@ -26,4 +26,11 @@ class UpdateLeaveTypeRequest extends FormRequest
             ],
         ];
     }
+
+    protected function prepareForValidation(): array
+    {
+        return [
+            'uses_leave_days' => $this->boolean('uses_leave_days'),
+        ];
+    }
 }

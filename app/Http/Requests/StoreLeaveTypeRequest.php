@@ -23,4 +23,11 @@ class StoreLeaveTypeRequest extends FormRequest
             'window' => ['required', Rule::enum(LeaveWindow::class)],
         ];
     }
+
+    protected function prepareForValidation(): array
+    {
+        return [
+            'uses_leave_days' => $this->boolean('uses_leave_days'),
+        ];
+    }
 }
