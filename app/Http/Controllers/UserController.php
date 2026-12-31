@@ -3,8 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Action;
-use App\Http\Requests\UserCreateRequest;
-use App\Http\Requests\UserUpdateRequest;
+use App\Http\Requests\StoreUserRequest;
+use App\Http\Requests\UpdateUserRequest;
 use App\Models\Department;
 use App\Models\User;
 use App\Models\UserData;
@@ -13,19 +13,12 @@ use App\RoleLevel;
 use App\StaticDepartments;
 use App\Status;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
 
 class UserController extends Controller
 {
-    public function index(Request $request)
+    public function index()
     {
-        $user = $request->user();
-        if ($user == null || ! $user->hasRoleLevel(RoleLevel::OfficeManager)) {
-            return redirect()->route('dashboard');
-        }
-
         $users = User::with('data')->get();
 
         return inertia('user/index', ['users' => $users]);
@@ -44,17 +37,13 @@ class UserController extends Controller
         return inertia('user/create', ['users' => $users, 'departments' => $departments]);
     }
 
-    public function store(UserCreateRequest $request)
+    public function store(StoreUserRequest $request)
     {
         $user = $request->user();
         if ($user == null || ! $user->hasRoleLevel(RoleLevel::OfficeManager)) {
             return redirect()->route('dashboard');
         }
         $data = $this->validateUserRequest($request);
-
-        if ($data instanceof RedirectResponse) {
-            return $data;
-        }
 
         $user = new User($data);
         $user->role()->associate($data['role_id']);
@@ -82,16 +71,17 @@ class UserController extends Controller
         );
     }
 
-    public function edit(int $id)
+    public function edit(User $user)
     {
-        $user = User::with(['department', 'role', 'data'])->findOrFail($id);
+        $user->load(['department', 'role', 'data']);
+
         $users = User::with(['department', 'role', 'data'])->get()->toArray();
         $departments = Department::all()->toArray();
 
         return inertia('user/edit', ['user' => $user, 'users' => $users, 'departments' => $departments]);
     }
 
-    public function update(UserUpdateRequest $request, User $user)
+    public function update(UpdateUserRequest $request, User $user)
     {
         $userData = $user->data;
 

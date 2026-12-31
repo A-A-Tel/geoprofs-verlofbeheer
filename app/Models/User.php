@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Spatie\Activitylog\Models\Concerns\LogsActivity;
 use Spatie\Activitylog\Support\LogOptions;
@@ -16,6 +17,7 @@ class User extends Authenticatable
 {
     use HasFactory;
     use LogsActivity;
+    use SoftDeletes;
 
     protected $hidden = [
         'password',
@@ -107,12 +109,16 @@ class User extends Authenticatable
         $servicePeriodEnds = $currentServicePeriod->copy()->addYear();
 
         $leaves = $this->leaves()
+            ->with(['type' => fn ($query) => $query->withTrashed()])
             ->where('start_on', '>=', $currentServicePeriod)
             ->where('start_on', '<', $servicePeriodEnds)
             ->where('status', '!=', LeaveStatus::Denied)
             ->get();
 
         foreach ($leaves as $leave) {
+            if (! $leave->type->uses_leave_days) {
+                continue;
+            }
             $days -= $leave->getAmountOfDays();
         }
 

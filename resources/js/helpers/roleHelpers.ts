@@ -1,11 +1,12 @@
 import { SidebarEntryProps } from '@/components/sidebar/SidebarEntry';
-import { index as activityIndex } from '@/routes/activities';
+import { activities, systemData } from '@/routes';
 import { create as leaveCreate, index as leaveIndex } from '@/routes/leaves';
 import { index as userIndex } from '@/routes/users';
 import { Role, RoleLevel } from '@/types/propObjects';
 import EditIcon from '@mui/icons-material/Edit';
 import GroupIcon from '@mui/icons-material/Group';
 import ReceiptIcon from '@mui/icons-material/Receipt';
+import SettingsEthernetIcon from '@mui/icons-material/SettingsEthernet';
 import VisibilityIcon from '@mui/icons-material/Visibility';
 
 type RoleSidebarEntries = SidebarEntryProps & {
@@ -34,9 +35,15 @@ const entries: RoleSidebarEntries[] = [
         shouldHaveNotifier: true,
     },
     {
-        routeDefinition: activityIndex(),
+        routeDefinition: activities(),
         label: 'Auditlog',
         icon: VisibilityIcon,
+        level: RoleLevel.Administrator,
+    },
+    {
+        routeDefinition: systemData(),
+        label: 'Systeemgegevens',
+        icon: SettingsEthernetIcon,
         level: RoleLevel.Administrator,
     },
 ];

@@ -3,14 +3,17 @@
 namespace App\Models;
 
 use App\LeaveStatus;
+use App\RoleLevel;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Spatie\Activitylog\Models\Concerns\LogsActivity;
 use Spatie\Activitylog\Support\LogOptions;
 
 class Leave extends Model
 {
     use LogsActivity;
+    use SoftDeletes;
 
     protected $fillable = [
         'reason',
@@ -60,6 +63,24 @@ class Leave extends Model
         }
 
         return (int) $this->start_on->diffInDays($this->end_on) + 1;
+    }
+
+    public function isAtDepartmentStep(): bool
+    {
+        return match ($this->status) {
+            LeaveStatus::Forwarded => true,
+            LeaveStatus::Created => ! $this->hasAvailableSupervisor(),
+            default => false,
+        };
+    }
+
+    private function hasAvailableSupervisor(): bool
+    {
+        $supervisor = $this->supervisor;
+
+        return $supervisor !== null
+            && $supervisor->role_id === RoleLevel::Manager
+            && ! $supervisor->isOffToday();
     }
 
     public function getActivitylogOptions(): LogOptions

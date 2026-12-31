@@ -3,8 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
-use App\RoleLevel;
-use Illuminate\Http\Request;
 use Spatie\Activitylog\Models\Activity;
 
 class ActivityController extends Controller
@@ -14,11 +12,6 @@ class ActivityController extends Controller
      */
     public function index()
     {
-        $user = auth()->user();
-
-        if ($user->role_id !== RoleLevel::Administrator) {
-            return redirect()->route('dashboard');
-        }
 
         $activities = Activity::with(['causer.data', 'subject'])
             ->latest()
@@ -30,53 +23,5 @@ class ActivityController extends Controller
         ]);
 
         return inertia('activity/index', ['activities' => $activities]);
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        return redirect()->back();
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-        return redirect()->back();
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(Activity $activity)
-    {
-        return redirect()->back();
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Activity $activity)
-    {
-        return redirect()->back();
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, Activity $activity)
-    {
-        return redirect()->back();
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Activity $activity)
-    {
-        return redirect()->back();
     }
 }

@@ -76,7 +76,7 @@ class LeaveHandlingTest extends TestCase
 
         $response = $this->patch(route('leaves.forward', $leave));
 
-        $response->assertRedirect();
+        $response->assertForbidden();
         $this->assertEquals(LeaveStatus::Created, $leave->fresh()->status);
     }
 
@@ -92,7 +92,7 @@ class LeaveHandlingTest extends TestCase
 
         $response = $this->patch(route('leaves.forward', $leave));
 
-        $response->assertRedirect();
+        $response->assertForbidden();
         $this->assertEquals(LeaveStatus::Created, $leave->fresh()->status);
     }
 
@@ -104,7 +104,7 @@ class LeaveHandlingTest extends TestCase
 
         $response = $this->patch(route('leaves.forward', $leave));
 
-        $response->assertRedirect();
+        $response->assertForbidden();
         $this->assertEquals(LeaveStatus::Forwarded, $leave->fresh()->status);
     }
 
@@ -137,7 +137,7 @@ class LeaveHandlingTest extends TestCase
 
         $response = $this->patch(route('leaves.approve', $leave));
 
-        $response->assertRedirect();
+        $response->assertForbidden();
         $this->assertEquals(LeaveStatus::Forwarded, $leave->fresh()->status);
     }
 
@@ -149,7 +149,7 @@ class LeaveHandlingTest extends TestCase
 
         $response = $this->patch(route('leaves.approve', $leave));
 
-        $response->assertRedirect();
+        $response->assertForbidden();
         $this->assertEquals(LeaveStatus::Forwarded, $leave->fresh()->status);
     }
 
@@ -161,7 +161,7 @@ class LeaveHandlingTest extends TestCase
 
         $response = $this->patch(route('leaves.approve', $leave));
 
-        $response->assertRedirect();
+        $response->assertForbidden();
         $this->assertEquals(LeaveStatus::Created, $leave->fresh()->status);
     }
 
@@ -205,7 +205,7 @@ class LeaveHandlingTest extends TestCase
 
         $response = $this->patch(route('leaves.deny', $leave));
 
-        $response->assertRedirect();
+        $response->assertForbidden();
         $this->assertEquals(LeaveStatus::Created, $leave->fresh()->status);
     }
 
@@ -223,7 +223,7 @@ class LeaveHandlingTest extends TestCase
 
         $response = $this->patch(route('leaves.deny', $leave));
 
-        $response->assertRedirect();
+        $response->assertForbidden();
         $this->assertEquals(LeaveStatus::Forwarded, $leave->fresh()->status);
     }
 
@@ -235,7 +235,7 @@ class LeaveHandlingTest extends TestCase
 
         $response = $this->patch(route('leaves.deny', $leave));
 
-        $response->assertRedirect();
+        $response->assertForbidden();
         $this->assertEquals(LeaveStatus::Forwarded, $leave->fresh()->status);
     }
 
@@ -247,7 +247,7 @@ class LeaveHandlingTest extends TestCase
 
         $response = $this->patch(route('leaves.deny', $leave));
 
-        $response->assertRedirect();
+        $response->assertForbidden();
         $this->assertEquals(LeaveStatus::Created, $leave->fresh()->status);
     }
 
@@ -263,7 +263,7 @@ class LeaveHandlingTest extends TestCase
 
         $response = $this->patch(route('leaves.deny', $leave));
 
-        $response->assertRedirect();
+        $response->assertForbidden();
         $this->assertEquals(LeaveStatus::Created, $leave->fresh()->status);
     }
 
@@ -324,7 +324,7 @@ class LeaveHandlingTest extends TestCase
 
         $response = $this->patch(route('leaves.approve', $leave));
 
-        $response->assertRedirect(route('dashboard'));
+        $response->assertForbidden();
         $this->assertEquals(LeaveStatus::Forwarded, $leave->fresh()->status);
     }
 
@@ -335,7 +335,7 @@ class LeaveHandlingTest extends TestCase
         $this->actingAs(User::factory()->administrator()->create());
 
         foreach (['forward', 'approve', 'deny'] as $action) {
-            $this->patch(route("leaves.$action", $leave))->assertRedirect(route('dashboard'));
+            $this->patch(route("leaves.$action", $leave))->assertForbidden();
         }
 
         $this->assertEquals(LeaveStatus::Forwarded, $leave->fresh()->status);
