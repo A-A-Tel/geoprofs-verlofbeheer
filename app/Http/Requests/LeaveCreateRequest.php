@@ -12,19 +12,6 @@ use Illuminate\Validation\Rule;
 class LeaveCreateRequest extends FormRequest
 {
     /**
-     * Determine if the user is authorized to make this request.
-     */
-    public function authorize(): bool
-    {
-        $user = auth()->user();
-        if ($user == null) {
-            return false;
-        }
-
-        return $user->hasRoleLevel(RoleLevel::Employee);
-    }
-
-    /**
      * Get the validation rules that apply to the request.
      *
      * @return array<string, ValidationRule|array<mixed>|string>

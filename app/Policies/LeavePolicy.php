@@ -20,9 +20,7 @@ class LeavePolicy
 
     public function view(User $user, Leave $leave): bool
     {
-        return $leave->requester()->is($user)
-            || $leave->supervisor_id === $user->id
-            || $this->hasDepartmentAuthority($user, $leave);
+        return $this->forward($user, $leave) || $this->approve($user, $leave);
     }
 
     public function create(User $user): bool
