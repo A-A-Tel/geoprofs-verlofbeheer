@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use App\LeaveWindow;
+use App\RoleLevel;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -14,7 +15,12 @@ class LeaveTypeCreateRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        $user = auth()->user();
+        if (! $user) {
+            return false;
+        }
+
+        return $user->role_id === RoleLevel::Administrator;
     }
 
     /**
